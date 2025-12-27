@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Word Toolbar Clone</title>
+    <!-- 引入 FontAwesome 用於圖標 -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <!-- 引入 Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --bg-ribbon: #f3f2f1;
+        --bg-hover: #e1dfdd;
+        --border-color: #e1dfdd;
+        --primary-blue: #106ebe;
+        --text-color: #252423;
+        --icon-color: #333;
+      }
+
+      * {
+        box-sizing: border-box;
+        user-select: none; /* 模擬 UI 不可選取文字 */
+      }
+
+      body {
+        margin: 0;
+        padding: 20px;
+        background-color: #fff;
+        font-family: "Segoe UI", "Microsoft JhengHei", "Noto Sans TC",
+          sans-serif;
+        font-size: 13px;
+        color: var(--text-color);
+      }
+
+      /* --- 頂部容器 --- */
+      .ribbon-container {
+        width: 100%;
+        background-color: #fff;
+        border-bottom: 1px solid #d2d0ce;
+      }
+
+      /* --- 第一列：標籤頁 (Tabs) --- */
+      .ribbon-tabs {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 10px;
+        background-color: var(
+          --primary-blue
+        ); /* Word 頂部通常是藍色或白色，依版本而定，這裡模擬截圖的白色背景 */
+        background-color: #fff;
+        height: 36px;
+      }
+
+      .tab-list {
+        display: flex;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        height: 100%;
+      }
+
+      .tab-item {
+        padding: 0 12px;
+        display: flex;
+        align-items: center;
+        cursor: pointer;
+        position: relative;
+        color: #605e5c;
+      }
+
+      .tab-item:hover {
+        background-color: #f3f2f1;
+        color: #201f1e;
+      }
+
+      /* 選中狀態 */
+      .tab-item.active {
+        font-weight: 600;
+        color: var(--primary-blue);
+      }
+
+      .tab-item.active::after {
+        content: "";
+        position: absolute;
+        bottom: 0; /* 貼底 */
+        left: 10px;
+        right: 10px;
+        height: 3px;
+        background-color: var(--primary-blue);
+        border-top-left-radius: 2px;
+        border-top-right-radius: 2px;
+      }
+
+      /* 右側功能區 */
+      .tab-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .action-btn {
+        border: 1px solid #ccc;
+        background: #fff;
+        padding: 4px 12px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 13px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .action-btn.primary {
+        background-color: var(--primary-blue);
+        color: white;
+        border: none;
+      }
+
+      /* --- 第二列：工具列 (Toolbar / Groups) --- */
+      .ribbon-toolbar {
+        display: flex;
+        background-color: var(--bg-ribbon);
+        height: 100px; /* 固定高度 */
+        padding: 4px 8px;
+        overflow-x: auto;
+      }
+
+      /* 群組 (Group) */
+      .group {
+        display: flex;
+        padding: 0 4px;
+        border-right: 1px solid var(--border-color);
+        margin-right: 4px;
+        align-items: flex-start;
+      }
+
+      .group:last-child {
+        border-right: none;
+      }
+
+      /* 大按鈕 (圖標在上，文字在下) */
+      .btn-large {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 88px;
+        padding: 0 8px;
+        min-width: 50px;
+        cursor: pointer;
+        border: 1px solid transparent;
+        text-align: center;
+      }
+
+      .btn-large:hover {
+        background-color: var(--bg-hover);
+        border-radius: 2px;
+      }
+
+      .btn-large i,
+      .btn-large .custom-icon {
+        font-size: 24px;
+        margin-bottom: 6px;
+        color: var(--icon-color);
+      }
+
+      .btn-large span {
+        font-size: 12px;
+        line-height: 1.2;
+      }
+
+      .btn-large .arrow-down {
+        font-size: 10px;
+        margin-top: 4px;
+      }
+
+      /* 樣式庫 (Gallery) 模擬 */
+      .style-gallery-container {
+        display: flex;
+        align-items: flex-start;
+        height: 100%;
+        padding: 4px 0;
+      }
+
+      .style-gallery-box {
+        display: flex;
+        gap: 6px;
+        overflow: hidden;
+        width: 480px; /* 固定寬度模擬 */
+        height: 72px;
+        border: 1px solid #d2d0ce;
+        background: #fff;
+        padding: 4px;
+        margin-right: 2px;
+      }
+
+      .style-card {
+        min-width: 70px;
+        height: 60px;
+        border: 1px solid transparent;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        padding: 5px;
+        cursor: pointer;
+      }
+
+      .style-card:hover {
+        background-color: #f0f0f0;
+        border: 1px solid #d2d0ce;
+      }
+
+      /* 模擬樣式預覽圖 */
+      .preview-text {
+        font-size: 16px;
+        margin-bottom: 5px;
+        white-space: nowrap;
+      }
+      .preview-text.h1 {
+        font-size: 20px;
+        color: #2f5597;
+      }
+      .preview-text.h2 {
+        font-size: 16px;
+        color: #2f5597;
+        border-bottom: 1px solid #2f5597;
+      }
+      .preview-text.title {
+        font-size: 24px;
+        font-weight: 300;
+      }
+
+      .style-name {
+        font-size: 11px;
+        color: #666;
+        margin-top: auto;
+        text-align: left;
+      }
+
+      /* 樣式庫右側捲軸按鈕 */
+      .gallery-scroll-btns {
+        display: flex;
+        flex-direction: column;
+        height: 74px;
+        width: 16px;
+        border: 1px solid #d2d0ce;
+        background: #fff;
+        margin-top: 4px;
+      }
+
+      .scroll-btn {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        font-size: 10px;
+      }
+      .scroll-btn:hover {
+        background-color: #e1dfdd;
+      }
+      .scroll-btn.more {
+        border-top: 1px solid #d2d0ce;
+      }
+
+      /* 混合欄位 (色彩、字型) */
+      .column-group {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        height: 100%;
+        padding: 4px;
+        gap: 4px;
+      }
+
+      .btn-row {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 6px;
+        cursor: pointer;
+        border: 1px solid transparent;
+      }
+
+      .btn-row:hover {
+        background-color: var(--bg-hover);
+      }
+
+      .btn-row span {
+        font-size: 13px;
+      }
+
+      /* 自定義圖標 (模擬 Word 圖標) */
+      .icon-box {
+        width: 20px;
+        height: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .color-wheel-icon {
+        background: conic-gradient(red, yellow, lime, cyan, blue, magenta, red);
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+      }
+
+      .font-aa-icon {
+        font-family: serif;
+        font-size: 16px;
+        font-weight: bold;
+      }
+
+      /* 頁面背景群組 */
+      .page-bg-group {
+        display: flex;
+      }
+
+      /* 區塊標籤 (底部文字) */
+      .group-label {
+        position: absolute;
+        bottom: 2px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 11px;
+        color: #666;
+        white-space: nowrap;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="ribbon-container">
+      <!-- 頂部 Tabs -->
+      <div class="ribbon-tabs">
+        <ul class="tab-list">
+          <li class="tab-item">常用</li>
+          <li class="tab-item">插入</li>
+          <li class="tab-item">繪圖</li>
+          <li class="tab-item active">設計</li>
+          <li class="tab-item">版面配置</li>
+          <li class="tab-item">參考資料</li>
+          <li class="tab-item">郵件</li>
+          <li class="tab-item">校閱</li>
+          <li class="tab-item">檢視</li>
+          <li class="tab-item">開發人員</li>
+          <li class="tab-item">
+            <i class="far fa-lightbulb" style="margin-right: 6px"></i
+            >操作說明搜尋
+          </li>
+        </ul>
+
+        <!-- 右側功能鍵 -->
+        <div class="tab-actions">
+          <button class="action-btn">
+            <i class="far fa-comment-alt"></i> 註解
+          </button>
+          <button class="action-btn">
+            <i class="fas fa-pencil-alt"></i> 編輯
+            <i class="fas fa-chevron-down"></i>
+          </button>
+          <button class="action-btn primary">
+            <i class="fas fa-share-square"></i> 共用
+            <i class="fas fa-chevron-down"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- 下方工具列 (Ribbon) -->
+      <div class="ribbon-toolbar">
+        <!-- 群組 1: 佈景主題 -->
+        <div class="group">
+          <div class="btn-large">
+            <div
+              style="
+                border: 1px solid #333;
+                padding: 2px;
+                width: 28px;
+                height: 24px;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 1px;
+              "
+            >
+              <div style="background: #c00"></div>
+              <div style="background: #00c"></div>
+              <div style="background: #fa0"></div>
+              <div style="background: #090"></div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 2px">
+              <span>佈景主題</span>
+              <i class="fas fa-chevron-down arrow-down"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- 群組 2: 文件格式 (樣式庫) -->
+        <div class="group" style="position: relative">
+          <div class="style-gallery-container">
+            <div class="style-gallery-box">
+              <!-- 樣式 1 -->
+              <div class="style-card">
+                <div class="preview-text" style="font-weight: bold">標題</div>
+                <div class="style-name">標題 1</div>
+              </div>
+              <!-- 樣式 2 -->
+              <div class="style-card">
+                <div class="preview-text" style="font-size: 14px">標題</div>
+                <div class="style-name">標題</div>
+              </div>
+              <!-- 樣式 3 -->
+              <div class="style-card">
+                <div
+                  class="preview-text"
+                  style="font-size: 20px; font-weight: bold; color: #d95e26"
+                >
+                  標題
+                </div>
+                <div class="style-name">標題 1</div>
+              </div>
+              <!-- 樣式 4 -->
+              <div class="style-card">
+                <div
+                  class="preview-text title"
+                  style="border-bottom: 2px solid #d95e26"
+                >
+                  標題
+                </div>
+                <div class="style-name">標題 1</div>
+              </div>
+              <!-- 樣式 5 -->
+              <div class="style-card">
+                <div class="preview-text h1" style="font-style: italic">
+                  標題
+                </div>
+                <div class="style-name">標題 1</div>
+              </div>
+              <!-- 樣式 6 -->
+              <div class="style-card">
+                <div class="preview-text h2">標題</div>
+                <div class="style-name">標題 1</div>
+              </div>
+              <!-- 樣式 7 -->
+              <div class="style-card">
+                <div class="preview-text" style="color: #666">標題</div>
+                <div class="style-name">標題 1</div>
+              </div>
+            </div>
+            <!-- 捲動按鈕 -->
+            <div class="gallery-scroll-btns">
+              <div class="scroll-btn"><i class="fas fa-chevron-up"></i></div>
+              <div class="scroll-btn"><i class="fas fa-chevron-down"></i></div>
+              <div class="scroll-btn more">
+                <i class="fas fa-caret-down"></i>
+              </div>
+            </div>
+          </div>
+          <div class="group-label">文件格式</div>
+        </div>
+
+        <!-- 群組 3: 色彩與字型 -->
+        <div class="group">
+          <div class="column-group">
+            <div class="btn-row">
+              <div class="icon-box"><div class="color-wheel-icon"></div></div>
+              <span>色彩</span>
+              <i
+                class="fas fa-chevron-down"
+                style="font-size: 10px; margin-left: 4px"
+              ></i>
+            </div>
+            <div class="btn-row">
+              <div class="icon-box"><span class="font-aa-icon">Aa</span></div>
+              <span>字型</span>
+              <i
+                class="fas fa-chevron-down"
+                style="font-size: 10px; margin-left: 4px"
+              ></i>
+            </div>
+          </div>
+          <div class="column-group">
+            <div class="btn-row">
+              <i class="fas fa-paragraph"></i>
+              <span>段落間距</span>
+              <i
+                class="fas fa-chevron-down"
+                style="font-size: 10px; margin-left: 4px"
+              ></i>
+            </div>
+            <div class="btn-row">
+              <i class="far fa-check-circle" style="color: green"></i>
+              <span>設為預設值</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 群組 4: 頁面背景 -->
+        <div class="group page-bg-group">
+          <div class="btn-large">
+            <i class="fab fa-amilia" style="color: #d35f5f"></i>
+            <!-- 模擬浮水印圖標 -->
+            <span>浮水印</span>
+          </div>
+          <div class="btn-large">
+            <i class="fas fa-fill-drip" style="color: #4a82c3"></i>
+            <span>網頁色彩</span>
+            <i class="fas fa-chevron-down arrow-down"></i>
+          </div>
+          <div class="btn-large">
+            <i
+              class="far fa-file-alt"
+              style="
+                border: 1px solid #e38a2e;
+                padding: 1px;
+                color: transparent;
+                background: #fff;
+              "
+            ></i>
+            <span
+              style="margin-top: -20px; z-index: 1; color: var(--text-color)"
+              >頁面<br />框線</span
+            >
+          </div>
+          <div class="group-label">頁面背景</div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

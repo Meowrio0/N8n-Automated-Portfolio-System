@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <title>書審資料 A4 完整版</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      /* 引入中文字體 */
+      @import url("https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap");
+
+      body {
+        font-family: "Noto Sans TC", sans-serif;
+        background-color: #525659; /* 預覽時背景深灰，像 Adobe Reader */
+        margin: 0;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      /* 設定每一頁 A4 的標準尺寸 */
+      .page {
+        width: 210mm;
+        height: 297mm;
+        background: white;
+        padding: 15mm 20mm; /* 設定邊距 */
+        position: relative;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.5); /* 預覽時有陰影 */
+        margin-bottom: 20px;
+        overflow: hidden; /* 防止內容爆出去 */
+      }
+
+      /* 列印時的關鍵設定 */
+      @media print {
+        body {
+          background: none;
+          margin: 0;
+          padding: 0;
+        }
+        .page {
+          margin: 0;
+          box-shadow: none;
+          page-break-after: always; /* 每一頁結束後強制換頁 */
+          width: 100%;
+          height: 100vh; /* 確保佔滿 PDF 頁面 */
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ================= 第 1 頁：封面 ================= -->
+    <div class="page flex flex-col justify-between relative">
+      <!-- 左側裝飾線 -->
+      <div class="absolute left-10 top-10 bottom-10 w-1 bg-teal-600"></div>
+      <div class="absolute left-12 top-10 bottom-10 w-0.5 bg-teal-200"></div>
+
+      <div class="pl-16 pt-20">
+        <h2 class="text-2xl font-bold text-gray-600 mb-2">國立中興大學</h2>
+        <h1 class="text-5xl font-black text-teal-600 mb-2">資訊工程學系</h1>
+        <p class="text-xl text-gray-500 mb-20">(NCHU CSE)</p>
+
+        <h1 class="text-7xl font-black tracking-widest text-gray-900">
+          學習歷程自述
+        </h1>
+      </div>
+
+      <div class="pl-16 pb-20">
+        <p class="text-xl font-bold text-gray-700">國立臺中第一高級中學</p>
+        <h2 class="text-5xl font-black text-gray-900 mt-4 mb-2">陳宇軒</h2>
+        <!-- n8n變數: {{name}} -->
+        <p class="text-2xl text-gray-500 mb-12">(Yu-Hsuan Chen)</p>
+
+        <div class="border-t-2 border-teal-500 pt-6 w-3/4">
+          <h3 class="text-xl font-bold text-teal-600 mb-4">
+            目錄 (Table of Contents)
+          </h3>
+          <ul class="space-y-2 text-gray-600 font-medium">
+            <li class="flex justify-between">
+              <span>I. 個人簡歷</span> <span>p.1</span>
+            </li>
+            <li class="flex justify-between">
+              <span>II. 學習歷程反思</span> <span>p.2</span>
+            </li>
+            <li class="flex justify-between">
+              <span>III. 就讀動機</span> <span>p.4</span>
+            </li>
+            <li class="flex justify-between">
+              <span>IV. 未來學習計畫與生涯規劃</span> <span>p.5</span>
+            </li>
+            <li class="flex justify-between">
+              <span>V. 課程、檢定與競賽成果</span> <span>p.7</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= 第 2 頁：個人簡歷 ================= -->
+    <div class="page relative">
+      <!-- 右側 Sidebar 標籤 -->
+      <div
+        class="absolute right-0 top-0 bottom-0 w-24 bg-gray-50 flex flex-col items-center pt-20 space-y-12 text-gray-400 font-bold text-sm z-10"
+      >
+        <div class="text-teal-600 scale-110">個人<br />簡歷</div>
+        <div>學習<br />反思</div>
+        <div>就讀<br />動機</div>
+        <div>未來<br />規劃</div>
+        <div>競賽<br />成果</div>
+        <div class="mt-auto pb-10 text-2xl opacity-20">01</div>
+      </div>
+
+      <div class="pr-20">
+        <!-- 標題 -->
+        <div class="flex items-center gap-6 mb-8">
+          <div
+            class="w-32 h-32 rounded-full border-4 border-teal-500 flex items-center justify-center bg-gray-200 text-gray-500 overflow-hidden"
+          >
+            <span>頭像</span>
+          </div>
+          <div class="border-b-4 border-black w-full pb-2">
+            <h2 class="text-3xl font-bold text-teal-600 mb-1">個人簡歷</h2>
+            <h3 class="text-2xl font-bold text-black">
+              陳宇軒
+              <span class="text-lg font-normal text-gray-600"
+                >(Yu-Hsuan Chen)</span
+              >
+            </h3>
+            <p class="text-sm font-bold mt-1">
+              學校：國立臺中第一高級中學 資訊科學專班
+            </p>
+          </div>
+        </div>
+
+        <!-- 表格 -->
+        <table class="w-full text-sm mb-8">
+          <tbody
+            class="divide-y divide-gray-300 border-t border-b border-gray-300"
+          >
+            <tr class="bg-gray-100">
+              <td class="py-3 px-2 font-black text-gray-900 w-24 align-top">
+                軟體能力
+              </td>
+              <td class="py-3 px-2 text-gray-800">
+                程式設計 (Python, C/C++)、機器學習/AI 基礎
+              </td>
+            </tr>
+            <tr>
+              <td class="py-3 px-2 font-black text-gray-900 align-top">
+                興趣&嗜好
+              </td>
+              <td class="py-3 px-2 text-gray-800">
+                邏輯思考、解決運算問題、資訊工程相關、圍棋
+              </td>
+            </tr>
+            <tr class="bg-gray-100">
+              <td class="py-3 px-2 font-black text-gray-900 align-top">
+                自主學習
+              </td>
+              <td class="py-3 px-2 text-gray-800">
+                Python
+                基礎程式設計營、國立清華大學資訊應用研習營、股票數據分析與視覺化
+              </td>
+            </tr>
+            <tr>
+              <td class="py-3 px-2 font-black text-gray-900 align-top">
+                語言檢定
+              </td>
+              <td class="py-3 px-2 text-gray-800">
+                TOEIC 950 (L:490/R:460)、GEPT中高級 CEFR-B2+
+              </td>
+            </tr>
+            <tr class="bg-gray-100">
+              <td class="py-3 px-2 font-black text-gray-900 align-top">
+                資訊證照
+              </td>
+              <td class="py-3 px-2 text-gray-800">
+                APCS 觀念:5 / 實作:3、LPI Linux Essentials、AI Literacy Tier Six
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- 成績 -->
+        <h3
+          class="text-xl font-bold text-teal-600 mb-2 border-b-2 border-teal-100 inline-block"
+        >
+          成績總覽
+        </h3>
+        <p class="text-sm text-gray-700 mb-4 leading-relaxed text-justify">
+          高中三年，我盡力維持自己的成績在89分以上。在沒有補習的情況下，我盡所能在上課時保持專注聽課，每天回家後複習2小時課程內容。
+        </p>
+
+        <table class="w-full text-center text-sm border-collapse">
+          <thead class="bg-teal-600 text-white">
+            <tr>
+              <th class="p-2">學期</th>
+              <th class="p-2">學期總成績</th>
+              <th class="p-2">校排名</th>
+              <th class="p-2">百分比</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-200 border border-gray-200">
+            <tr>
+              <td class="p-2">第一學期</td>
+              <td class="p-2 font-bold">88.5</td>
+              <td class="p-2">1</td>
+              <td class="p-2">0.80%</td>
+            </tr>
+            <tr class="bg-gray-50">
+              <td class="p-2">第二學期</td>
+              <td class="p-2 font-bold">89.2</td>
+              <td class="p-2">1</td>
+              <td class="p-2">0.50%</td>
+            </tr>
+            <tr>
+              <td class="p-2">第三學期</td>
+              <td class="p-2 font-bold">90.1</td>
+              <td class="p-2">1</td>
+              <td class="p-2">0.95%</td>
+            </tr>
+            <tr class="bg-gray-50">
+              <td class="p-2">第四學期</td>
+              <td class="p-2 font-bold">89.8</td>
+              <td class="p-2">1</td>
+              <td class="p-2">1.20%</td>
+            </tr>
+            <tr>
+              <td class="p-2">第五學期</td>
+              <td class="p-2 font-bold">92.5</td>
+              <td class="p-2">1</td>
+              <td class="p-2">0.88%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ================= 第 3 頁：學習反思 (Part 1) ================= -->
+    <div class="page relative">
+      <div
+        class="absolute right-0 top-0 bottom-0 w-24 bg-gray-50 flex flex-col items-center pt-20 space-y-12 text-gray-400 font-bold text-sm z-10"
+      >
+        <div>個人<br />簡歷</div>
+        <div class="text-teal-600 scale-110">學習<br />反思</div>
+        <div>就讀<br />動機</div>
+        <div>未來<br />規劃</div>
+        <div>競賽<br />成果</div>
+        <div class="mt-auto pb-10 text-2xl opacity-20">02</div>
+      </div>
+
+      <div class="pr-20">
+        <h2
+          class="text-3xl font-bold text-teal-600 border-b-2 border-teal-200 pb-2 mb-6"
+        >
+          1、學習歷程反思
+        </h2>
+
+        <div class="space-y-6">
+          <div>
+            <h3 class="text-lg font-black text-gray-800 mb-2">
+              1.1 在夏令營的初次相遇
+            </h3>
+            <p class="text-sm text-gray-700 leading-7 text-justify">
+              "Hello, World!",
+              這是我踏入資訊世界的第一句話。在升上高中前的暑假，我報名了程式設計補習班的暑期初階課程。我相當享受邏輯思考的過程，還有解決運算問題後的成就感。
+            </p>
+          </div>
+
+          <div>
+            <h3 class="text-lg font-black text-gray-800 mb-2">
+              1.2 經過 APCS 的洗禮
+            </h3>
+            <p class="text-sm text-gray-700 leading-7 text-justify mb-2">
+              參加過夏令營後，我透過刷線上網站 ZERO JUDGE
+              的題目來精進寫程式的能力。我參加的第一個檢定是 LPI Linux
+              Essentials，並順利通過。
+            </p>
+            <p
+              class="text-sm text-gray-700 leading-7 text-justify bg-gray-50 p-3 rounded border-l-4 border-gray-300"
+            >
+              我決定參加更進階的 APCS 檢定，雖然初次參加只拿到實作 1、觀念 3
+              的成績，感到很重的挫折感。但經過了總共三次的考試，最終取得觀念:5、實作:3的優異成績。
+            </p>
+          </div>
+
+          <div>
+            <h3 class="text-lg font-black text-gray-800 mb-2">
+              1.3 在人才培育計畫接觸 AI
+            </h3>
+            <p class="text-sm text-gray-700 leading-7 text-justify">
+              程式設計是實現各種資訊科技應用的工具，我抱著想延伸程式應用的想法，找到並通過了國立清華大學資訊應用研習營。課程約到第三週難度加深，簡報中常出現微積分來解釋運算過程，對於當時高一的我來說相當困難。
+            </p>
+          </div>
+          <!-- 圖片佔位符 -->
+          <div
+            class="w-full h-48 bg-gray-100 border-2 border-dashed border-gray-300 flex items-center justify-center text-gray-400 text-sm mt-4"
+          >
+            [圖片：清大研習營結業證書或活動照片]
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= 第 4 頁：學習反思 (Part 2) ================= -->
+    <div class="page relative">
+      <div
+        class="absolute right-0 top-0 bottom-0 w-24 bg-gray-50 flex flex-col items-center pt-20 space-y-12 text-gray-400 font-bold text-sm z-10"
+      >
+        <div>個人<br />簡歷</div>
+        <div class="text-teal-600 scale-110">學習<br />反思</div>
+        <div>就讀<br />動機</div>
+        <div>未來<br />規劃</div>
+        <div>競賽<br />成果</div>
+        <div class="mt-auto pb-10 text-2xl opacity-20">03</div>
+      </div>
+
+      <div class="pr-20">
+        <div class="space-y-6">
+          <!-- 1.3.1 轉機 -->
+          <div>
+            <h4 class="text-md font-bold text-teal-600 mb-1">1.3.1 轉機</h4>
+            <p class="text-sm text-gray-700 leading-7 text-justify">
+              我自行上網搜尋到 SciKit Learn
+              的套件，並仔細看了程式碼，發現其中包含了許多課程中提到的詞，這讓我能大致了解教學文章的內容及其目的。我發現課程中教授的是最重要的根本原理，沒有先學過理論只會在實作中有更大的挫折感。
+            </p>
+          </div>
+
+          <!-- 1.3.2 影響 -->
+          <div>
+            <h4 class="text-md font-bold text-teal-600 mb-1">1.3.2 影響</h4>
+            <div class="bg-teal-50 p-4 rounded-lg border-l-4 border-teal-500">
+              <p class="text-sm text-gray-700 leading-relaxed">
+                在那之後，我更投入到課程中，最終在研習營中，以<strong
+                  >優秀學員結業 (前5%)</strong
+                >。清大研習營帶給我「先深度了解原理，再進行實作或題目演練」的讀書方式，這也為我打開
+                AI 未知的大門。
+              </p>
+            </div>
+          </div>
+
+          <!-- 1.4 競賽中的挫折 -->
+          <div>
+            <h3 class="text-lg font-black text-gray-800 mb-2 mt-4">
+              1.4 競賽中的挫折
+            </h3>
+            <p class="text-sm text-gray-700 leading-7 text-justify mb-2">
+              我參加了全國程式設計能力競賽，並在校內初選中使用 Python
+              解題，成功拿到學校的代表權。
+            </p>
+            <ul class="list-disc pl-5 text-sm text-gray-700 space-y-2">
+              <li>
+                <strong>意料之外：</strong>比賽時只能使用 C++ 或
+                Java。其他選手用 C++，我卻在鑽研 Java
+                語法，最終因不熟悉無法拿到好成績。
+              </li>
+              <li>
+                <strong>影響：</strong
+                >這次經驗讓我見識到其他人的程度，並體悟到「這世界不乏有天份的人，只有足夠的努力，才能保有和他們競爭的能力」。
+              </li>
+            </ul>
+          </div>
+
+          <!-- 1.5 自主學習計畫 -->
+          <div>
+            <h3 class="text-lg font-black text-gray-800 mb-2 mt-4">
+              1.5 自主學習計畫-多元能力
+            </h3>
+            <p class="text-sm text-gray-700 mb-2">
+              目標是製作一個股票數據分析與視覺化系統。
+            </p>
+            <div class="grid grid-cols-1 gap-3">
+              <div
+                class="border border-gray-200 p-3 rounded hover:border-teal-400 transition"
+              >
+                <h5 class="text-sm font-bold text-teal-700">英語能力需求</h5>
+                <p class="text-xs text-gray-600 mt-1">
+                  中文資料僅 5.5 萬筆，英文資料超過 300
+                  萬筆。體認到英文獲取資訊的重要性。
+                </p>
+              </div>
+              <div
+                class="border border-gray-200 p-3 rounded hover:border-teal-400 transition"
+              >
+                <h5 class="text-sm font-bold text-teal-700">學習成果</h5>
+                <p class="text-xs text-gray-600 mt-1">
+                  第一次寫長程式，遇到 Bug 領悟到版本控制 (Git) 的重要性。
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 1.6 量子計算 -->
+          <div>
+            <h3 class="text-lg font-black text-gray-800 mb-2 mt-4">
+              1.6 量子計算-資訊的不同面向
+            </h3>
+            <p class="text-sm text-gray-700 leading-7 text-justify">
+              選修「量子計算基礎 &
+              Python」。這門課從量子物理談起，讓我看到資工不只是軟體與網路，還有更多可能性。透過這門課，我更加確定資訊工程是我未來想要投入的領域。
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= 第 5 頁：就讀動機 ================= -->
+    <div class="page relative">
+      <div
+        class="absolute right-0 top-0 bottom-0 w-24 bg-gray-50 flex flex-col items-center pt-20 space-y-12 text-gray-400 font-bold text-sm z-10"
+      >
+        <div>個人<br />簡歷</div>
+        <div>學習<br />反思</div>
+        <div class="text-teal-600 scale-110">就讀<br />動機</div>
+        <div>未來<br />規劃</div>
+        <div>競賽<br />成果</div>
+        <div class="mt-auto pb-10 text-2xl opacity-20">04</div>
+      </div>
+
+      <div class="pr-20">
+        <h2
+          class="text-3xl font-bold text-teal-600 border-b-2 border-teal-200 pb-2 mb-8"
+        >
+          2、就讀動機
+        </h2>
+
+        <div class="space-y-8">
+          <div>
+            <h3 class="text-xl font-bold text-gray-800 mb-3">
+              2.1 開發軟體的成就感
+            </h3>
+            <p class="text-gray-700 leading-loose text-justify">
+              在自主學習期間開發股票數據分析系統，親手達成某事的感覺是愉快的。這種成就感是不可替代的，能支持開發者持續前進。因此，我希望未來能成為資訊科技工程師，資訊工程學系是絕佳的選擇。
+            </p>
+          </div>
+
+          <div>
+            <h3 class="text-xl font-bold text-gray-800 mb-3">2.2 AI 的趨勢</h3>
+            <p class="text-gray-700 leading-loose text-justify">
+              自 2022 年底 ChatGPT 問世以來，AI
+              已在全球掀起巨浪。更多的資金和精力投入到 AI 開發中，每個人都在期待
+              AI 帶來更多可能性。我將 AI
+              視為未來的趨勢，不論未來從事何種工作，AI 技能都將是必不可少的。
+            </p>
+          </div>
+
+          <!-- 名言區塊 -->
+          <div
+            class="mt-12 bg-teal-50 rounded-xl p-10 text-center border-2 border-teal-100 shadow-sm"
+          >
+            <p
+              class="text-2xl font-black text-gray-800 leading-normal mb-6 tracking-wide"
+            >
+              「這世界不乏有天份的人，<br />
+              只有足夠的努力，<br />
+              才能保有和他們競爭的能力。」
+            </p>
+            <div class="w-16 h-1 bg-teal-400 mx-auto mb-4"></div>
+            <p class="text-gray-500 font-bold">— 自我期許</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= 第 6 頁：未來規劃 ================= -->
+    <div class="page relative">
+      <div
+        class="absolute right-0 top-0 bottom-0 w-24 bg-gray-50 flex flex-col items-center pt-20 space-y-12 text-gray-400 font-bold text-sm z-10"
+      >
+        <div>個人<br />簡歷</div>
+        <div>學習<br />反思</div>
+        <div>就讀<br />動機</div>
+        <div class="text-teal-600 scale-110">未來<br />規劃</div>
+        <div>競賽<br />成果</div>
+        <div class="mt-auto pb-10 text-2xl opacity-20">05</div>
+      </div>
+
+      <div class="pr-20">
+        <h2
+          class="text-3xl font-bold text-teal-600 border-b-2 border-teal-200 pb-2 mb-8"
+        >
+          3、未來學習計畫與生涯規劃
+        </h2>
+
+        <div class="space-y-8">
+          <!-- 3.1 讀書計畫 -->
+          <div>
+            <h3 class="text-xl font-bold text-gray-800 mb-4">3.1 讀書計畫</h3>
+
+            <!-- 卡片式呈現 -->
+            <div class="space-y-4">
+              <div class="flex items-start">
+                <div class="w-32 flex-shrink-0 pt-1">
+                  <span
+                    class="bg-teal-100 text-teal-800 text-xs font-bold px-2 py-1 rounded"
+                    >短期目標</span
+                  >
+                  <p class="text-xs text-gray-400 mt-1">升學前暑假</p>
+                </div>
+                <div
+                  class="flex-1 bg-white border-l-4 border-gray-300 pl-4 py-1"
+                >
+                  <p class="text-gray-700 text-sm">
+                    自學微積分先修及線性代數先修，為大學課程做好準備。
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex items-start">
+                <div class="w-32 flex-shrink-0 pt-1">
+                  <span
+                    class="bg-teal-100 text-teal-800 text-xs font-bold px-2 py-1 rounded"
+                    >中程目標</span
+                  >
+                  <p class="text-xs text-gray-400 mt-1">大學四年</p>
+                </div>
+                <div
+                  class="flex-1 bg-white border-l-4 border-teal-500 pl-4 py-1"
+                >
+                  <ul
+                    class="list-disc list-inside text-sm text-gray-700 space-y-1"
+                  >
+                    <li>維持 GPA 4.0 (滿分)，為申請頂尖研究所奠定基礎。</li>
+                    <li>考取 TOEFL 105 分以上，增進英語與溝通能力。</li>
+                    <li>
+                      利用空閒時間完成一個具備實用價值與創新性的個人專案。
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="flex items-start">
+                <div class="w-32 flex-shrink-0 pt-1">
+                  <span
+                    class="bg-teal-100 text-teal-800 text-xs font-bold px-2 py-1 rounded"
+                    >遠程目標</span
+                  >
+                  <p class="text-xs text-gray-400 mt-1">畢業以後</p>
+                </div>
+                <div
+                  class="flex-1 bg-white border-l-4 border-gray-300 pl-4 py-1"
+                >
+                  <p class="text-gray-700 text-sm">
+                    大學畢業後到國外知名大學就讀研究所，學習獨立研究能力和廣闊國際視野。
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3.2 修課選擇 -->
+          <div>
+            <h3 class="text-xl font-bold text-gray-800 mb-4">3.2 修課選擇</h3>
+            <div class="grid grid-cols-2 gap-6">
+              <div class="bg-gray-50 p-4 rounded-lg">
+                <h4 class="font-bold text-teal-600 mb-2">大一、大二</h4>
+                <p class="text-sm text-gray-600 text-justify">
+                  除必修外，預計選修<strong>電腦通訊網路</strong>以及<strong>資料庫系統與雲端計算</strong>，以接觸更多未在高中涉獵的領域。
+                </p>
+              </div>
+              <div class="bg-gray-50 p-4 rounded-lg">
+                <h4 class="font-bold text-teal-600 mb-2">大三、大四</h4>
+                <p class="text-sm text-gray-600 text-justify">
+                  以<strong>人工智慧</strong>、<strong>系統架構</strong>為主要選課方向。選修機器學習與分散式系統相關課程，並在大三時做相關的資訊專題。
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3.3 生涯規劃 -->
+          <div>
+            <h3 class="text-xl font-bold text-gray-800 mb-2">3.3 生涯規劃</h3>
+            <p
+              class="text-gray-700 leading-relaxed bg-teal-50 p-4 rounded border border-teal-100"
+            >
+              希望能在美國矽谷的科技巨頭 Microsoft 或 Google
+              擔任<strong>雲端架構師</strong>或<strong>資深軟體工程師</strong>，專注於大規模系統的設計與開發工作。
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= 第 7 頁：競賽與成果 ================= -->
+    <div class="page relative">
+      <div
+        class="absolute right-0 top-0 bottom-0 w-24 bg-gray-50 flex flex-col items-center pt-20 space-y-12 text-gray-400 font-bold text-sm z-10"
+      >
+        <div>個人<br />簡歷</div>
+        <div>學習<br />反思</div>
+        <div>就讀<br />動機</div>
+        <div>未來<br />規劃</div>
+        <div class="text-teal-600 scale-110">競賽<br />成果</div>
+        <div class="mt-auto pb-10 text-2xl opacity-20">06</div>
+      </div>
+
+      <div class="pr-20">
+        <h2
+          class="text-3xl font-bold text-teal-600 border-b-2 border-teal-200 pb-2 mb-8"
+        >
+          4、課程、檢定與競賽成果
+        </h2>
+
+        <div class="space-y-8">
+          <!-- 4.1 證照與檢定 -->
+          <div>
+            <h3
+              class="text-lg font-black text-gray-800 mb-3 pl-2 border-l-4 border-teal-500"
+            >
+              4.1 證照與檢定
+            </h3>
+            <table class="w-full text-sm border-collapse">
+              <tr class="border-b border-gray-200">
+                <td class="py-2 w-24 font-bold text-gray-600">語言能力</td>
+                <td class="py-2 text-gray-800">
+                  TOEIC 950 (聽:490; 讀:460)、學測英聽 A、GEPT 中高級 CEFR-B2+
+                  合格。
+                </td>
+              </tr>
+              <tr class="border-b border-gray-200">
+                <td class="py-2 font-bold text-gray-600">資訊與程式</td>
+                <td class="py-2 text-gray-800">
+                  APCS 觀念:5; 實作:3、LPI Linux Essentials 通過、AI Literacy
+                  Specialist: Tier Six。
+                </td>
+              </tr>
+              <tr>
+                <td class="py-2 font-bold text-gray-600">學科</td>
+                <td class="py-2 text-gray-800">APX 化學-中級 合格。</td>
+              </tr>
+            </table>
+          </div>
+
+          <!-- 4.2 競賽成果 -->
+          <div>
+            <h3
+              class="text-lg font-black text-gray-800 mb-3 pl-2 border-l-4 border-teal-500"
+            >
+              4.2 競賽成果
+            </h3>
+            <ul class="space-y-2 text-sm text-gray-700">
+              <li class="flex">
+                <span class="text-teal-500 mr-2">●</span> 2023
+                全國高中生程式設計大賽：佳作。
+              </li>
+              <li class="flex">
+                <span class="text-teal-500 mr-2">●</span>
+                111學年度高級中等學校英文單字比賽：二等獎。
+              </li>
+              <li class="flex">
+                <span class="text-teal-500 mr-2">●</span> 110學年度 Bebras
+                國際運算思維挑戰賽：分數:220/300; PR 90。
+              </li>
+              <li class="flex">
+                <span class="text-teal-500 mr-2">●</span>
+                校內英文作文比賽：第二名。
+              </li>
+            </ul>
+          </div>
+
+          <!-- 4.3 活動參與 -->
+          <div>
+            <h3
+              class="text-lg font-black text-gray-800 mb-3 pl-2 border-l-4 border-teal-500"
+            >
+              4.3 活動參與經歷
+            </h3>
+            <div class="bg-gray-50 p-4 rounded-lg space-y-3">
+              <div class="flex items-start">
+                <span
+                  class="bg-teal-600 text-white text-xs px-2 py-0.5 rounded mr-2 mt-0.5"
+                  >研習</span
+                >
+                <p class="text-sm text-gray-800">
+                  國立清華大學資訊應用研習營：<span
+                    class="font-bold text-teal-700"
+                    >優秀學員結業 (前5%)</span
+                  >。
+                </p>
+              </div>
+              <div class="flex items-start">
+                <span
+                  class="bg-teal-600 text-white text-xs px-2 py-0.5 rounded mr-2 mt-0.5"
+                  >營隊</span
+                >
+                <p class="text-sm text-gray-800">
+                  NTU Toastmaster Camp：<span class="font-bold text-teal-700"
+                    >Rising Star Award (前5名)</span
+                  >。
+                </p>
+              </div>
+              <div class="flex items-start">
+                <span
+                  class="bg-gray-400 text-white text-xs px-2 py-0.5 rounded mr-2 mt-0.5"
+                  >參與</span
+                >
+                <p class="text-sm text-gray-800">
+                  NCKU AI/Data Science Workshop：通過。
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 結尾宣告 -->
+          <div class="mt-16 text-center pt-8 border-t border-gray-300">
+            <p class="text-xs text-gray-400">
+              本文件由 n8n
+              自動化系統整理製作，版型參考國立交通大學申請入學備審資料。
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

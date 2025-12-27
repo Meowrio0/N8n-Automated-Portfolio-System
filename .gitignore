@@ -1,0 +1,140 @@
+# N8N Automated Portfolio System - .gitignore
+
+# ========================================
+# Node.js Dependencies
+# ========================================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+
+# ========================================
+# N8N Runtime Data (重要！避免提交運行時資料)
+# ========================================
+n8n_data/
+n8n_data_backup/
+n8n_data拷貝/
+.n8n/
+*.db
+*.sqlite
+
+# ========================================
+# Docker Volumes & Runtime
+# ========================================
+docker-compose.override.yml
+.docker/
+
+# ========================================
+# Environment Variables & Secrets
+# ========================================
+.env
+.env.local
+.env.production
+.env.development
+*.pem
+*.key
+credentials.json
+
+# ========================================
+# 作業系統產生的檔案
+# ========================================
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+*~
+.directory
+
+# ========================================
+# IDE & Editor 配置檔案
+# ========================================
+# VSCode
+.vscode/
+*.code-workspace
+
+# JetBrains IDEs (WebStorm, PhpStorm, etc.)
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Vim
+*.swp
+*.swo
+*~
+
+# ========================================
+# 日誌與臨時檔案
+# ========================================
+*.log
+logs/
+*.tmp
+*.temp
+tmp/
+temp/
+
+# ========================================
+# 使用者上傳的檔案（運行時產生）
+# ========================================
+uploads/
+files/
+storage/
+*.pdf
+*.zip
+
+# ========================================
+# IndexedDB 備份（瀏覽器本地儲存）
+# ========================================
+indexeddb-backup/
+
+# ========================================
+# 測試與覆蓋率報告
+# ========================================
+coverage/
+*.coverage
+.nyc_output/
+test-results/
+
+# ========================================
+# 構建產物
+# ========================================
+dist/
+build/
+*.min.js
+*.min.css
+
+# ========================================
+# 草稿與個人筆記（不應提交）
+# ========================================
+notes.md
+TODO.md
+WORKFLOW_ARCHITECTURE_REPORT.md
+drafts/
+
+# ========================================
+# MySQL Dumps（資料庫備份不應提交）
+# ========================================
+*.sql.gz
+backup.sql
+dump.sql
+
+# ========================================
+# 特定專案排除（保留結構檔案）
+# ========================================
+# 保留 setup-database.sql（這是結構定義，應提交）
+!database/setup-database.sql
+!MySQL/setup-database.sql

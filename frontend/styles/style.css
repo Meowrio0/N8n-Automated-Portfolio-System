@@ -1,0 +1,176 @@
+body {
+  transition: padding-left 0.3s ease;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+h2 {
+  font-size: 3rem;
+}
+
+h3 {
+  color: red;
+  font-size: 2.5rem;
+}
+
+h4 {
+  font-size: 2rem;
+}
+
+h5 {
+  color: red;
+  font-size: 1.5rem;
+}
+
+/* Style the tab */
+.tab {
+  float: left;
+  border: 1px solid #ccc;
+  background-color: #f1f1f1;
+  width: 30%;
+  height: 300px;
+}
+
+/* Style the buttons that are used to open the tab content */
+.tab button {
+  display: block;
+  background-color: inherit;
+  color: black;
+  padding: 22px 16px;
+  width: 100%;
+  border: none;
+  outline: none;
+  text-align: left;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+/* Change background color of buttons on hover */
+.tab button:hover {
+  background-color: #ddd;
+}
+
+/* Create an active/current "tab button" class */
+.tab button.active {
+  background-color: #ccc;
+}
+
+/* Style the tab content */
+.tabcontent {
+  float: left;
+  padding: 0px 12px;
+  border: 1px solid #ccc;
+  width: 70%;
+  border-left: none;
+  height: 300px;
+}
+
+#mainNavbar {
+  width: 320px;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+}
+
+#mobileMenuBtn {
+  position: fixed;
+  top: 15px;
+  left: 15px;
+  z-index: 1040;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.hover-effect {
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.hover-effect:hover {
+  background-color: #e3f2fd !important;
+  color: #1976d2 !important;
+  transform: translateX(5px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.hover-btn {
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.hover-btn:hover {
+  background-color: #e9ecef !important;
+  border-color: #6c757d !important;
+  transform: translateY(-1px);
+}
+
+@media (min-width: 992px) {
+  body {
+    padding-left: 320px;
+  }
+}
+@media (max-width: 991.98px) {
+  body {
+    padding-left: 0;
+  }
+  .main-content {
+    padding-top: 70px !important;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   🔥 A4 分頁系統樣式 - NUCLEAR EDITION
+   ═══════════════════════════════════════════════════════════ */
+
+/* 預覽容器 - Adobe Reader 風格 */
+#previewContent {
+  background-color: #525659 !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 30px 0;
+  min-height: 500px;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   備審資料樣式已移至 portfolioStyles.css
+   Portfolio styles have been moved to portfolioStyles.css
+   ═══════════════════════════════════════════════════════════ */
+
+/* 修復 Sidebar Collapse 問題 - 覆蓋 Tailwind CSS 衝突 */
+.nav-content {
+  min-height: 0;
+  flex: 1;
+}
+
+.nav-section {
+  overflow: visible !important;
+}
+
+/* 關鍵修復：覆蓋 Tailwind 的 collapse 類（border-collapse）對 Bootstrap collapse 的干擾 */
+.collapse {
+  border-collapse: inherit !important; /* 覆蓋 Tailwind 的 border-collapse: collapse */
+  visibility: inherit !important; /* 覆蓋 Tailwind 的 visibility 設定 */
+  display: block !important; /* 確保是 block 元素 */
+  overflow: visible !important;
+}
+
+/* Bootstrap collapse 的隱藏狀態 */
+.collapse:not(.show) {
+  display: none !important;
+}
+
+/* Bootstrap collapse 的展開中狀態 */
+#mainNavbar .collapse.collapsing {
+  display: block !important;
+  overflow: hidden !important;
+  height: 0 !important;
+  transition: height 0.35s ease !important;
+}
+
+/* Bootstrap collapse 的完全展開狀態 */
+#mainNavbar .collapse.show {
+  display: block !important;
+  overflow: visible !important;
+  height: auto !important;
+}

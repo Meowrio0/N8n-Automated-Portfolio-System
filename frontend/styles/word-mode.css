@@ -1,0 +1,862 @@
+/* =========================================
+   強效 A4 紙張模擬系統 (Word 模式)
+
+   核心理念：
+   - Word 是為「列印」設計的（紙張優先）
+   - 網頁是為「捲動」設計的（螢幕優先）
+   - 我們要強制瀏覽器進入「紙張模式」
+
+   關鍵技術：
+   1. @page { margin: 0 } - 零邊距，像 Word 的滿版
+   2. 使用 mm 單位 - 物理尺寸，不是像素
+   3. visibility 而非 display - 保留排版空間
+   4. print-color-adjust: exact - 強制列印背景
+   ========================================= */
+
+/* ═══════════════════════════════════════════════════════════
+   第一部分：螢幕顯示模式（讓它看起來就像一張真實的紙）
+   ═══════════════════════════════════════════════════════════ */
+
+.a4-page {
+    /* 🔥 核心：使用 mm 單位（物理尺寸，不受螢幕 DPI 影響） */
+    width: 210mm;
+    height: 297mm;
+
+    /* 外觀：讓它在螢幕上看起來像真的紙 */
+    background: white;
+    margin: 20px auto; /* 螢幕上居中，有間距方便閱讀 */
+    position: relative;
+    box-shadow: 0 0 15px rgba(0,0,0,0.15); /* 陰影效果，像真的紙放在桌上 */
+    overflow: hidden;
+
+    /* 🔥 鎖死排版計算方式 */
+    box-sizing: border-box; /* padding 計入總寬度，避免超出 */
+    padding-top: 0;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   第二部分：瀏覽器列印設定（核心魔法 🪄）
+   ═══════════════════════════════════════════════════════════ */
+
+@media print {
+
+    /* ─────────────────────────────────────────────────────────
+       🔥 關鍵設定：告訴瀏覽器「這是一張 A4 紙，別亂動」
+       ───────────────────────────────────────────────────────── */
+    @page {
+        size: A4;      /* 紙張大小：A4 (210mm x 297mm) */
+        margin: 0;     /* 🔥 零邊距！這是 Word 能滿版的秘密 */
+    }
+
+    /* ─────────────────────────────────────────────────────────
+       頁面容器設定：移除所有干擾因素
+       ───────────────────────────────────────────────────────── */
+    body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: white !important;
+    }
+
+    /* 🔥🔥🔥 核心策略：隱藏 body 下的所有直接子元素 */
+    body > * {
+        display: none !important;
+    }
+
+    /* 🔥 只顯示預覽 Modal */
+    body > #previewModal {
+        display: block !important;
+    }
+
+    /* ─────────────────────────────────────────────────────────
+       🔥🔥🔥 核心修正：Bootstrap Modal 的列印問題
+
+       問題：
+       1. Modal 預設 display: none（看不見）
+       2. Modal 使用 position: fixed（位置錯誤）
+       3. Modal 有 transform（偏移）
+       4. Modal fade 動畫（opacity: 0）
+
+       解法：強制展開並顯示 Modal
+       ───────────────────────────────────────────────────────── */
+
+    /* 🔥 第一步：強制顯示 Modal 容器 */
+    #previewModal {
+        display: block !important;        /* 強制顯示（覆蓋 display: none） */
+        opacity: 1 !important;            /* 強制不透明（覆蓋 fade 動畫） */
+        position: static !important;      /* 取消固定定位 */
+        width: 100% !important;
+        height: auto !important;
+        background: transparent !important;
+        transform: none !important;       /* 🔥 移除 transform 偏移 */
+        margin: 0 !important;
+        padding: 0 !important;
+        left: 0 !important;
+        top: 0 !important;
+        overflow: visible !important;
+        visibility: visible !important;   /* 確保可見 */
+    }
+
+    /* 🔥 第二步：Modal Dialog */
+    #previewModal .modal-dialog {
+        display: block !important;
+        position: static !important;
+        width: 100% !important;
+        height: auto !important;
+        max-width: none !important;       /* 移除最大寬度限制 */
+        margin: 0 !important;
+        padding: 0 !important;
+        transform: none !important;       /* 🔥 移除 transform 偏移 */
+        overflow: visible !important;
+        visibility: visible !important;
+    }
+
+    /* 🔥 第三步：Modal Content */
+    #previewModal .modal-content {
+        display: block !important;
+        position: static !important;
+        width: 100% !important;
+        height: auto !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        border: none !important;
+        border-radius: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        transform: none !important;
+        overflow: visible !important;
+        visibility: visible !important;
+    }
+
+    /* 🔥 第四步：Modal Body (實際內容區域) */
+    #previewModal .modal-body,
+    #previewContent {
+        display: block !important;
+        position: static !important;
+        width: 100% !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        max-height: none !important;      /* 移除高度限制 */
+        visibility: visible !important;   /* 🔥 確保內容可見 */
+    }
+
+    /* 🔥 第五步：確保 #previewContent 內的所有內容都可見 */
+    #previewContent * {
+        visibility: visible !important;
+    }
+
+    /* 🔥 第六步：隱藏 Modal 的 Header 和 Footer */
+    #previewModal .modal-header,
+    #previewModal .modal-footer {
+        display: none !important;
+        visibility: hidden !important;
+    }
+
+    /* 🔥 第七步：隱藏 Modal Backdrop（灰色遮罩） */
+    .modal-backdrop {
+        display: none !important;
+        visibility: hidden !important;
+    }
+
+    /* ─────────────────────────────────────────────────────────
+       補充：確保腳本標籤等不影響排版
+       ───────────────────────────────────────────────────────── */
+    script,
+    style {
+        display: none !important;
+    }
+
+    /* ─────────────────────────────────────────────────────────
+       A4 頁面列印設定
+       ───────────────────────────────────────────────────────── */
+    .a4-page {
+        margin: 0 !important;          /* 零邊距，緊貼紙張邊緣 */
+        box-shadow: none !important;   /* 移除陰影（列印不需要） */
+        page-break-after: always;      /* 🔥 每頁後強制換頁 */
+        page-break-inside: avoid;      /* 避免頁面內容被切斷 */
+        visibility: visible;           /* 確保可見 */
+
+        /* 🔥 強制列印背景色（Sidebar 顏色、背景圖才會印出來） */
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        color-adjust: exact !important;
+    }
+
+    /* 最後一頁不要換頁 */
+    .a4-page:last-child {
+        page-break-after: avoid;
+    }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   第三部分：內容排版鎖定（解決 Sidebar 擋字 & 圖片過大）
+   ═══════════════════════════════════════════════════════════ */
+
+/* ─────────────────────────────────────────────────────────
+   鎖定內容區塊位置（給 Sidebar 留出空間）
+   ───────────────────────────────────────────────────────── */
+.a4-page .page-content {
+    padding-left: 130px !important;   /* 🔥 給 Sidebar (96px) 留空間 + 安全距離 */
+    padding-right: 60px !important;   /* 右邊界，避免文字頂到邊緣 */
+    padding-top: 60px !important;     /* 上邊界 */
+    padding-bottom: 60px !important;  /* 下邊界，避免內容被切掉 */
+    width: 100% !important;
+    height: 100% !important;
+    box-sizing: border-box !important; /* padding 計入總寬度 */
+}
+
+/* ─────────────────────────────────────────────────────────
+   鎖定 Sidebar 位置（確保不會跑版）
+   ───────────────────────────────────────────────────────── */
+.a4-page .absolute.left-0.w-24 {
+    width: 96px !important;   /* Tailwind w-24 = 96px，確保固定 */
+    z-index: 10;              /* 確保在內容上方 */
+}
+
+/* ─────────────────────────────────────────────────────────
+   🔥 鎖定文字排版（Word 風格）
+
+   為什麼要這樣設定？
+   - font-size: 15px（固定值，避免響應式計算）
+   - line-height: 1.8（較寬鬆，接近 Word 預設）
+   - letter-spacing: 0.5px（微調字距，增加可讀性）
+   - text-align: justify（左右對齊，像 Word 的「分散對齊」）
+   ───────────────────────────────────────────────────────── */
+.a4-page p,
+.a4-page li {
+    font-size: 15px !important;              /* 固定字體大小 */
+    line-height: 1.8 !important;             /* 🔥 1.8 倍行距（寬鬆，接近 Word） */
+    letter-spacing: 0.5px !important;        /* 字距微調 */
+    color: #1f2937 !important;               /* 深灰色（比純黑柔和） */
+    text-align: justify !important;          /* 🔥 左右對齊（Word 的分散對齊） */
+    margin-bottom: 12px !important;          /* 段落間距 */
+    word-break: break-word !important;       /* 長單字自動換行 */
+    overflow-wrap: break-word !important;    /* 避免文字溢出 */
+}
+
+/* 標題不要左右對齊 */
+.a4-page h1,
+.a4-page h2,
+.a4-page h3,
+.a4-page h4,
+.a4-page h5,
+.a4-page h6 {
+    text-align: left !important;  /* 標題靠左 */
+    line-height: 1.4 !important;  /* 標題行距較緊密 */
+}
+
+/* ─────────────────────────────────────────────────────────
+   🔥 鎖定圖片大小（防止破版）
+
+   常見問題：直立照片（手機拍的）會佔滿整頁
+   解法：限制 max-height，保持比例
+   ───────────────────────────────────────────────────────── */
+/* 🔥 不適用於 absolute 定位的圖片（可拖拽/調整大小） */
+.a4-page img:not(.absolute-positioned) {
+    max-height: 300px !important;       /* 🔥 限制最大高度 */
+    width: auto !important;             /* 寬度自動，保持比例 */
+    max-width: 100% !important;         /* 不超過容器寬度 */
+    display: block !important;          /* 區塊元素，方便置中 */
+    margin: 10px auto !important;       /* 上下 10px，左右自動置中 */
+    object-fit: contain !important;     /* 保持比例，不變形 */
+    page-break-inside: avoid !important; /* 避免圖片被切斷 */
+}
+
+/* Sidebar 內的圖片可以更小 */
+.a4-page .absolute.left-0.w-24 img {
+    max-height: 80px !important;
+    max-width: 80px !important;
+}
+
+/* 封面頁的大標題圖片可以大一點 */
+.a4-page.cover-page img {
+    max-height: 400px !important;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   第四部分：防止內容被切斷（分頁優化）
+   ═══════════════════════════════════════════════════════════ */
+
+.a4-page .content-section,
+.a4-page .section-block {
+    page-break-inside: avoid !important;  /* 避免區塊被切成兩頁 */
+    break-inside: avoid !important;       /* CSS3 標準寫法 */
+}
+
+/* 標題不要單獨留在頁尾 */
+.a4-page h1,
+.a4-page h2,
+.a4-page h3 {
+    page-break-after: avoid !important;   /* 標題後不換頁 */
+    break-after: avoid !important;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   第五部分：封面頁特殊處理
+   ═══════════════════════════════════════════════════════════ */
+
+/* 封面頁可以有不同的 padding */
+.a4-page.cover-page .page-content {
+    padding: 20mm !important;  /* 封面用 mm 單位，更精確 */
+}
+
+/* 封面不顯示頁碼 */
+.a4-page.cover-page .page-number,
+.a4-page.no-page-number .page-number {
+    display: none !important;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   第六部分：頁碼樣式
+   ═══════════════════════════════════════════════════════════ */
+
+.a4-page .page-number {
+    position: absolute !important;
+    bottom: 20px !important;
+    right: 60px !important;
+    font-size: 12px !important;
+    color: #666 !important;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   補充：列印時的其他優化
+   ═══════════════════════════════════════════════════════════ */
+
+@media print {
+    /* 移除連結底線 */
+    a {
+        text-decoration: none !important;
+        color: inherit !important;
+    }
+
+    /* 確保表格不被切斷 */
+    table {
+        page-break-inside: avoid !important;
+    }
+
+    /* 確保列表項目不被切斷 */
+    li {
+        page-break-inside: avoid !important;
+    }
+
+    /* 🔥 列印時隱藏 Ribbon 工具列 */
+    .ribbon-container {
+        display: none !important;
+    }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Microsoft Office 風格 Ribbon 工具列樣式
+   ═══════════════════════════════════════════════════════════ */
+
+:root {
+    --ribbon-bg: #f3f2f1;
+    --ribbon-hover: #e1dfdd;
+    --ribbon-border: #e1dfdd;
+    --ribbon-primary: #106ebe;
+    --ribbon-text: #252423;
+}
+
+/* Ribbon 容器 */
+.ribbon-container {
+    width: 100%;
+    background-color: #fff;
+    border-bottom: 1px solid #d2d0ce;
+    margin: 0 0 20px 0;  /* 🔥 只保留底部間距，頂部和兩側貼合 */
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* 第一列：標籤頁 (Tabs) */
+.ribbon-tabs {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 10px;
+    background-color: #fff;
+    height: 36px;
+    border-bottom: 1px solid #d2d0ce;
+}
+
+.tab-list {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    height: 100%;
+}
+
+.tab-item {
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    position: relative;
+    color: #605e5c;
+    font-size: 13px;
+    transition: all 0.2s;
+    user-select: none;
+}
+
+.tab-item:hover {
+    background-color: #f3f2f1;
+    color: #201f1e;
+}
+
+/* 選中狀態 */
+.tab-item.active {
+    font-weight: 600;
+    color: var(--ribbon-primary);
+}
+
+.tab-item.active::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 10px;
+    right: 10px;
+    height: 3px;
+    background-color: var(--ribbon-primary);
+    border-top-left-radius: 2px;
+    border-top-right-radius: 2px;
+}
+
+/* 第二列：工具列 (Toolbar) */
+.ribbon-toolbar {
+    display: flex;
+    background-color: var(--ribbon-bg);
+    min-height: 100px;
+    padding: 4px 8px;
+    overflow-x: auto;
+}
+
+.toolbar-content {
+    display: flex;
+    width: 100%;
+    gap: 4px;
+}
+
+/* 群組 (Group) */
+.group {
+    display: flex;
+    padding: 0 8px;
+    border-right: 1px solid var(--ribbon-border);
+    margin-right: 4px;
+    align-items: flex-start;
+    position: relative;
+    padding-bottom: 18px;
+}
+
+.group:last-child {
+    border-right: none;
+}
+
+/* 群組標籤 */
+.group-label {
+    position: absolute;
+    bottom: 2px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 11px;
+    color: #666;
+    white-space: nowrap;
+}
+
+/* 大按鈕 (圖標在上，文字在下) */
+.btn-large {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 76px;
+    padding: 8px 12px;
+    min-width: 60px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    text-align: center;
+    border-radius: 4px;
+    transition: all 0.2s;
+    user-select: none;
+}
+
+.btn-large:hover {
+    background-color: var(--ribbon-hover);
+    border-color: #c7c6c5;
+}
+
+.btn-large:active {
+    background-color: #d2d0ce;
+}
+
+.btn-large i {
+    font-size: 24px;
+    margin-bottom: 6px;
+    color: #333;
+}
+
+.btn-large span {
+    font-size: 12px;
+    line-height: 1.2;
+    color: var(--ribbon-text);
+}
+
+/* 樣式庫 (Gallery) 容器 */
+.style-gallery-container {
+    display: flex;
+    align-items: flex-start;
+    height: 100%;
+    padding: 4px 0;
+}
+
+.style-gallery-box {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    width: 480px;
+    height: 76px;
+    border: 1px solid #d2d0ce;
+    background: #fff;
+    padding: 6px;
+    margin-right: 2px;
+    border-radius: 4px;
+}
+
+/* 樣式卡片 */
+.style-card {
+    min-width: 100px;
+    height: 62px;
+    border: 2px solid transparent;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 6px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.2s;
+    background: #fafafa;
+}
+
+.style-card:hover {
+    background-color: #f0f0f0;
+    border-color: var(--ribbon-primary);
+    transform: translateY(-2px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.style-card.active {
+    border-color: var(--ribbon-primary);
+    background-color: #e3f2fd;
+}
+
+.style-name {
+    font-size: 10px;
+    color: #666;
+    margin-top: auto;
+    text-align: center;
+    line-height: 1.2;
+}
+
+/* 版型預覽 */
+.template-preview {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.preview-mini-page {
+    width: 30px;
+    height: 42px;
+    border: 1px solid #d2d0ce;
+    background: white;
+    position: relative;
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.preview-sidebar {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 8px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.preview-sidebar-right {
+    right: 0;
+}
+
+.preview-sidebar-left {
+    left: 0;
+}
+
+.preview-content {
+    position: absolute;
+    top: 4px;
+    left: 10px;
+    right: 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.preview-sidebar-left ~ .preview-content {
+    left: 10px;
+    right: 2px;
+}
+
+.preview-line {
+    height: 2px;
+    background: #ddd;
+    border-radius: 1px;
+}
+
+.preview-line-title {
+    height: 3px;
+    background: #667eea;
+    width: 100%;
+}
+
+.preview-line-short {
+    width: 60%;
+}
+
+.preview-line-medium {
+    width: 80%;
+}
+
+/* 捲動按鈕 */
+.gallery-scroll-btns {
+    display: flex;
+    flex-direction: column;
+    height: 76px;
+    width: 18px;
+    border: 1px solid #d2d0ce;
+    background: #fff;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.scroll-btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 10px;
+    color: #605e5c;
+    transition: background-color 0.2s;
+}
+
+.scroll-btn:hover {
+    background-color: #e1dfdd;
+}
+
+.scroll-btn + .scroll-btn {
+    border-top: 1px solid #d2d0ce;
+}
+
+/* 版型切換載入動畫 */
+.template-loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+.loading-content {
+    text-align: center;
+    padding: 40px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.loading-content p {
+    color: #333;
+    font-size: 16px;
+    margin: 0;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   文字格式化控制元件樣式
+   ═══════════════════════════════════════════════════════════ */
+
+/* 字體選擇器 */
+.font-selector-wrapper {
+    display: flex;
+    align-items: center;
+    height: 76px;
+}
+
+.font-family-select {
+    height: 32px;
+    padding: 0 8px;
+    border: 1px solid #d2d0ce;
+    border-radius: 4px;
+    background-color: #fff;
+    font-size: 13px;
+    color: var(--ribbon-text);
+    cursor: pointer;
+    min-width: 140px;
+    transition: all 0.2s;
+}
+
+.font-family-select:hover {
+    background-color: #f3f2f1;
+    border-color: #c7c6c5;
+}
+
+.font-family-select:focus {
+    outline: none;
+    border-color: var(--ribbon-primary);
+    box-shadow: 0 0 0 2px rgba(16, 110, 190, 0.2);
+}
+
+/* 字體大小控制區 */
+.font-size-controls {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: 76px;
+}
+
+.font-size-select {
+    height: 32px;
+    padding: 0 8px;
+    border: 1px solid #d2d0ce;
+    border-radius: 4px;
+    background-color: #fff;
+    font-size: 13px;
+    color: var(--ribbon-text);
+    cursor: pointer;
+    min-width: 60px;
+    transition: all 0.2s;
+}
+
+.font-size-select:hover {
+    background-color: #f3f2f1;
+    border-color: #c7c6c5;
+}
+
+.font-size-select:focus {
+    outline: none;
+    border-color: var(--ribbon-primary);
+    box-shadow: 0 0 0 2px rgba(16, 110, 190, 0.2);
+}
+
+/* 圖標按鈕（小按鈕，用於工具列） */
+.btn-icon {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    background-color: transparent;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: #333;
+    font-size: 14px;
+}
+
+.btn-icon:hover {
+    background-color: var(--ribbon-hover);
+    border-color: #c7c6c5;
+}
+
+.btn-icon:active,
+.btn-icon.active {
+    background-color: #d2d0ce;
+    border-color: var(--ribbon-primary);
+    color: var(--ribbon-primary);
+}
+
+.btn-icon i {
+    font-size: 14px;
+}
+
+/* 文字樣式控制區 */
+.text-style-controls {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: 76px;
+}
+
+/* 顏色選擇器包裝 */
+.color-picker-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 76px;
+    position: relative;
+}
+
+.color-palette {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+}
+
+.color-swatch {
+    width: 24px;
+    height: 24px;
+    border: 2px solid #d2d0ce;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+}
+
+.color-swatch:hover {
+    transform: scale(1.1);
+    border-color: var(--ribbon-primary);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.color-swatch:active {
+    transform: scale(0.95);
+}
+
+.color-swatch.custom-color-trigger {
+    background: linear-gradient(135deg,
+        #ff0000 0%, #ff7f00 16.66%, #ffff00 33.33%,
+        #00ff00 50%, #0000ff 66.66%, #4b0082 83.33%, #9400d3 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.color-swatch.custom-color-trigger i {
+    color: white;
+    font-size: 12px;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5));
+}
+
+.font-color-picker {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    pointer-events: none;
+}
+
+/* 文字對齊控制區 */
+.text-align-controls {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: 76px;
+}

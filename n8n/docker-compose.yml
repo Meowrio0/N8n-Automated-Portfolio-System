@@ -1,0 +1,48 @@
+version: '3.7'
+
+services:
+  n8n:
+    build: .
+    restart: always
+    expose:
+      - "5678"
+    environment:
+      - N8N_BASIC_AUTH_ACTIVE=true
+      - N8N_BASIC_AUTH_USER=admin
+      - N8N_BASIC_AUTH_PASSWORD=ko135790
+      - N8N_HOST=localhost
+      - N8N_PORT=5678
+      - N8N_EDITOR_BASE_URL=http://localhost
+      - WEBHOOK_URL=http://localhost/
+      - N8N_PUSH_BACKEND=sse
+      - N8N_SECURE_COOKIE=false
+      - N8N_PROXY_HOPS=1
+      - TZ=Asia/Taipei
+      - N8N_DISABLE_FILE_ACCESS_RESTRICTIONS=true
+      - NODE_FUNCTION_ALLOW_BUILTIN=fs,path,child_process,http
+      # MySQL 資料庫設定 (XAMPP) - 注意：這些設定目前不會生效,因為 n8n 預設使用 SQLite
+      - DB_HOST=host.docker.internal
+      - DB_USER=root
+      - DB_PASSWORD=
+      - DB_NAME=n8n_auto_protfolio
+      - DB_PORT=3306
+      # 權限設定
+      - N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS=false
+    volumes:
+      - ./n8n_data:/home/node/.n8n
+      - n8n_uploads:/home/node/uploads
+
+  nginx:
+    image: nginx:alpine
+    restart: always
+    ports:
+      - "5678:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./n8n_data:/home/node/.n8n:ro
+      - n8n_uploads:/home/node/uploads:ro
+    depends_on:
+      - n8n
+
+volumes:
+  n8n_uploads:

@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>韋詠祥 - 交大資工備審資料</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+
+    <style>
+      * {
+        font-family: "Noto Sans TC", sans-serif;
+      }
+
+      @page {
+        size: A4;
+        margin: 0;
+      }
+
+      @media print {
+        .page {
+          page-break-after: always;
+        }
+      }
+    </style>
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              resume: "#888",
+              bio: "#3498db",
+              study: "#2ecc71",
+              other: "#e91e63",
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body class="bg-gray-200 flex justify-center p-5">
+    <div class="flex flex-col gap-5">
+      <!-- 第 1 頁：目錄 -->
+      <div class="page w-[210mm] h-[297mm] bg-white shadow-lg flex">
+        <!-- 左側裝飾邊欄 -->
+        <div
+          class="w-20 bg-white border-r-2 border-dotted border-gray-400 flex flex-col items-center pt-12 px-2"
+        >
+          <div
+            class="text-gray-600 text-xs font-medium tracking-wide mb-1"
+            style="writing-mode: vertical-rl"
+          >
+            交大資訊工程學系
+          </div>
+          <div
+            class="text-gray-600 text-xs font-medium tracking-wide mb-4"
+            style="writing-mode: vertical-rl"
+          >
+            備審資料
+          </div>
+          <div
+            class="mb-10 text-base font-bold tracking-wide"
+            style="writing-mode: vertical-rl"
+          >
+            韋詠祥
+          </div>
+
+          <div
+            class="w-9 py-4 rounded-full border border-gray-300 bg-white flex items-center justify-center text-xs text-gray-500 tracking-wide mb-3 shadow-sm"
+            style="writing-mode: vertical-rl"
+          >
+            簡歷
+          </div>
+          <div
+            class="w-9 py-4 rounded-full border border-gray-300 bg-white flex items-center justify-center text-xs text-gray-500 tracking-wide mb-3 shadow-sm"
+            style="writing-mode: vertical-rl"
+          >
+            自傳
+          </div>
+          <div
+            class="w-9 py-5 rounded-full border border-gray-300 bg-white flex items-center justify-center text-xs text-gray-500 tracking-wide mb-3 shadow-sm"
+            style="writing-mode: vertical-rl"
+          >
+            讀書計畫
+          </div>
+          <div
+            class="w-9 py-5 rounded-full border border-gray-300 bg-white flex items-center justify-center text-xs text-gray-500 tracking-wide shadow-sm"
+            style="writing-mode: vertical-rl"
+          >
+            其他資料
+          </div>
+        </div>
+
+        <!-- 主要內容 -->
+        <div class="flex-1 p-16 relative">
+          <h1 class="text-5xl mb-10 text-gray-700 font-bold">目錄</h1>
+          <p class="text-sm text-gray-600 mb-10">
+            此份備審資料由韋詠祥整理、何浩宇協助設計，以 CC BY-NC
+            授權釋出，供後輩們參考。
+          </p>
+
+          <ul class="list-none mt-10">
+            <li
+              class="flex justify-between mb-4 text-lg border-b border-dotted border-gray-300 pb-1"
+            >
+              <span class="bg-white pr-3 z-10">壹、自傳</span>
+              <span class="bg-white pl-3 z-10">4</span>
+            </li>
+            <li
+              class="flex justify-between mb-4 text-lg border-b border-dotted border-gray-300 pb-1"
+            >
+              <span class="bg-white pr-3 z-10">　一、家庭背景</span>
+              <span class="bg-white pl-3 z-10">4</span>
+            </li>
+            <li
+              class="flex justify-between mb-4 text-lg border-b border-dotted border-gray-300 pb-1"
+            >
+              <span class="bg-white pr-3 z-10">　二、學習歷程</span>
+              <span class="bg-white pl-3 z-10">4</span>
+            </li>
+            <li
+              class="flex justify-between mb-4 text-lg border-b border-dotted border-gray-300 pb-1"
+            >
+              <span class="bg-white pr-3 z-10">　三、個人特質</span>
+              <span class="bg-white pl-3 z-10">7</span>
+            </li>
+            <li
+              class="flex justify-between mb-4 text-lg border-b border-dotted border-gray-300 pb-1"
+            >
+              <span class="bg-white pr-3 z-10">貳、讀書計畫</span>
+              <span class="bg-white pl-3 z-10">8</span>
+            </li>
+            <li
+              class="flex justify-between mb-4 text-lg border-b border-dotted border-gray-300 pb-1"
+            >
+              <span class="bg-white pr-3 z-10">參、其他資料</span>
+              <span class="bg-white pl-3 z-10">10</span>
+            </li>
+          </ul>
+
+          <div
+            class="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-sm text-gray-400"
+          >
+            1
+          </div>
+        </div>
+      </div>
+
+      <!-- 第 2 頁：簡歷 -->
+      <div class="page w-[210mm] h-[297mm] bg-white shadow-lg flex">
+        <!-- 左側裝飾邊欄 -->
+        <div
+          class="w-20 bg-white border-r-2 border-dotted border-gray-400 flex flex-col items-center pt-12 px-2"
+        >
+          <div
+            class="text-gray-600 text-xs font-medium tracking-wide mb-1"
+            style="writing-mode: vertical-rl"
+          >
+            交大資訊工程學系
+          </div>
+          <div
+            class="text-gray-600 text-xs font-medium tracking-wide mb-4"
+            style="writing-mode: vertical-rl"
+          >
+            備審資料
+          </div>
+          <div
+            class="mb-10 text-base font-bold tracking-wide"
+            style="writing-mode: vertical-rl"
+          >
+            韋詠祥
+          </div>
+
+          <div
+            class="w-9 py-4 rounded-full border border-resume bg-resume text-white flex items-center justify-center text-xs tracking-wide mb-3 shadow-sm"
+            style="writing-mode: vertical-rl"
+          >
+            簡歷
+          </div>
+          <div
+            class="w-9 py-4 rounded-full border border-gray-300 bg-white flex items-center justify-center text-xs text-gray-500 tracking-wide mb-3 shadow-sm"
+            style="writing-mode: vertical-rl"
+          >
+            自傳
+          </div>
+          <div
+            class="w-9 py-5 rounded-full border border-gray-300 bg-white flex items-center justify-center text-xs text-gray-500 tracking-wide mb-3 shadow-sm"
+            style="writing-mode: vertical-rl"
+          >
+            讀書計畫
+          </div>
+          <div
+            class="w-9 py-5 rounded-full border border-gray-300 bg-white flex items-center justify-center text-xs text-gray-500 tracking-wide shadow-sm"
+            style="writing-mode: vertical-rl"
+          >
+            其他資料
+          </div>
+        </div>
+
+        <!-- 主要內容 -->
+        <div class="flex-1 p-16 relative">
+          <div
+            class="flex justify-between items-start mb-10 border-b-2 border-dotted border-gray-300 pb-8"
+          >
+            <div class="flex-1">
+              <div class="text-sm text-gray-500 mb-3">基本資料</div>
+              <h2 class="text-4xl font-bold mb-6">姓名：韋詠祥</h2>
+              <div class="flex mb-3">
+                <span class="font-bold w-16 text-gray-600">生日</span>
+                <span>90 年 6 月 4 日</span>
+              </div>
+              <div class="flex mb-3">
+                <span class="font-bold w-16 text-gray-600">信箱</span>
+                <span>me@sean.taipei</span>
+              </div>
+              <div class="flex mb-3">
+                <span class="font-bold w-16 text-gray-600">專長</span>
+                <span>C++、Linux、Shell、PHP、潛水</span>
+              </div>
+              <div class="flex mb-3">
+                <span class="font-bold w-16 text-gray-600">興趣</span>
+                <span>桌球、游泳、單車</span>
+              </div>
+            </div>
+            <div
+              class="w-36 h-36 rounded-full overflow-hidden border-4 border-white shadow-lg ml-8"
+            >
+              <img
+                src="https://via.placeholder.com/150"
+                alt="韋詠祥照片"
+                class="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+
+          <div class="border-l-4 border-resume pl-4 mb-5">
+            <h3 class="m-0 text-xl font-semibold">獲獎紀錄</h3>
+          </div>
+          <table class="w-full border-collapse mb-8">
+            <tr class="hover:bg-gray-50">
+              <th
+                class="w-24 p-3 text-left text-gray-600 font-normal align-top border-b border-gray-200"
+              >
+                2019
+              </th>
+              <td class="p-3 text-left border-b border-gray-200">
+                AIS3 EOF 資安搶旗賽 <strong>第 4 名</strong>
+              </td>
+            </tr>
+            <tr class="hover:bg-gray-50">
+              <th
+                class="w-24 p-3 text-left text-gray-600 font-normal align-top border-b border-gray-200"
+              >
+                2018
+              </th>
+              <td class="p-3 text-left border-b border-gray-200">
+                資策會資安技能金盾獎 <strong>決賽唯一高中生</strong>
+              </td>
+            </tr>
+            <tr class="hover:bg-gray-50">
+              <th
+                class="w-24 p-3 text-left text-gray-600 font-normal align-top border-b border-gray-200"
+              >
+                2018
+              </th>
+              <td class="p-3 text-left border-b border-gray-200">
+                T 貓盃資安競賽 高中職組 <strong>第 1 名</strong>
+              </td>
+            </tr>
+            <tr class="hover:bg-gray-50">
+              <th
+                class="w-24 p-3 text-left text-gray-600 font-normal align-top border-b border-gray-200"
+              >
+                2017
+              </th>
+              <td class="p-3 text-left border-b border-gray-200">
+                國網中心 CDX 雲端資安攻防競賽 <strong>第 3 名</strong>
+              </td>
+            </tr>
+          </table>
+
+          <div class="border-l-4 border-resume pl-4 mb-5">
+            <h3 class="m-0 text-xl font-semibold">主要開發專案</h3>
+          </div>
+          <table class="w-full border-collapse mb-8">
+            <tr class="hover:bg-gray-50">
+              <th
+                class="w-32 p-3 text-left text-gray-600 font-normal align-top border-b border-gray-200"
+              >
+                學測五選四<br />篩選工具
+              </th>
+              <td class="p-3 text-left border-b border-gray-200">
+                自行架設 Linux 伺服器提供資料、配合 JavaScript 前端即時執行
+              </td>
+            </tr>
+            <tr class="hover:bg-gray-50">
+              <th
+                class="w-32 p-3 text-left text-gray-600 font-normal align-top border-b border-gray-200"
+              >
+                Telegreat
+              </th>
+              <td class="p-3 text-left border-b border-gray-200">
+                電腦版 Telegreat 第三方用戶端，使用 Qt 實現跨平台版本
+              </td>
+            </tr>
+            <tr class="hover:bg-gray-50">
+              <th
+                class="w-32 p-3 text-left text-gray-600 font-normal align-top border-b border-gray-200"
+              >
+                HiNet<br />維修通知
+              </th>
+              <td class="p-3 text-left border-b border-gray-200">
+                使用 PHP 腳本搭配 cronjob 自動排程發佈至各大社群平台
+              </td>
+            </tr>
+          </table>
+
+          <div
+            class="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-sm text-gray-400"
+          >
+            2
+          </div>
+        </div>
+      </div>
+
+      <!-- 第 4 頁：壹、自傳 -->
+      <div class="page w-[210mm] h-[297mm] bg-white shadow-lg flex">
+        <!-- 左側裝飾邊欄 -->
+        <div
+          class="w-20 bg-white border-r-2 border-dotted border-gray-400 flex flex-col items-center pt-12 px-2"
+        >
+          <div
+            class="text-gray-600 text-xs font-medium tracking-wide mb-1"
+            style="writing-mode: vertical-rl"
+          >
+            交大資訊工程學系
+          </div>
+          <div
+            class="text-gray-600 text-xs font-medium tracking-wide mb-4"
+            style="writing-mode: vertical-rl"
+          >
+            備審資料
+          </div>
+          <div
+            class="mb-10 text-base font-bold tracking-wide"
+            style="writing-mode: vertical-rl"
+          >
+            韋詠祥
+          </div>
+
+          <div
+            class="w-9 py-4 rounded-full border border-gray-300 bg-white flex items-center justify-center text-xs text-gray-500 tracking-wide mb-3 shadow-sm"
+            style="writing-mode: vertical-rl"
+          >
+            簡歷
+          </div>
+          <div
+            class="w-9 py-4 rounded-full border border-bio bg-bio text-white flex items-center justify-center text-xs tracking-wide mb-3 shadow-sm"
+            style="writing-mode: vertical-rl"
+          >
+            自傳
+          </div>
+          <div
+            class="w-9 py-5 rounded-full border border-gray-300 bg-white flex items-center justify-center text-xs text-gray-500 tracking-wide mb-3 shadow-sm"
+            style="writing-mode: vertical-rl"
+          >
+            讀書計畫
+          </div>
+          <div
+            class="w-9 py-5 rounded-full border border-gray-300 bg-white flex items-center justify-center text-xs text-gray-500 tracking-wide shadow-sm"
+            style="writing-mode: vertical-rl"
+          >
+            其他資料
+          </div>
+        </div>
+
+        <!-- 主要內容 -->
+        <div class="flex-1 p-16 relative">
+          <h1 class="text-5xl mb-10 text-bio font-bold">壹、自傳</h1>
+
+          <h2 class="text-3xl mt-8 mb-5 border-l-4 border-gray-800 pl-4">
+            一、家庭背景
+          </h2>
+          <p class="leading-relaxed mb-4 text-justify">
+            我是來自新北市立清水高級中學的韋詠祥，爸爸以鐵工為業，媽媽是家庭主婦，父母從小灌輸我對自己未來負責的態度，讓我自由選擇生涯，使我有機會探索自己有興趣的事物，雖然家人對資訊領域不甚了解，但當我發覺對程式的熱愛時，家人非常支持我奔向程式的世界。
+          </p>
+
+          <h2 class="text-3xl mt-8 mb-5 border-l-4 border-gray-800 pl-4">
+            二、學習歷程
+          </h2>
+
+          <h3 class="text-xl mt-6 mb-3 font-semibold text-gray-700">
+            程式啟蒙 - 開啟自學之路
+          </h3>
+          <p class="leading-relaxed mb-4 text-justify">
+            國小電腦課接觸到 Scratch
+            後，開啟了我對程式的興趣。國中經由遊戲論壇，接觸到了資訊社群，從小對程式與資訊科技有興趣的我，得知有這些資源後，便將電腦換成了
+            Ubuntu
+            系統，在遇到不懂的部分就立即去搜尋，過程中因大量閱讀資訊，我有了極大的成長。
+          </p>
+          <p class="leading-relaxed mb-4 text-justify">
+            國三開始協助母校土城國中管理校內數十台網路設備（Routers），原先要花幾個小時手動打開管理頁面，對於寧願花時間除錯，也不喜歡重複瑣事的我，用了十多分鐘，讓電腦自己批量部署新設定，從此次
+            Shell Script
+            實戰經驗後，我發覺程式能解決生活中許多不便，奠定我往程式發展的決心。
+          </p>
+
+          <h3 class="text-xl mt-6 mb-3 font-semibold text-gray-700">
+            資訊安全 - 始於偶然的發現漏洞
+          </h3>
+          <p class="leading-relaxed mb-4 text-justify">
+            就讀高中後，高一時就在校務系統發現漏洞，易造成惡意人士針對特定欄位進行窮舉，秉持著白帽駭客的精神，立即將發現通報至
+            HITCON ZeroDay
+            平台，前後花費一個月協助廠商修補；寒假線上填寫輔導資料時，在操作過程中也意外地發現程式邏輯與權限控管不當，易進一步導致個資外洩，同樣立即向
+            HITCON ZeroDay 平台回報，防止個資流入有心人士手中。
+          </p>
+
+          <div
+            class="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-sm text-gray-400"
+          >
+            4
+          </div>
+        </div>
+      </div>
+
+      <!-- 第 8 頁：貳、讀書計畫 -->
+      <div class="page w-[210mm] h-[297mm] bg-white shadow-lg flex">
+        <!-- 左側裝飾邊欄 -->
+        <div
+          class="w-20 bg-white border-r-2 border-dotted border-gray-400 flex flex-col items-center pt-12 px-2"
+        >
+          <div
+            class="text-gray-600 text-xs font-medium tracking-wide mb-1"
+            style="writing-mode: vertical-rl"
+          >
+            交大資訊工程學系
+          </div>
+          <div
+            class="text-gray-600 text-xs font-medium tracking-wide mb-4"
+            style="writing-mode: vertical-rl"
+          >
+            備審資料
+          </div>
+          <div
+            class="mb-10 text-base font-bold tracking-wide"
+            style="writing-mode: vertical-rl"
+          >
+            韋詠祥
+          </div>
+
+          <div
+            class="w-9 py-4 rounded-full border border-gray-300 bg-white flex items-center justify-center text-xs text-gray-500 tracking-wide mb-3 shadow-sm"
+            style="writing-mode: vertical-rl"
+          >
+            簡歷
+          </div>
+          <div
+            class="w-9 py-4 rounded-full border border-gray-300 bg-white flex items-center justify-center text-xs text-gray-500 tracking-wide mb-3 shadow-sm"
+            style="writing-mode: vertical-rl"
+          >
+            自傳
+          </div>
+          <div
+            class="w-9 py-5 rounded-full border border-study bg-study text-white flex items-center justify-center text-xs tracking-wide mb-3 shadow-sm"
+            style="writing-mode: vertical-rl"
+          >
+            讀書計畫
+          </div>
+          <div
+            class="w-9 py-5 rounded-full border border-gray-300 bg-white flex items-center justify-center text-xs text-gray-500 tracking-wide shadow-sm"
+            style="writing-mode: vertical-rl"
+          >
+            其他資料
+          </div>
+        </div>
+
+        <!-- 主要內容 -->
+        <div class="flex-1 p-16 relative">
+          <h1 class="text-5xl mb-10 text-study font-bold">貳、讀書計畫</h1>
+
+          <h2 class="text-3xl mt-8 mb-5 border-l-4 border-gray-800 pl-4">
+            一、申請動機
+          </h2>
+
+          <h3 class="text-xl mt-6 mb-3 font-semibold text-gray-700">
+            個人特質
+          </h3>
+          <p class="leading-relaxed mb-4 text-justify">
+            自國中接觸程式設計後，日漸開始對資訊產生興趣，在一次又一次達成目標的過程中，成就感使現在的我具有強烈的學習熱忱。
+          </p>
+          <p class="leading-relaxed mb-4 text-justify">
+            在追求知識的過程中，我培養了自學的能力，透過搜集網路上零碎的資料，吸收內化為自身知識。隨著能力的累積，零散的資源已不能滿足我學習的渴望，希望接受正規教育，從基礎開始學起，重新鞏固自身知識。
+          </p>
+
+          <h3 class="text-xl mt-6 mb-3 font-semibold text-gray-700">
+            為何選擇資工
+          </h3>
+          <p class="leading-relaxed mb-4 text-justify">
+            以往都是透過網路上自學，對於原理不甚理解，但我不僅僅滿足於會寫程式，更想了解背後的原理，期望能進入資訊工程系接受正規教育，以紮實的基礎理論澆灌心靈。
+          </p>
+          <p class="leading-relaxed mb-4 text-justify">
+            知識面將決定思考的廣度，在資訊爆炸的年代，時常補充科技新知使我能夠更敏銳地發現問題；知識鍊將決定思考的深度，經過系統式教育的洗禮後，我將能更優雅地解決問題。
+          </p>
+
+          <h3 class="text-xl mt-6 mb-3 font-semibold text-gray-700">
+            為何就讀交大
+          </h3>
+          <p class="leading-relaxed mb-4 text-justify">
+            高中廣泛探索興趣後，開始對於資訊安全、行動網路理論基礎感興趣，在交大不僅有豐富的學習資源，在資安方面更具有強大的師資陣容，經過詢問學長姐經驗後，交大絕對是我完美的選擇。
+          </p>
+
+          <div
+            class="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-sm text-gray-400"
+          >
+            8
+          </div>
+        </div>
+      </div>
+
+      <!-- 第 10 頁：其他資料總覽 -->
+      <div class="page w-[210mm] h-[297mm] bg-white shadow-lg flex">
+        <!-- 左側裝飾邊欄 -->
+        <div
+          class="w-20 bg-white border-r-2 border-dotted border-gray-400 flex flex-col items-center pt-12 px-2"
+        >
+          <div
+            class="text-gray-600 text-xs font-medium tracking-wide mb-1"
+            style="writing-mode: vertical-rl"
+          >
+            交大資訊工程學系
+          </div>
+          <div
+            class="text-gray-600 text-xs font-medium tracking-wide mb-4"
+            style="writing-mode: vertical-rl"
+          >
+            備審資料
+          </div>
+          <div
+            class="mb-10 text-base font-bold tracking-wide"
+            style="writing-mode: vertical-rl"
+          >
+            韋詠祥
+          </div>
+
+          <div
+            class="w-9 py-4 rounded-full border border-gray-300 bg-white flex items-center justify-center text-xs text-gray-500 tracking-wide mb-3 shadow-sm"
+            style="writing-mode: vertical-rl"
+          >
+            簡歷
+          </div>
+          <div
+            class="w-9 py-4 rounded-full border border-gray-300 bg-white flex items-center justify-center text-xs text-gray-500 tracking-wide mb-3 shadow-sm"
+            style="writing-mode: vertical-rl"
+          >
+            自傳
+          </div>
+          <div
+            class="w-9 py-5 rounded-full border border-gray-300 bg-white flex items-center justify-center text-xs text-gray-500 tracking-wide mb-3 shadow-sm"
+            style="writing-mode: vertical-rl"
+          >
+            讀書計畫
+          </div>
+          <div
+            class="w-9 py-5 rounded-full border border-other bg-other text-white flex items-center justify-center text-xs tracking-wide shadow-sm"
+            style="writing-mode: vertical-rl"
+          >
+            其他資料
+          </div>
+        </div>
+
+        <!-- 主要內容 -->
+        <div class="flex-1 p-16 relative">
+          <h1 class="text-5xl mb-10 text-other font-bold">參、其他資料</h1>
+
+          <div class="flex justify-center gap-5 mb-10">
+            <span
+              class="py-1 px-4 border border-dotted border-gray-300 rounded-full text-xs text-gray-500"
+              >獲獎紀錄</span
+            >
+            <span
+              class="py-1 px-4 border border-dotted border-gray-300 rounded-full text-xs text-gray-500"
+              >專案開發</span
+            >
+            <span
+              class="py-1 px-4 border border-dotted border-gray-300 rounded-full text-xs text-gray-500"
+              >社群參與</span
+            >
+            <span
+              class="py-1 px-4 border border-dotted border-gray-300 rounded-full text-xs text-gray-500"
+              >漏洞回報</span
+            >
+            <span
+              class="py-1 px-4 border border-dotted border-gray-300 rounded-full text-xs text-gray-500"
+              >網路交流</span
+            >
+            <span
+              class="py-1 px-4 border border-dotted border-gray-300 rounded-full text-xs text-gray-500"
+              >休閒興趣</span
+            >
+          </div>
+
+          <div class="grid grid-cols-4 gap-8 mt-10">
+            <!-- 獲獎紀錄 -->
+            <div class="flex flex-col items-center text-center">
+              <div
+                class="w-20 h-20 mb-4 flex items-center justify-center text-5xl text-gray-600"
+              >
+                <i class="fas fa-flag-checkered"></i>
+              </div>
+              <div class="text-sm font-bold mb-1 leading-snug">
+                AIS3 EOF 競賽
+              </div>
+              <div class="text-xs text-gray-600">第 4 名</div>
+            </div>
+            <div class="flex flex-col items-center text-center">
+              <div
+                class="w-20 h-20 mb-4 flex items-center justify-center text-5xl text-gray-600"
+              >
+                <i class="fas fa-cat"></i>
+              </div>
+              <div class="text-sm font-bold mb-1 leading-snug">
+                T 貓盃資安競賽
+              </div>
+              <div class="text-xs text-gray-600">高中職組 第 1 名</div>
+            </div>
+            <div class="flex flex-col items-center text-center">
+              <div
+                class="w-20 h-20 mb-4 flex items-center justify-center text-5xl text-gray-600"
+              >
+                <i class="fas fa-shield-alt"></i>
+              </div>
+              <div class="text-sm font-bold mb-1 leading-snug">
+                資安技能金盾獎
+              </div>
+              <div class="text-xs text-gray-600">決賽唯一高中隊伍</div>
+            </div>
+            <div class="flex flex-col items-center text-center">
+              <div
+                class="w-20 h-20 mb-4 flex items-center justify-center text-5xl text-gray-600"
+              >
+                <i class="fas fa-server"></i>
+              </div>
+              <div class="text-sm font-bold mb-1 leading-snug">
+                CDX 攻防競賽
+              </div>
+              <div class="text-xs text-gray-600">第 3 名</div>
+            </div>
+
+            <!-- 專案 -->
+            <div class="flex flex-col items-center text-center">
+              <div
+                class="w-20 h-20 mb-4 flex items-center justify-center bg-black text-white rounded text-xl font-bold"
+              >
+                Sean
+              </div>
+              <div class="text-sm font-bold mb-1 leading-snug">學測五選四</div>
+              <div class="text-xs text-gray-600">Web (JavaScript)</div>
+            </div>
+            <div class="flex flex-col items-center text-center">
+              <div
+                class="w-20 h-20 mb-4 flex items-center justify-center text-5xl"
+              >
+                <i class="fab fa-telegram" style="color: #0088cc"></i>
+              </div>
+              <div class="text-sm font-bold mb-1 leading-snug">
+                Telegreat Desktop
+              </div>
+              <div class="text-xs text-gray-600">Qt (C++)</div>
+            </div>
+
+            <!-- 社群 -->
+            <div class="flex flex-col items-center text-center">
+              <div
+                class="w-20 h-20 mb-4 flex items-center justify-center text-2xl font-bold text-study"
+              >
+                SITCON
+              </div>
+              <div class="text-sm font-bold mb-1 leading-snug">SITCON 年會</div>
+              <div class="text-xs text-gray-600">2019 行政組/講者</div>
+            </div>
+            <div class="flex flex-col items-center text-center">
+              <div
+                class="w-20 h-20 mb-4 flex items-center justify-center text-2xl font-bold text-study"
+              >
+                COSCUP
+              </div>
+              <div class="text-sm font-bold mb-1 leading-snug">開源人年會</div>
+              <div class="text-xs text-gray-600">2017 場務組員</div>
+            </div>
+
+            <!-- 網路交流 -->
+            <div class="flex flex-col items-center text-center">
+              <div
+                class="w-20 h-20 mb-4 flex items-center justify-center text-5xl text-gray-800"
+              >
+                <i class="fab fa-github"></i>
+              </div>
+              <div class="text-sm font-bold mb-1 leading-snug">GitHub</div>
+              <div class="text-xs text-gray-600">開源專案貢獻</div>
+            </div>
+            <div class="flex flex-col items-center text-center">
+              <div
+                class="w-20 h-20 mb-4 flex items-center justify-center text-5xl"
+                style="color: #f48024"
+              >
+                <i class="fab fa-stack-overflow"></i>
+              </div>
+              <div class="text-sm font-bold mb-1 leading-snug">
+                StackOverflow
+              </div>
+              <div class="text-xs text-gray-600">Top 9% 貢獻者</div>
+            </div>
+            <div class="flex flex-col items-center text-center">
+              <div
+                class="w-20 h-20 mb-4 flex items-center justify-center text-3xl font-black text-black"
+              >
+                g0v
+              </div>
+              <div class="text-sm font-bold mb-1 leading-snug">
+                g0v 零時政府
+              </div>
+              <div class="text-xs text-gray-600">專案參與</div>
+            </div>
+          </div>
+
+          <div
+            class="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-sm text-gray-400"
+          >
+            10
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,2914 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>大學申請備審資料表單 | AI 量身打造專屬備審資料</title>
+
+    <!-- SEO Meta Tags -->
+    <meta
+      name="description"
+      content="AI 驅動的大學申請備審資料收集系統，協助您建立專業且個人化的備審資料"
+    />
+    <meta name="keywords" content="大學申請,備審資料,自傳,讀書計畫,AI" />
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome -->
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Custom SCSS (compiled to CSS) -->
+    <link href="./styles/style.css" rel="stylesheet" />
+    <!-- Portfolio (備審資料) Styles -->
+    <link href="./styles/portfolioStyles.css" rel="stylesheet" />
+  </head>
+
+  <body>
+    <!-- 左側垂直導航 -->
+    <nav
+      class="d-none d-lg-block col-lg-3 col-xl-2 bg-light border-end vh-100 overflow-auto position-fixed"
+      style="width: 320px; z-index: 1000"
+      id="mainNavbar"
+    >
+      <div class="nav-header p-3 border-bottom bg-light">
+        <h5 class="mb-0 text-dark fw-bold">
+          <i class="fas fa-graduation-cap me-2"></i>備審資料 AI 系統
+        </h5>
+      </div>
+
+      <!-- 手機版導航按鈕 -->
+      <button
+        class="btn btn-primary d-lg-none position-fixed top-0 start-0 m-3"
+        type="button"
+        data-bs-toggle="offcanvas"
+        data-bs-target="#mobileNav"
+        style="z-index: 1001"
+      >
+        <i class="fas fa-bars"></i> 選單
+      </button>
+
+      <div class="nav-content p-2">
+        <!-- 1. 基本資料 -->
+        <div class="nav-section mb-2">
+          <button
+            class="btn btn-outline-secondary w-100 text-start text-dark hover-btn"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#basicInfo"
+            aria-expanded="false"
+          >
+            <i class="fas fa-user me-2"></i>1. 基本資料
+            <i class="fas fa-chevron-down ms-auto"></i>
+          </button>
+          <div class="collapse" id="basicInfo">
+            <div class="ms-3 mt-2">
+              <a
+                href="#"
+                class="nav-link text-dark py-2 px-3 rounded hover-effect transition-all"
+              >
+                <i class="fas fa-circle-dot me-2" style="font-size: 0.5rem"></i
+                >A. 個人資料表
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. 修課紀錄 -->
+        <div class="nav-section mb-2">
+          <button
+            class="btn btn-outline-secondary w-100 text-start text-dark hover-btn"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#transcript"
+            aria-expanded="false"
+          >
+            <i class="fa-solid fa-file-pen me-2"></i>2. 修課紀錄
+            <i class="fas fa-chevron-down ms-auto"></i>
+          </button>
+          <div class="collapse" id="transcript">
+            <div class="ms-3 mt-2">
+              <a
+                href="#transcript-section"
+                class="nav-link text-dark py-2 px-3 rounded hover-effect transition-all"
+              >
+                <i class="fas fa-circle-dot me-2" style="font-size: 0.5rem"></i
+                >B. 高中(職)在校成績證明
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. 課程學習成果 -->
+        <div class="nav-section mb-2">
+          <button
+            class="btn btn-outline-secondary w-100 text-start text-dark hover-btn"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#courseResults"
+            aria-expanded="false"
+          >
+            <i class="fas fa-book me-2"></i>3. 課程學習成果
+            <i class="fas fa-chevron-down ms-auto"></i>
+          </button>
+          <div class="collapse" id="courseResults">
+            <div class="ms-3 mt-2">
+              <a
+                href="#achievements-section"
+                class="nav-link text-dark py-2 px-3 rounded hover-effect transition-all"
+              >
+                <i class="fas fa-circle-dot me-2" style="font-size: 0.5rem"></i
+                >C. 成果作品
+              </a>
+
+              <a
+                href="#essays-section"
+                class="nav-link text-dark py-2 px-3 rounded hover-effect transition-all"
+              >
+                <i class="fas fa-circle-dot me-2" style="font-size: 0.5rem"></i
+                >D. 小論文(短文)
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. 多元表現 -->
+        <div class="nav-section mb-2">
+          <button
+            class="btn btn-outline-secondary w-100 text-start text-dark hover-btn"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#multiplePerformance"
+            aria-expanded="false"
+          >
+            <i class="fas fa-trophy me-2"></i>4. 多元表現
+            <i class="fas fa-chevron-down ms-auto"></i>
+          </button>
+          <div class="collapse" id="multiplePerformance">
+            <div class="ms-3 mt-2">
+              <a
+                href="#performance-section"
+                class="nav-link text-dark py-2 px-3 rounded hover-effect transition-all"
+              >
+                <i class="fas fa-circle-dot me-2" style="font-size: 0.5rem"></i
+                >E. 競賽成果(或特殊表現)證明
+              </a>
+              <a
+                href="#activities-header"
+                class="nav-link text-dark py-2 px-3 rounded hover-effect transition-all"
+              >
+                <i class="fas fa-circle-dot me-2" style="font-size: 0.5rem"></i
+                >F. 社團參與證明
+              </a>
+              <a
+                href="#activities-header"
+                class="nav-link text-dark py-2 px-3 rounded hover-effect transition-all"
+              >
+                <i class="fas fa-circle-dot me-2" style="font-size: 0.5rem"></i
+                >G. 學生幹部證明
+              </a>
+              <a
+                href="#certifications-header"
+                class="nav-link text-dark py-2 px-3 rounded hover-effect transition-all"
+              >
+                <i class="fas fa-circle-dot me-2" style="font-size: 0.5rem"></i
+                >H. 大學入學考試中心高中英語聽力測驗證明
+              </a>
+              <a
+                href="#certifications-header"
+                class="nav-link text-dark py-2 px-3 rounded hover-effect transition-all"
+              >
+                <i class="fas fa-circle-dot me-2" style="font-size: 0.5rem"></i
+                >I. 英語能力檢定證明
+              </a>
+              <a
+                href="#certifications-header"
+                class="nav-link text-dark py-2 px-3 rounded hover-effect transition-all"
+              >
+                <i class="fas fa-circle-dot me-2" style="font-size: 0.5rem"></i
+                >J. 證照證明
+              </a>
+              <a
+                href="#activities-header"
+                class="nav-link text-dark py-2 px-3 rounded hover-effect transition-all"
+              >
+                <i class="fas fa-circle-dot me-2" style="font-size: 0.5rem"></i
+                >K. 社會服務證明
+              </a>
+              <a
+                href="#activities-header"
+                class="nav-link text-dark py-2 px-3 rounded hover-effect transition-all"
+              >
+                <i class="fas fa-circle-dot me-2" style="font-size: 0.5rem"></i
+                >L. 數理能力檢定證明
+              </a>
+              <a
+                href="#performance-section"
+                class="nav-link text-dark py-2 px-3 rounded hover-effect transition-all"
+              >
+                <i class="fas fa-circle-dot me-2" style="font-size: 0.5rem"></i
+                >M. 學習心得
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. 學習歷程自述 -->
+        <div class="nav-section mb-2">
+          <button
+            class="btn btn-outline-secondary w-100 text-start text-dark hover-btn"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#selfDescription"
+            aria-expanded="false"
+          >
+            <i class="fas fa-pencil me-2"></i>5. 學習歷程自述
+            <i class="fas fa-chevron-down ms-auto"></i>
+          </button>
+          <div class="collapse" id="selfDescription">
+            <div class="ms-3 mt-2">
+              <a
+                href="#autobiography-section"
+                class="nav-link text-dark py-2 px-3 rounded hover-effect transition-all"
+              >
+                <i class="fas fa-circle-dot me-2" style="font-size: 0.5rem"></i
+                >N. 自傳(學生自述)
+              </a>
+              <a
+                href="#study-plan-header"
+                class="nav-link text-dark py-2 px-3 rounded hover-effect transition-all"
+              >
+                <i class="fas fa-circle-dot me-2" style="font-size: 0.5rem"></i
+                >O. 讀書計畫(含申請動機)
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. 其他 -->
+        <div class="nav-section mb-2">
+          <button
+            class="btn btn-outline-secondary w-100 text-start text-dark hover-btn"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#others"
+            aria-expanded="false"
+          >
+            <i class="fas fa-folder me-2"></i>6. 其他
+            <i class="fas fa-chevron-down ms-auto"></i>
+          </button>
+          <div class="collapse" id="others">
+            <div class="ms-3 mt-2">
+              <a
+                href="#learning-portfolio-header"
+                class="nav-link text-dark py-2 px-3 rounded hover-effect transition-all"
+              >
+                <i class="fas fa-circle-dot me-2" style="font-size: 0.5rem"></i
+                >P. 學習檔案
+              </a>
+              <a
+                href="#"
+                class="nav-link text-dark py-2 px-3 rounded hover-effect transition-all"
+              >
+                <i class="fas fa-circle-dot me-2" style="font-size: 0.5rem"></i
+                >Q. (校系自行輸入限 10 字)
+              </a>
+              <a
+                href="#experiences-header"
+                class="nav-link text-dark py-2 px-3 rounded hover-effect transition-all"
+              >
+                <i class="fas fa-circle-dot me-2" style="font-size: 0.5rem"></i
+                >R. 體驗資歷(體驗學習報告及雙週誌)
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- 
+  ============================================================
+  桌機版：左側固定導覽列
+  使用 .d-none .d-lg-block 讓它只在大型螢幕上顯示
+  ============================================================
+-->
+    <nav
+      class="d-none d-lg-block bg-light border-end vh-100 overflow-auto position-fixed"
+      id="mainNavbar"
+    >
+      <div class="nav-header p-3 border-bottom bg-light">
+        <h5 class="mb-0 text-dark fw-bold">
+          <i class="fas fa-graduation-cap me-2"></i>備審資料 AI 系統
+        </h5>
+      </div>
+
+      <div class="nav-content p-2">
+        <!-- 1. 基本資料 -->
+        <div class="nav-section mb-2">
+          <button
+            class="btn btn-outline-secondary w-100 text-start text-dark hover-btn"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#basicInfoDesktop"
+            aria-expanded="false"
+          >
+            <i class="fas fa-user me-2"></i>1. 基本資料
+            <i class="fas fa-chevron-down ms-auto"></i>
+          </button>
+          <div class="collapse" id="basicInfoDesktop">
+            <div class="ms-3 mt-2">
+              <a
+                href="#basic-info-section"
+                class="nav-link text-dark py-2 px-3 rounded hover-effect transition-all"
+                >A. 個人資料表</a
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. 修課紀錄 -->
+        <div class="nav-section mb-2">
+          <button
+            class="btn btn-outline-secondary w-100 text-start text-dark hover-btn"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#transcriptDesktop"
+            aria-expanded="false"
+          >
+            <i class="fa-solid fa-file-pen me-2"></i>2. 修課紀錄
+            <i class="fas fa-chevron-down ms-auto"></i>
+          </button>
+          <div class="collapse" id="transcriptDesktop">
+            <div class="ms-3 mt-2">
+              <a
+                href="#transcript-section"
+                class="nav-link text-dark py-2 px-3 rounded hover-effect transition-all"
+                >B. 高中(職)在校成績證明</a
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. 課程學習成果 -->
+        <div class="nav-section mb-2">
+          <button
+            class="btn btn-outline-secondary w-100 text-start text-dark hover-btn"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#courseResultsDesktop"
+            aria-expanded="false"
+          >
+            <i class="fas fa-book me-2"></i>3. 課程學習成果
+            <i class="fas fa-chevron-down ms-auto"></i>
+          </button>
+          <div class="collapse" id="courseResultsDesktop">
+            <div class="ms-3 mt-2">
+              <a
+                href="#achievements-section"
+                class="nav-link text-dark py-2 px-3 rounded hover-effect transition-all"
+                >C. 成果作品</a
+              >
+              <a
+                href="#essays-section"
+                class="nav-link text-dark py-2 px-3 rounded hover-effect transition-all"
+                >D. 小論文(短文)</a
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. 多元表現 -->
+        <div class="nav-section mb-2">
+          <button
+            class="btn btn-outline-secondary w-100 text-start text-dark hover-btn"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#multiplePerformanceDesktop"
+            aria-expanded="false"
+          >
+            <i class="fas fa-trophy me-2"></i>4. 多元表現
+            <i class="fas fa-chevron-down ms-auto"></i>
+          </button>
+          <div class="collapse" id="multiplePerformanceDesktop">
+            <div class="ms-3 mt-2">
+              <a
+                href="#performance-section"
+                class="nav-link text-dark py-2 px-3 rounded hover-effect transition-all"
+                >E. 競賽成果(或特殊表現)證明</a
+              >
+              <a
+                href="#activities-header"
+                class="nav-link text-dark py-2 px-3 rounded hover-effect transition-all"
+                >F. 社團參與證明</a
+              >
+              <a
+                href="#activities-header"
+                class="nav-link text-dark py-2 px-3 rounded hover-effect transition-all"
+                >G. 學生幹部證明</a
+              >
+              <a
+                href="#certifications-header"
+                class="nav-link text-dark py-2 px-3 rounded hover-effect transition-all"
+                >H. 大學入學考試中心高中英語聽力測驗證明</a
+              >
+              <a
+                href="#certifications-header"
+                class="nav-link text-dark py-2 px-3 rounded hover-effect transition-all"
+                >I. 英語能力檢定證明</a
+              >
+              <a
+                href="#certifications-header"
+                class="nav-link text-dark py-2 px-3 rounded hover-effect transition-all"
+                >J. 證照證明</a
+              >
+              <a
+                href="#activities-header"
+                class="nav-link text-dark py-2 px-3 rounded hover-effect transition-all"
+                >K. 社會服務證明</a
+              >
+              <a
+                href="#certifications-header"
+                class="nav-link text-dark py-2 px-3 rounded hover-effect transition-all"
+                >L. 數理能力檢定證明</a
+              >
+              <a
+                href="#performance-section"
+                class="nav-link text-dark py-2 px-3 rounded hover-effect transition-all"
+                >M. 學習心得</a
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. 學習歷程自述 -->
+        <div class="nav-section mb-2">
+          <button
+            class="btn btn-outline-secondary w-100 text-start text-dark hover-btn"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#selfDescriptionDesktop"
+            aria-expanded="false"
+          >
+            <i class="fas fa-pencil me-2"></i>5. 學習歷程自述
+            <i class="fas fa-chevron-down ms-auto"></i>
+          </button>
+          <div class="collapse" id="selfDescriptionDesktop">
+            <div class="ms-3 mt-2">
+              <a
+                href="#autobiography-section"
+                class="nav-link text-dark py-2 px-3 rounded hover-effect transition-all"
+                >N. 自傳(學生自述)</a
+              >
+              <a
+                href="#study-plan-header"
+                class="nav-link text-dark py-2 px-3 rounded hover-effect transition-all"
+                >O. 讀書計畫(含申請動機)</a
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. 其他 -->
+        <div class="nav-section mb-2">
+          <button
+            class="btn btn-outline-secondary w-100 text-start text-dark hover-btn"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#othersDesktop"
+            aria-expanded="false"
+          >
+            <i class="fas fa-folder me-2"></i>6. 其他
+            <i class="fas fa-chevron-down ms-auto"></i>
+          </button>
+          <div class="collapse" id="othersDesktop">
+            <div class="ms-3 mt-2">
+              <a
+                href="#learning-portfolio-header"
+                class="nav-link text-dark py-2 px-3 rounded hover-effect transition-all"
+                >P. 學習檔案</a
+              >
+              <a
+                href="#"
+                class="nav-link text-dark py-2 px-3 rounded hover-effect transition-all"
+                >Q. (校系自行輸入限 10 字)</a
+              >
+              <a
+                href="#experiences-header"
+                class="nav-link text-dark py-2 px-3 rounded hover-effect transition-all"
+                >R. 體驗資歷(體驗學習報告及雙週誌)</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- 
+  ============================================================
+  手機版：漢堡選單按鈕
+  使用 .d-lg-none 讓它只在中小螢幕上顯示
+  ============================================================
+-->
+    <button
+      class="btn btn-primary d-lg-none position-fixed top-0 start-0 m-3"
+      type="button"
+      data-bs-toggle="offcanvas"
+      data-bs-target="#mobileNav"
+      aria-controls="mobileNav"
+      style="z-index: 1050"
+    >
+      <i class="fa fa-bars" aria-hidden="true"></i>
+    </button>
+
+    <!-- 
+  ============================================================
+  手機版：Offcanvas 側拉式選單
+  這是漢堡選單按鈕點擊後會出現的內容
+  ============================================================
+-->
+    <div
+      class="offcanvas offcanvas-start bg-light"
+      tabindex="-1"
+      id="mobileNav"
+      aria-labelledby="mobileNavLabel"
+    >
+      <div class="offcanvas-header border-bottom">
+        <h5 class="offcanvas-title" id="mobileNavLabel">
+          <i class="fas fa-graduation-cap me-2"></i>備審資料 AI 系統
+        </h5>
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="offcanvas"
+          aria-label="Close"
+        ></button>
+      </div>
+      <div class="offcanvas-body p-2">
+        <!-- 這裡的內容和桌機版導覽列完全相同，以確保體驗一致 -->
+        <!-- 1. 基本資料 -->
+        <div class="nav-section mb-2">
+          <button
+            class="btn btn-outline-secondary w-100 text-start text-dark hover-btn"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#basicInfoMobile"
+            aria-expanded="false"
+          >
+            <i class="fas fa-user me-2"></i>1. 基本資料
+            <i class="fas fa-chevron-down ms-auto"></i>
+          </button>
+          <div class="collapse" id="basicInfoMobile">
+            <div class="ms-3 mt-2">
+              <a
+                href="#basic-info-section"
+                class="nav-link text-dark py-2 px-3 rounded hover-effect transition-all"
+                >A. 個人資料表</a
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. 修課紀錄 -->
+        <div class="nav-section mb-2">
+          <button
+            class="btn btn-outline-secondary w-100 text-start text-dark hover-btn"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#transcriptMobile"
+            aria-expanded="false"
+          >
+            <i class="fa-solid fa-file-pen me-2"></i>2. 修課紀錄
+            <i class="fas fa-chevron-down ms-auto"></i>
+          </button>
+          <div class="collapse" id="transcriptMobile">
+            <div class="ms-3 mt-2">
+              <a
+                href="#transcript-section"
+                class="nav-link text-dark py-2 px-3 rounded hover-effect transition-all"
+                >B. 高中(職)在校成績證明</a
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. 課程學習成果 -->
+        <div class="nav-section mb-2">
+          <button
+            class="btn btn-outline-secondary w-100 text-start text-dark hover-btn"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#courseResultsMobile"
+            aria-expanded="false"
+          >
+            <i class="fas fa-book me-2"></i>3. 課程學習成果
+            <i class="fas fa-chevron-down ms-auto"></i>
+          </button>
+          <div class="collapse" id="courseResultsMobile">
+            <div class="ms-3 mt-2">
+              <a
+                href="#achievements-section"
+                class="nav-link text-dark py-2 px-3 rounded hover-effect transition-all"
+                >C. 成果作品</a
+              >
+              <a
+                href="#essays-section"
+                class="nav-link text-dark py-2 px-3 rounded hover-effect transition-all"
+                >D. 小論文(短文)</a
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. 多元表現 -->
+        <div class="nav-section mb-2">
+          <button
+            class="btn btn-outline-secondary w-100 text-start text-dark hover-btn"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#multiplePerformanceMobile"
+            aria-expanded="false"
+          >
+            <i class="fas fa-trophy me-2"></i>4. 多元表現
+            <i class="fas fa-chevron-down ms-auto"></i>
+          </button>
+          <div class="collapse" id="multiplePerformanceMobile">
+            <div class="ms-3 mt-2">
+              <a
+                href="#performance-section"
+                class="nav-link text-dark py-2 px-3 rounded hover-effect transition-all"
+                >E. 競賽成果(或特殊表現)證明</a
+              >
+              <a
+                href="#activities-header"
+                class="nav-link text-dark py-2 px-3 rounded hover-effect transition-all"
+                >F. 社團參與證明</a
+              >
+              <a
+                href="#activities-header"
+                class="nav-link text-dark py-2 px-3 rounded hover-effect transition-all"
+                >G. 學生幹部證明</a
+              >
+              <a
+                href="#certifications-header"
+                class="nav-link text-dark py-2 px-3 rounded hover-effect transition-all"
+                >H. 大學入學考試中心高中英語聽力測驗證明</a
+              >
+              <a
+                href="#certifications-header"
+                class="nav-link text-dark py-2 px-3 rounded hover-effect transition-all"
+                >I. 英語能力檢定證明</a
+              >
+              <a
+                href="#certifications-header"
+                class="nav-link text-dark py-2 px-3 rounded hover-effect transition-all"
+                >J. 證照證明</a
+              >
+              <a
+                href="#activities-header"
+                class="nav-link text-dark py-2 px-3 rounded hover-effect transition-all"
+                >K. 社會服務證明</a
+              >
+              <a
+                href="#certifications-header"
+                class="nav-link text-dark py-2 px-3 rounded hover-effect transition-all"
+                >L. 數理能力檢定證明</a
+              >
+              <a
+                href="#performance-section"
+                class="nav-link text-dark py-2 px-3 rounded hover-effect transition-all"
+                >M. 學習心得</a
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. 學習歷程自述 -->
+        <div class="nav-section mb-2">
+          <button
+            class="btn btn-outline-secondary w-100 text-start text-dark hover-btn"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#selfDescriptionMobile"
+            aria-expanded="false"
+          >
+            <i class="fas fa-pencil me-2"></i>5. 學習歷程自述
+            <i class="fas fa-chevron-down ms-auto"></i>
+          </button>
+          <div class="collapse" id="selfDescriptionMobile">
+            <div class="ms-3 mt-2">
+              <a
+                href="#autobiography-section"
+                class="nav-link text-dark py-2 px-3 rounded hover-effect transition-all"
+                >N. 自傳(學生自述)</a
+              >
+              <a
+                href="#study-plan-header"
+                class="nav-link text-dark py-2 px-3 rounded hover-effect transition-all"
+                >O. 讀書計畫(含申請動機)</a
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. 其他 -->
+        <div class="nav-section mb-2">
+          <button
+            class="btn btn-outline-secondary w-100 text-start text-dark hover-btn"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#othersMobile"
+            aria-expanded="false"
+          >
+            <i class="fas fa-folder me-2"></i>6. 其他
+            <i class="fas fa-chevron-down ms-auto"></i>
+          </button>
+          <div class="collapse" id="othersMobile">
+            <div class="ms-3 mt-2">
+              <a
+                href="#learning-portfolio-header"
+                class="nav-link text-dark py-2 px-3 rounded hover-effect transition-all"
+                >P. 學習檔案</a
+              >
+              <a
+                href="#"
+                class="nav-link text-dark py-2 px-3 rounded hover-effect transition-all"
+                >Q. (校系自行輸入限 10 字)</a
+              >
+              <a
+                href="#experiences-header"
+                class="nav-link text-dark py-2 px-3 rounded hover-effect transition-all"
+                >R. 體驗資歷(體驗學習報告及雙週誌)</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- 注意使用方式：
+大螢幕 (≥992px)：側邊欄固定顯示，body 會自動留出 320px 的左邊距
+小螢幕 (<992px)：顯示漢堡選單按鈕，點擊開啟 offcanvas 側邊欄
+-->
+
+    <!-- Toast Notifications Container -->
+    <div
+      class="toast-container position-fixed top-0 end-0 p-3"
+      id="toast-container"
+    ></div>
+
+    <!-- Main Form Container -->
+    <div class="container my-4">
+      <!-- Hero Section -->
+      <div class="text-center mb-5">
+        <h1 class="display-5 fw-bold text-primary mb-3">
+          <i class="fas fa-robot me-3"></i>AI 量身打造專屬備審資料
+        </h1>
+        <p class="lead text-muted mb-4">
+          填寫詳細資料，讓 AI 為您建立專業且個人化的大學申請備審資料
+        </p>
+        <div class="row justify-content-center">
+          <div class="col-md-8">
+            <div class="alert alert-info border-0 shadow-sm">
+              <h6 class="alert-heading">
+                <i class="fas fa-lightbulb me-2"></i>填寫小提醒
+              </h6>
+              <ul class="mb-0 text-start">
+                <li>
+                  每個經歷請依照
+                  <strong>STAR 原則</strong> 詳細描述（背景-任務-行動-結果）
+                </li>
+                <li>可隨時<strong>儲存草稿</strong>，支持多次編輯</li>
+                <li>上傳<strong>證明文件</strong>將大幅提升備審資料說服力</li>
+                <li>
+                  <strong style="color: #dc3545"
+                    >⚠️ 檔案上傳限制：單一檔案不可超過 8MB</strong
+                  >
+                </li>
+                <li>填寫越詳細，AI 生成的內容越精準</li>
+                <li>
+                  字母的A-R是參照大學問的審查資料代碼對照表<a
+                    href="https://www.unews.com.tw/News/Info/3407"
+                  >
+                    點此查看</a
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Form -->
+      <form id="portfolio-form" novalidate enctype="multipart/form-data">
+        <!-- 基本資料區塊 -->
+        <section
+          id="basic-info-section"
+          class="form-section mb-5"
+          data-section="basic"
+          style="border: solid 2px #0d6efd; padding: 20px; border-radius: 10px"
+        >
+          <div class="section-header mb-4">
+            <div class="d-flex align-items-center mb-3">
+              <div>
+                <h2 class="mb-1">
+                  <i class="fa fa-user" aria-hidden="true"></i>
+                  基本資料
+                </h2>
+                <h5 class="alphabet tag">A. 個人資料表</h5>
+                <p class="text-muted mb-0">請填寫您的基本個人資訊與聯絡方式</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <!-- 大頭照上傳 -->
+            <div class="col-md-12 mb-4">
+              <div class="photo-upload-section text-center">
+                <label class="form-label fw-bold mb-3">個人大頭照</label>
+                <div class="photo-preview-container mb-3">
+                  <!-- 整個預覽區都可以點擊 -->
+                  <div
+                    class="photo-preview"
+                    id="photo-preview"
+                    style="cursor: pointer"
+                  >
+                    <!-- 預設的提示內容 -->
+                    <div id="photo-prompt">
+                      <i class="fas fa-user fa-3x text-muted"></i>
+                      <p class="text-muted mt-2 mb-0">點擊上傳照片</p>
+                    </div>
+                    <!-- 真正用來顯示圖片的 img 標籤，一開始是隱藏的 -->
+                    <img
+                      id="photo-preview-image"
+                      src="#"
+                      alt="大頭照預覽"
+                      class="d-none img-fluid rounded-circle"
+                      style="width: 150px; height: 150px; object-fit: cover"
+                    />
+                  </div>
+                  <!-- 隱藏的檔案選擇器 -->
+                  <input
+                    type="file"
+                    class="form-control d-none"
+                    id="profile-photo"
+                    name="profilePhoto"
+                    accept="image/jpeg, image/png"
+                    data-max-size="5"
+                  />
+                </div>
+                <!-- 選擇照片按鈕 -->
+                <button
+                  type="button"
+                  class="btn btn-outline-primary btn-sm"
+                  onclick="document.getElementById('profile-photo').click();"
+                >
+                  <i class="fas fa-camera me-1"></i>選擇照片
+                </button>
+                <div class="form-text">
+                  建議上傳清晰的正面照片，檔案大小不超過 5MB
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label for="full-name" class="form-label required">姓名</label>
+              <input
+                type="text"
+                class="form-control"
+                id="full-name"
+                name="fullName"
+                required
+                data-validation="required"
+              />
+              <div class="invalid-feedback">請輸入您的姓名</div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label for="birth-date" class="form-label required"
+                >出生日期</label
+              >
+              <input
+                type="date"
+                class="form-control"
+                id="birth-date"
+                name="birthDate"
+                required
+                data-validation="required"
+              />
+              <div class="invalid-feedback">請選擇您的出生日期</div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label for="email" class="form-label required">電子信箱</label>
+              <input
+                type="email"
+                class="form-control"
+                id="email"
+                name="email"
+                required
+                data-validation="email"
+              />
+              <div class="invalid-feedback">請輸入有效的電子信箱地址</div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label for="phone" class="form-label">聯絡電話</label>
+              <input
+                type="tel"
+                class="form-control"
+                id="phone"
+                name="phone"
+                placeholder="例：0912-345-678"
+              />
+              <div class="form-text">選填，但建議提供以便聯繫</div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label for="current-school" class="form-label required"
+                >目前就讀學校</label
+              >
+              <input
+                type="text"
+                class="form-control"
+                id="current-school"
+                name="currentSchool"
+                required
+                data-validation="required"
+                placeholder="例：國立建國高級中學"
+              />
+              <div class="invalid-feedback">請輸入目前就讀的學校</div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label for="current-grade" class="form-label">年級</label>
+              <select
+                class="form-select"
+                id="current-grade"
+                name="currentGrade"
+              >
+                <option value="">請選擇</option>
+                <option value="高三">高三</option>
+                <option value="高二">高二</option>
+                <option value="高一">高一</option>
+                <option value="重考生">重考生</option>
+                <option value="其他">其他</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label for="applied-major" class="form-label required"
+                >申請科系</label
+              >
+              <input
+                type="text"
+                class="form-control"
+                id="applied-major"
+                name="appliedMajor"
+                required
+                data-validation="required"
+                placeholder="例：資訊工程學系、法律學系、外國語文學系"
+              />
+              <div class="invalid-feedback">請輸入您要申請的科系</div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label for="applied-school" class="form-label required"
+                >申請學校</label
+              >
+              <input
+                type="text"
+                class="form-control"
+                id="applied-school"
+                name="appliedSchool"
+                required
+                data-validation="required"
+                placeholder="例：國立臺灣大學、國立政治大學"
+              />
+              <div class="invalid-feedback">請輸入您要申請的學校</div>
+            </div>
+          </div>
+          <!-- 技能專長 -->
+          <div class="skills-section mt-4">
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label for="skills-specialties" class="form-label"
+                  >技能 / 專長</label
+                >
+                <textarea
+                  class="form-control"
+                  id="skills-specialties"
+                  name="skillsSpecialties"
+                  rows="3"
+                  placeholder="例：Python程式設計、統計軟體SPSS操作、德文檢定B1、油畫創作、田野調查技巧"
+                ></textarea>
+                <div class="form-text">請列出您的專業技能，以逗號分隔</div>
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label for="interests-hobbies" class="form-label"
+                  >興趣 / 休閒</label
+                >
+                <textarea
+                  class="form-control"
+                  id="interests-hobbies"
+                  name="interestsHobbies"
+                  rows="3"
+                  placeholder="例：桌球、游泳、閱讀科幻小說、攝影、烘焙、登山"
+                ></textarea>
+                <div class="form-text">請列出您的興趣愛好，以逗號分隔</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 個人連結區塊 -->
+          <div class="personal-links-section mt-4">
+            <h5 class="mb-3">
+              <i class="fas fa-link me-2"></i>個人連結與作品集（選填）
+            </h5>
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label for="github-url" class="form-label"
+                  >GitHub / 程式作品集</label
+                >
+                <input
+                  type="url"
+                  class="form-control"
+                  id="github-url"
+                  name="githubUrl"
+                  placeholder="https://github.com/username"
+                />
+                <div class="form-text">適合資工、資管等科系申請者</div>
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label for="portfolio-url" class="form-label"
+                  >個人網站 / 作品集</label
+                >
+                <input
+                  type="url"
+                  class="form-control"
+                  id="portfolio-url"
+                  name="portfolioUrl"
+                  placeholder="https://yourwebsite.com"
+                />
+                <div class="form-text">個人網站、Behance、Dribbble 等</div>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label for="linkedin-url" class="form-label"
+                  >LinkedIn 個人檔案</label
+                >
+                <input
+                  type="url"
+                  class="form-control"
+                  id="linkedin-url"
+                  name="linkedinUrl"
+                  placeholder="https://linkedin.com/in/username"
+                />
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label for="other-links" class="form-label">其他重要連結</label>
+                <input
+                  type="url"
+                  class="form-control"
+                  id="other-links"
+                  name="otherLinks"
+                  placeholder="部落格、YouTube 頻道等"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 成績上傳區塊 -->
+        <section
+          id="transcript-section"
+          class="form-section mb-5"
+          style="border: solid 2px #0d6efd; padding: 20px; border-radius: 10px"
+        >
+          <!-- 標題區塊 (保持不變) -->
+          <div class="section-header mb-4">
+            <div class="d-flex align-items-center mb-3">
+              <div class="section-icon me-3">
+                <h2 class="mb-1">
+                  <i class="fa-solid fa-file-pen"></i> 修課紀錄 (在校成績)
+                </h2>
+                <h5 class="transcript-tag">B. 高中（職）在校成績證明</h5>
+                <p class="text-muted mb-0">
+                  請上傳您的在校成績證明，展現您的學業表現。
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 【修改點一】美化後的檔案上傳按鈕 -->
+          <div class="mb-3">
+            <!-- 這是一個看起來像按鈕的 label，點擊它會觸發隱藏的 input -->
+            <label for="transcript-file-input" class="btn btn-primary">
+              <i class="fas fa-upload me-2"></i>選擇檔案 (可多選)
+            </label>
+            <!-- 真正的 input 被隱藏了 -->
+            <input
+              class="d-none"
+              type="file"
+              id="transcript-file-input"
+              name="transcriptFiles"
+              accept=".pdf, .jpg, .jpeg, .png"
+              multiple
+            />
+            <div class="form-text mt-2">
+              請上傳官方證明的 PDF 或清晰的影像檔案。
+            </div>
+          </div>
+
+          <!-- 【修改點二】用來顯示預覽圖的容器 -->
+          <div
+            id="transcript-preview-container"
+            class="image-preview-container d-flex flex-wrap mt-3 gap-3"
+          >
+            <!-- 預覽圖將由 JavaScript 動態生成於此 -->
+          </div>
+        </section>
+
+        <div class="modal fade" id="image-lightbox" tabindex="-1">
+          <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+              <div class="modal-body text-center p-0">
+                <img
+                  src=""
+                  id="lightbox-image"
+                  class="img-fluid"
+                  alt="圖片預覽"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- 經歷與成就區塊 -->
+        <section
+          id="achievements-section"
+          class="form-section mb-5"
+          data-section-name="經歷與成就"
+          style="border: solid 2px #0d6efd; padding: 20px; border-radius: 10px"
+        >
+          <div class="section-header">
+            <h2 class="section-title">
+              <i class="fas fa-trophy me-2"></i>課程學習成果
+            </h2>
+            <p class="text-muted">
+              請填寫您的各項經歷，每項經歷都請依照 STAR 原則詳細描述
+            </p>
+            <div class="alert alert-info">
+              <h6>
+                <i class="fas fa-info-circle me-2"></i>填寫說明 - STAR 原則
+              </h6>
+              <ul class="mb-0">
+                <li><strong>Situation (背景)</strong>：事件的背景與環境</li>
+                <li><strong>Task (任務)</strong>：您的角色與主要任務</li>
+                <li>
+                  <strong>Action (行動)</strong>：您採取的具體行動與遇到的挑戰
+                </li>
+                <li>
+                  <strong>Result (結果)</strong>：最終成果與影響（請盡量量化）
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!--創作成果 -->
+          <div class="sub-section mb-5" data-subsection="projects">
+            <h4><i class="fas fa-lightbulb me-2"></i>創作成果</h4>
+            <br />
+            <h5>C. 成果作品</h5>
+
+            <div
+              id="projectsList"
+              class="dynamic-list"
+              data-item-type="project"
+            >
+              <div
+                class="project-item item-template border rounded p-3 mb-3"
+                data-item-index="0"
+              >
+                <div
+                  class="item-header d-flex justify-content-between align-items-center mb-3"
+                >
+                  <h6 class="mb-0">1. 創作成果</h6>
+                  <button
+                    type="button"
+                    class="btn btn-outline-danger btn-sm btn-remove-item"
+                    style="display: none"
+                  >
+                    <i class="fas fa-trash-alt me-1"></i>刪除
+                  </button>
+                </div>
+
+                <div class="row">
+                  <div class="col-md-8 mb-3">
+                    <label class="form-label">作品／專案名稱</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      name="projects[0][name]"
+                      placeholder="例：學測篩選工具、社會調查報告、短篇小說集、科學實驗專題"
+                      data-field="projectName"
+                    />
+                  </div>
+                  <div class="col-md-4 mb-3">
+                    <label class="form-label">類型／領域</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      name="projects[0][type]"
+                      placeholder="例：網站開發、文學創作、科學研究、藝術作品"
+                      data-field="projectType"
+                    />
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="col-md-8 mb-3">
+                    <label class="form-label">您的角色／職責 (Task)</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      name="projects[0][role]"
+                      placeholder="例：主要開發者、研究主持人、創作者、團隊協調者"
+                      data-field="projectRole"
+                    />
+                  </div>
+                  <div class="col-md-4 mb-3">
+                    <label class="form-label">與申請科系的關聯度</label>
+                    <select
+                      class="form-select"
+                      name="projects[0][relevance]"
+                      data-field="projectRelevance"
+                    >
+                      <option value="3">高度相關 (應重點描述)</option>
+                      <option value="2">中度相關 (可作為輔助)</option>
+                      <option value="1">低度相關 (展現個人多元性)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label">創作動機與目標 (Situation)</label>
+                  <textarea
+                    class="form-control"
+                    name="projects[0][motivation]"
+                    rows="2"
+                    placeholder="什麼原因促使您開始這個作品？想解決什麼問題或達成什麼目標？"
+                    data-field="projectMotivation"
+                  ></textarea>
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label">過程與挑戰 (Action)</label>
+                  <textarea
+                    class="form-control"
+                    name="projects[0][process]"
+                    rows="3"
+                    placeholder="請描述創作/開發過程、使用的方法或技術、遇到的困難與解決方式..."
+                    data-field="projectProcess"
+                  ></textarea>
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label">成果與影響 (Result)</label>
+                  <textarea
+                    class="form-control"
+                    name="projects[0][result]"
+                    rows="3"
+                    placeholder="作品的具體成果是什麼？產生了什麼影響？有多少人使用或看過？獲得什麼回饋？（請盡量量化）"
+                    data-field="projectResult"
+                  ></textarea>
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label">學習心得與反思</label>
+                  <textarea
+                    class="form-control"
+                    name="projects[0][reflection]"
+                    rows="2"
+                    placeholder="通過這個作品您學到了什麼？對您的成長有何幫助？"
+                    data-field="projectReflection"
+                  ></textarea>
+                </div>
+
+                <div class="row">
+                  <div class="col-md-6 mb-3">
+                    <label class="form-label">作品連結</label>
+                    <input
+                      type="url"
+                      class="form-control"
+                      name="projects[0][url]"
+                      placeholder="https://github.com/username/project 或作品網址"
+                      data-field="projectUrl"
+                    />
+                  </div>
+                  <div class="col-md-6 mb-3">
+                    <label class="form-label">展示連結</label>
+                    <input
+                      type="url"
+                      class="form-control"
+                      name="projects[0][demo]"
+                      placeholder="線上展示網址或相關連結"
+                      data-field="projectDemo"
+                    />
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label">證明文件/視覺輔助</label>
+                  <div>
+                    <label for="project-proof-0" class="btn btn-primary btn-sm">
+                      <i class="fas fa-upload me-2"></i>選擇檔案 (可多選)
+                    </label>
+                    <input
+                      class="d-none"
+                      type="file"
+                      id="project-proof-0"
+                      name="projects[0][proof]"
+                      accept="image/*,.pdf"
+                      data-field="projectProof"
+                      multiple
+                    />
+                  </div>
+                  <div class="form-text mt-2">
+                    可上傳作品截圖、成果照片、報告檔案等。
+                  </div>
+                  <div
+                    class="image-preview-container d-flex flex-wrap mt-3 gap-3"
+                    id="project-preview-container-0"
+                  >
+                    <!-- 預覽圖將由 JavaScript 動態生成於此 -->
+                  </div>
+                </div>
+              </div>
+            </div>
+            <button
+              type="button"
+              class="btn btn-outline-primary btn-sm btn-add-item"
+              data-target="projectsList"
+              data-item-type="project"
+            >
+              <i class="fas fa-plus me-1"></i>新增學術/創作成果
+            </button>
+          </div>
+        </section>
+
+        <!--學術成果-->
+        <!-- 經歷與成就區塊 -->
+        <section
+          id="essays-section"
+          class="form-section mb-5"
+          data-section-name="經歷與成就"
+          style="border: solid 2px #0d6efd; padding: 20px; border-radius: 10px"
+        >
+          <div class="section-header">
+            <h2 class="section-title">
+              <i class="fas fa-trophy me-2"></i>課程學習成果
+            </h2>
+            <p class="text-muted">
+              請填寫您的各項經歷，每項經歷都請依照 STAR 原則詳細描述
+            </p>
+            <div class="alert alert-info">
+              <h6>
+                <i class="fas fa-info-circle me-2"></i>填寫說明 - STAR 原則
+              </h6>
+              <ul class="mb-0">
+                <li><strong>Situation (背景)</strong>：事件的背景與環境</li>
+                <li><strong>Task (任務)</strong>：您的角色與主要任務</li>
+                <li>
+                  <strong>Action (行動)</strong>：您採取的具體行動與遇到的挑戰
+                </li>
+                <li>
+                  <strong>Result (結果)</strong>：最終成果與影響（請盡量量化）
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="sub-section mb-4" data-subsection="essays">
+            <div class="d-flex align-items-center mb-3">
+              <h4><i class="fas fa-lightbulb me-2"></i>論文</h4>
+            </div>
+            <h5>D. 小論文（短文）</h5>
+            <div id="essaysList" class="dynamic-list" data-item-type="essay">
+              <div
+                class="essay-item item-template border rounded p-3 mb-3"
+                data-item-index="0"
+              >
+                <div
+                  class="item-header d-flex justify-content-between align-items-center mb-3"
+                >
+                  <h6 class="mb-0">1. 小論文</h6>
+                  <button
+                    type="button"
+                    class="btn btn-outline-danger btn-sm btn-remove-item"
+                    style="display: none"
+                  >
+                    <i class="fas fa-trash-alt me-1"></i>刪除
+                  </button>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">論文／報告標題</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    name="essays[0][title]"
+                    placeholder="請輸入您的論文或文章的完整標題"
+                  />
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">研究動機與問題意識</label>
+                  <textarea
+                    class="form-control"
+                    name="essays[0][motivation]"
+                    rows="3"
+                    placeholder="是什麼現象或問題，促使您進行這次的探究？您想解答的核心研究問題(Research Question)是什麼？"
+                  ></textarea>
+                </div>
+                <div class="mb-3 highlight-section">
+                  <label class="form-label">研究方法與過程 (Action)</label>
+                  <textarea
+                    class="form-control"
+                    name="essays[0][method]"
+                    rows="4"
+                    placeholder="【此處為展現學術嚴謹度的關鍵】&#10;您主要採用了哪些研究方法？(例：文獻分析法、田野調查、控制變因法、比較分析法)&#10;請簡述您的探究過程，以及過程中遇到的關鍵挑戰與解決方案。"
+                  ></textarea>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">主要論點與結論 (Result)</label>
+                  <textarea
+                    class="form-control"
+                    name="essays[0][conclusion]"
+                    rows="3"
+                    placeholder="您在這篇論文中，最核心的觀點/主張(Argument)與最終的研究結論是什麼？"
+                  ></textarea>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">學習與反思 (Reflection)</label>
+                  <textarea
+                    class="form-control"
+                    name="essays[0][reflection]"
+                    rows="2"
+                    placeholder="這次的研究與寫作，對您在該領域的認知有何深化？您認為還有哪些可以繼續探討的方向？"
+                  ></textarea>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">上傳小論文完整檔案 (可多選)</label>
+                  <div>
+                    <label for="essay-proof-0" class="btn btn-primary btn-sm">
+                      <i class="fas fa-upload me-2"></i>選擇檔案
+                    </label>
+                    <input
+                      class="d-none"
+                      type="file"
+                      id="essay-proof-0"
+                      name="essays[0][proofs][]"
+                      accept=".pdf,.doc,.docx,image/*"
+                      multiple
+                    />
+                  </div>
+                  <div class="form-text mt-2">
+                    可上傳 PDF/Word 檔案或相關圖片。
+                  </div>
+                  <div
+                    class="image-preview-container d-flex flex-wrap mt-3 gap-3"
+                    id="essay-preview-container-0"
+                  >
+                    <!-- 預覽圖將由 JavaScript 動態生成於此 -->
+                  </div>
+                </div>
+              </div>
+            </div>
+            <button
+              type="button"
+              class="btn btn-outline-primary btn-sm btn-add-item"
+              data-target="essaysList"
+              data-item-type="essay"
+            >
+              <i class="fas fa-plus me-1"></i>新增小論文
+            </button>
+          </div>
+        </section>
+
+        <!-- 4. 多元表現 (對應官方表格項目 E-M)-->
+
+        <section
+          id="performance-section"
+          class="form-section mb-5"
+          data-section-name="多元表現"
+          style="border: solid 2px #0d6efd; padding: 20px; border-radius: 10px"
+        >
+          <!-- Section Header -->
+          <div class="section-header mb-4">
+            <div class="d-flex align-items-center mb-3">
+              <div>
+                <h2 class="mb-1">
+                  <i class="fa-solid fa-star-of-life"></i>
+                  多元表現
+                </h2>
+                <p class="text-muted mb-0">
+                  請依據官方表格 E-M
+                  項，在下方對應的策展區中，詳細填寫您的各項表現。
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!--策展區一：競賽成果與榮譽 (對應 E)-->
+
+          <div class="sub-section mb-5" data-subsection="awards">
+            <div class="d-flex align-items-center mb-3"></div>
+            <h4><i class="fa-solid fa-award"></i> 榮譽獎項</h4>
+            <h5>E. 競賽成果（或特殊表現）證明</h5>
+
+            <p class="text-muted mb-3">
+              此處專門填寫您在各類競賽中的優異表現或獲得的特殊榮譽。
+            </p>
+
+            <!-- Dynamic List Container for Awards -->
+            <div id="awardsList" class="dynamic-list" data-item-type="award">
+              <!-- ITEM TEMPLATE: This is the template for a single award entry -->
+              <div
+                class="award-item item-template border rounded p-3 mb-3"
+                data-item-index="0"
+              >
+                <!-- Item Header with Title and Remove Button -->
+                <div
+                  class="item-header d-flex justify-content-between align-items-center mb-3"
+                >
+                  <h6 class="mb-0 item-title" style="display: block" ;>
+                    1. 榮譽獎項
+                  </h6>
+                  <button
+                    type="button"
+                    class="btn btn-outline-danger btn-sm btn-remove-item"
+                    style="display: none"
+                  >
+                    <i class="fas fa-trash-alt me-1"></i>刪除
+                  </button>
+                </div>
+
+                <!-- STAR Framework Fields -->
+                <div class="row">
+                  <div class="col-md-12 mb-3">
+                    <label class="form-label">獎項／競賽名稱 (Situation)</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      name="awards[0][name]"
+                      placeholder="例：全國高中數學競賽、校內文學獎、科展比賽"
+                    />
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="col-md-8 mb-3">
+                    <label class="form-label">您的角色／職責 (Task)</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      name="awards[0][role]"
+                      placeholder="例：個人參賽、團隊隊長、作品主要創作者"
+                    />
+                  </div>
+                  <div class="col-md-4 mb-3">
+                    <label class="form-label">與申請科系的關聯度</label>
+                    <select class="form-select" name="awards[0][relevance]">
+                      <option value="3">高度相關 (應重點描述)</option>
+                      <option value="2">中度相關 (可作為輔助)</option>
+                      <option value="1">低度相關 (展現個人多元性)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label">過程與挑戰 (Action)</label>
+                  <textarea
+                    class="form-control"
+                    name="awards[0][action]"
+                    rows="4"
+                    placeholder="請詳細描述您的準備過程、採取的策略、遇到的關鍵困難與如何克服？&#10;例：為了準備科展，我自學了...，過程中最大的挑戰是...，我透過...方法解決了它。"
+                  ></textarea>
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label">成果與影響 (Result)</label>
+                  <textarea
+                    class="form-control"
+                    name="awards[0][result]"
+                    rows="3"
+                    placeholder="請描述最終的具體成果與名次。這個成果對您或團隊產生了什麼影響？&#10;例：最終獲得全國科展第二名，研究成果被...引用，並啟發了我對...領域的深入興趣。"
+                  ></textarea>
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label"
+                    >心得與反思
+                    <span style="color: red">(對應 M. 學習心得)</span></label
+                  >
+                  <textarea
+                    class="form-control"
+                    name="awards[0][reflection]"
+                    rows="3"
+                    placeholder="您從這次經歷中學到了什麼？對您的個人成長或學術探索有何啟發？"
+                  ></textarea>
+                </div>
+
+                <!-- File Upload for Proofs -->
+                <div class="mb-3">
+                  <label class="form-label"
+                    >證明文件/視覺輔助 (可上傳多張)</label
+                  >
+                  <div>
+                    <label for="award-proof-0" class="btn btn-primary btn-sm">
+                      <i class="fas fa-upload me-2"></i>選擇檔案 (可多選)
+                    </label>
+                    <input
+                      class="d-none"
+                      type="file"
+                      id="award-proof-0"
+                      name="awards[0][proofs][]"
+                      accept="image/*,.pdf"
+                      multiple
+                    />
+                  </div>
+                  <div class="image-preview-container d-flex flex-wrap mt-2">
+                    <!-- Image previews will be dynamically generated here by JavaScript -->
+                  </div>
+                  <div class="form-text">
+                    可上傳獎狀、參賽照片、作品截圖等，這將大幅提升您備審資料的說服力。
+                  </div>
+                </div>
+              </div>
+              <!-- End of ITEM TEMPLATE -->
+            </div>
+
+            <!-- Add New Item Button -->
+            <button
+              type="button"
+              class="btn btn-outline-primary btn-sm btn-add-item"
+              data-target="awardsList"
+              data-item-type="award"
+            >
+              <i class="fas fa-plus me-1"></i>新增榮譽獎項
+            </button>
+          </div>
+        </section>
+        <!-- End of Sub-section for Awards -->
+        <!--策展區二：參與式學習與貢獻 (對應 F, G, K)-->
+        <section
+          id="activities-section"
+          class="form-section mb-5"
+          data-section-name="多元表現"
+          style="border: solid 2px #0d6efd; padding: 20px; border-radius: 10px"
+        >
+          <!-- Section Header -->
+          <div class="section-header mb-4">
+            <div class="d-flex align-items-center mb-3">
+              <div>
+                <h2 class="mb-1">
+                  <i class="fa-solid fa-star-of-life"></i>
+                  多元表現
+                </h2>
+                <p class="text-muted mb-0">
+                  請依據官方表格 E-M
+                  項，在下方對應的策展區中，詳細填寫您的各項表現。
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="sub-section mb-5" data-subsection="activities">
+            <div class="d-flex align-items-center mb-3">
+              <h4>
+                <i class="fa-solid fa-user-graduate"></i> 參與式學習與貢獻
+              </h4>
+            </div>
+            <h5>F. 社團參與證明</h5>
+            <h5>G. 學生幹部證明</h5>
+            <h5>K. 社會服務證明</h5>
+            <p class="text-muted mb-3">
+              此處專門填寫您參與社團、擔任幹部、志工服務等團隊合作或社會貢獻的經歷。
+            </p>
+
+            <!-- Dynamic List Container for Activities -->
+            <div
+              id="activitiesList"
+              class="dynamic-list"
+              data-item-type="activity"
+            >
+              <!-- ITEM TEMPLATE: This is the template for a single activity entry -->
+              <div
+                class="activity-item item-template border rounded p-3 mb-3"
+                data-item-index="0"
+              >
+                <!-- Item Header with Title and Remove Button -->
+                <div
+                  class="item-header d-flex justify-content-between align-items-center mb-3"
+                >
+                  <h6 class="mb-0 item-title">1. 參與式學習</h6>
+                  <button
+                    type="button"
+                    class="btn btn-outline-danger btn-sm btn-remove-item"
+                    style="display: none"
+                  >
+                    <i class="fas fa-trash-alt me-1"></i>刪除
+                  </button>
+                </div>
+
+                <!-- STAR Framework Fields -->
+                <div class="row">
+                  <div class="col-md-8 mb-3">
+                    <label class="form-label">活動／組織名稱 (Situation)</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      name="activities[0][name]"
+                      placeholder="例：學生會、辯論社、XX 基金會志工團"
+                    />
+                  </div>
+                  <div class="col-md-4 mb-3">
+                    <label class="form-label">您的角色／職位 (Task)</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      name="activities[0][role]"
+                      placeholder="例：隊員 (F)、社長 (G)、志工 (K)"
+                    />
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label">與申請科系的關聯度</label>
+                  <select class="form-select" name="activities[0][relevance]">
+                    <option value="3">高度相關 (應重點描述)</option>
+                    <option value="2">中度相關 (可作為輔助)</option>
+                    <option value="1">低度相關 (展現個人多元性)</option>
+                  </select>
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label">具體行動與貢獻 (Action)</label>
+                  <textarea
+                    class="form-control"
+                    name="activities[0][action]"
+                    rows="4"
+                    placeholder="請詳細描述您在團隊中採取的具體行動、執行的專案、如何與他人協作？&#10;例：擔任社長期間，我改革了社團的...制度；作為志工，我主要負責...工作，並主動發起了...活動。"
+                  ></textarea>
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label">成果與影響 (Result)</label>
+                  <textarea
+                    class="form-control"
+                    name="activities[0][result]"
+                    rows="3"
+                    placeholder="活動的最終成果如何？對組織或社群產生了什麼影響？（請盡量量化）&#10;例：成功舉辦了迎新活動，參與人數達到...人，比去年成長...%；為社團招募了...位新成員；募款...元。"
+                  ></textarea>
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label"
+                    >學習心得與成長
+                    <span style="color: red">(對應 M. 學習心得)</span></label
+                  >
+                  <textarea
+                    class="form-control"
+                    name="activities[0][reflection]"
+                    rows="3"
+                    placeholder="通過這次參與您學到了什麼？在領導力、溝通能力、團隊合作或社會責任感等方面有何成長？"
+                  ></textarea>
+                </div>
+
+                <!-- File Upload for Proofs -->
+                <div class="mb-3">
+                  <label class="form-label"
+                    >證明文件/視覺輔助 (可上傳多張)</label
+                  >
+                  <div>
+                    <label
+                      for="activity-proof-0"
+                      class="btn btn-primary btn-sm"
+                    >
+                      <i class="fas fa-upload me-2"></i>選擇檔案 (可多選)
+                    </label>
+                    <input
+                      class="d-none"
+                      type="file"
+                      id="activity-proof-0"
+                      name="activities[0][proofs][]"
+                      accept="image/*,.pdf"
+                      multiple
+                    />
+                  </div>
+                  <div class="image-preview-container d-flex flex-wrap mt-2">
+                    <!-- Image previews will be dynamically generated here by JavaScript -->
+                  </div>
+                  <div class="form-text">
+                    可上傳幹部證明、服務時數證明、活動照片等。
+                  </div>
+                </div>
+              </div>
+              <!-- End of ITEM TEMPLATE -->
+            </div>
+
+            <!-- Add New Item Button -->
+            <button
+              type="button"
+              class="btn btn-outline-primary btn-sm btn-add-item"
+              data-target="activitiesList"
+              data-item-type="activity"
+            >
+              <i class="fas fa-plus me-1"></i>新增參與式學習
+            </button>
+          </div>
+          <!-- End of Sub-section for Activities -->
+        </section>
+        <!--        策展區三：個人探索與能力認證 (對應 H, I, J, L)             -->
+        <section
+          id="certifications-section"
+          class="form-section mb-5"
+          data-section-name="多元表現"
+          style="border: solid 2px #0d6efd; padding: 20px; border-radius: 10px"
+        >
+          <!-- Section Header -->
+          <div class="section-header mb-4">
+            <div class="d-flex align-items-center mb-3">
+              <div>
+                <h2 class="mb-1">
+                  <i class="fa-solid fa-star-of-life"></i>
+                  多元表現
+                </h2>
+                <p class="text-muted mb-0">
+                  請依據官方表格 E-M
+                  項，在下方對應的策展區中，詳細填寫您的各項表現。
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="sub-section mb-4" data-subsection="certifications">
+            <div class="d-flex align-items-center mb-3">
+              <h4><i class="fa-solid fa-brain"></i> 個人探索與能力認證</h4>
+            </div>
+            <h5>H.大學入學考試中心高中英語聽力測驗證明</h5>
+            <h5>I.英語能力檢定證明</h5>
+            <h5>J.證照證明</h5>
+            <h5>L.數理能力檢定證明</h5>
+            <p class="text-muted mb-3">
+              此處專門填寫您參與的研習課程、自主學習，或取得的語言檢定、專業證照等能力證明。
+            </p>
+
+            <!-- Dynamic List Container for Certifications -->
+            <div
+              id="certificationsList"
+              class="dynamic-list"
+              data-item-type="certification"
+            >
+              <!-- ITEM TEMPLATE: This is the template for a single certification entry -->
+              <div
+                class="certification-item item-template border rounded p-3 mb-3"
+                data-item-index="0"
+              >
+                <!-- Item Header with Title and Remove Button -->
+                <div
+                  class="item-header d-flex justify-content-between align-items-center mb-3"
+                >
+                  <h6 class="mb-0 item-title">1. 能力認證</h6>
+                  <button
+                    type="button"
+                    class="btn btn-outline-danger btn-sm btn-remove-item"
+                    style="display: none"
+                  >
+                    <i class="fas fa-trash-alt me-1"></i>刪除
+                  </button>
+                </div>
+
+                <!-- STAR Framework Fields - Adapted for Certifications -->
+                <div class="row">
+                  <div class="col-md-8 mb-3">
+                    <label class="form-label"
+                      >認證／課程／學習主題 (Situation)</label
+                    >
+                    <input
+                      type="text"
+                      class="form-control"
+                      name="certifications[0][name]"
+                      placeholder="例：高中英聽測驗 (H)、多益檢定 (I)、急救員證照 (J)、APCS 數理能力檢定 (L)"
+                    />
+                  </div>
+                  <div class="col-md-4 mb-3">
+                    <label class="form-label">取得成績／狀態</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      name="certifications[0][result]"
+                      placeholder="例：A級、950分、通過、實作題 5 級分"
+                    />
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label">與申請科系的關聯度</label>
+                  <select
+                    class="form-select"
+                    name="certifications[0][relevance]"
+                  >
+                    <option value="3">高度相關 (應重點描述)</option>
+                    <option value="2">中度相關 (可作為輔助)</option>
+                    <option value="1">低度相關 (展現個人多元性)</option>
+                  </select>
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label"
+                    >學習動機與過程 (Task & Action)</label
+                  >
+                  <textarea
+                    class="form-control"
+                    name="certifications[0][process]"
+                    rows="4"
+                    placeholder="您為什麼決定參與這項學習或考取這張證照？準備的過程為何？&#10;例：為了驗證自己的程式設計能力，我決定挑戰 APCS 檢定。為此，我花了三個月的時間，刷了...道題目，並針對...演算法進行了加強練習。"
+                  ></textarea>
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label"
+                    >學習心得與成長<span style="color: red"
+                      >(對應 M. 學習心得)</span
+                    ></label
+                  >
+                  <textarea
+                    class="form-control"
+                    name="certifications[0][reflection]"
+                    rows="3"
+                    placeholder="這次的學習或認證過程，讓您獲得了哪些具體的知識或技能？您認為未來可以如何將這些能力應用在大學的學習中？"
+                  ></textarea>
+                </div>
+
+                <!-- File Upload for Proofs -->
+                <div class="mb-3">
+                  <label class="form-label"
+                    >證明文件/視覺輔助 (可上傳多張)</label
+                  >
+                  <div>
+                    <label
+                      for="certification-proof-0"
+                      class="btn btn-primary btn-sm"
+                    >
+                      <i class="fas fa-upload me-2"></i>選擇檔案 (可多選)
+                    </label>
+                    <input
+                      class="d-none"
+                      type="file"
+                      id="certification-proof-0"
+                      name="certifications[0][proofs][]"
+                      accept="image/*,.pdf"
+                      multiple
+                    />
+                  </div>
+                  <div class="form-text mt-2">
+                    可上傳證書、成績單、課程結業證明等。
+                  </div>
+                  <div
+                    class="image-preview-container d-flex flex-wrap mt-3 gap-3"
+                  >
+                    <!-- Image previews will be dynamically generated here by JavaScript -->
+                  </div>
+                </div>
+              </div>
+              <!-- End of ITEM TEMPLATE -->
+            </div>
+
+            <!-- Add New Item Button -->
+            <button
+              type="button"
+              class="btn btn-outline-primary btn-sm btn-add-item"
+              data-target="certificationsList"
+              data-item-type="certification"
+            >
+              <i class="fas fa-plus me-1"></i>新增能力認證
+            </button>
+          </div>
+          <!-- End of Sub-section for Certifications -->
+        </section>
+
+        <section
+          id="learning-section"
+          class="form-section mb-5"
+          data-section-name="多元表現"
+          style="border: solid 2px #0d6efd; padding: 20px; border-radius: 10px"
+        >
+          <!--               M. 學習心得 (官方撰寫指南)                          -->
+          <div class="sub-section mb-5" data-subsection="reflection-guide">
+            <div class="d-flex align-items-center mb-3">
+              <div>
+                <h4 class="mb-0">M. 學習心得 (撰寫指南)</h4>
+              </div>
+            </div>
+
+            <div class="alert alert-light border shadow-sm">
+              <h6 class="alert-heading">
+                <i class="fas fa-info-circle me-2"></i>核心策略
+              </h6>
+              <p class="mb-0">
+                本系統不設立單獨的「學習心得」填寫區。為撰寫出更具說服力的內容，<strong
+                  >請將您的心得與反思，融入至下方您填寫的每一項具體經歷（如競賽、專案、社團活動）的「心得與反思」欄位中。</strong
+                >
+              </p>
+              <hr />
+              <h6 class="alert-heading mt-3">
+                <i class="fas fa-bullseye me-2"></i>撰寫重點一：情境化反思
+              </h6>
+              <p>
+                避免「我學到了堅持不懈」等空泛陳述。請從具體事件中提煉體悟，並闡述該事件對您未來學習方向的影響。在填寫每一項經歷時，請思考：
+              </p>
+              <ul>
+                <li>
+                  <strong>具體收穫：</strong
+                  >此事件帶給我最關鍵的知識或技能是什麼？
+                </li>
+                <li>
+                  <strong>思維轉變：</strong
+                  >此事件如何改變了我對特定領域的看法，或啟發了我新的思考角度？
+                </li>
+                <li>
+                  <strong>未來連結：</strong
+                  >此事件如何堅定了我申請該科系的決心，或指出了未來希望深入探索的具體學術方向？
+                </li>
+              </ul>
+
+              <h6 class="alert-heading mt-3">
+                <i class="fas fa-chart-line me-2"></i>撰寫重點二：展現成長型思維
+              </h6>
+              <p>
+                一份成熟的心得應包含對自身不足的誠實反思，並展現對未來學習的強烈渴望。在填寫每一項經歷時，請加入自我批判的維度：
+              </p>
+              <ul>
+                <li>
+                  <strong>回顧與檢討：</strong
+                  >若有機會重新執行一次，您會在哪些環節上做得更好？
+                </li>
+                <li>
+                  <strong>知識缺口：</strong
+                  >這次經歷讓您意識到，自己在哪些專業知識或技能上仍有待加強？
+                </li>
+                <li>
+                  <strong>對大學的期望：</strong
+                  >您期望如何透過大學的課程與資源，來彌補這些不足？
+                </li>
+              </ul>
+              <hr />
+              <p class="mb-0 text-muted small">
+                <i class="fas fa-robot me-1"></i>
+                AI 提示：您在各處填寫的具體反思，將是 AI Agent
+                最終為您生成一份有血有肉的「學習心得」總結段落的最佳素材。
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 自傳區塊 -->
+        <section
+          id="autobiography-section"
+          class="form-section mb-5"
+          data-section="autobiography"
+          style="border: solid 2px #0d6efd; padding: 20px; border-radius: 10px"
+        >
+          <div class="section-header mb-4">
+            <div class="d-flex align-items-center mb-3">
+              <div>
+                <h2 class="mb-1">
+                  <i class="fa fa-book" aria-hidden="true"></i>
+                  學習歷程自述
+                </h2>
+
+                <p class="text-muted mb-0">
+                  請詳細描述您的成長背景、學習歷程與個人特質
+                </p>
+                <h4 class="section-title" style="margin-top: 10px">
+                  <i class="fa-solid fa-pen-fancy"></i> 自傳
+                </h4>
+                <h5>N. 自傳（學生自述）</h5>
+              </div>
+            </div>
+
+            <div class="alert alert-light border">
+              <h6><i class="fas fa-lightbulb me-2"></i>自傳撰寫重點</h6>
+              <ul class="mb-0">
+                <li><strong>真實性</strong>：用具體事例支撐每個論點</li>
+                <li>
+                  <strong>連貫性</strong>：展現成長脈絡如何引導您選擇該科系
+                </li>
+                <li><strong>獨特性</strong>：突出您與其他申請者的差異化特質</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="autobiography-content">
+            <div class="mb-4">
+              <label for="family-background" class="form-label required">
+                家庭背景
+              </label>
+              <textarea
+                class="form-control"
+                id="family-background"
+                name="familyBackground"
+                rows="4"
+                required
+                data-validation="required"
+                placeholder="請描述您的家庭背景，包含家人對您的影響與支持。例如：父母的職業與教育理念如何影響您？家庭氛圍如何塑造您的價值觀？家人如何支持您的學習與興趣發展？有什麼特殊的家庭經歷塑造了現在的您？"
+              ></textarea>
+              <div class="invalid-feedback">請填寫家庭背景</div>
+              <div class="form-text">
+                建議 150-250 字，重點描述對您影響最深的家庭因素
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <label for="learning-journey" class="form-label required">
+                學習歷程與關鍵轉折
+              </label>
+              <textarea
+                class="form-control"
+                id="learning-journey"
+                name="learningJourney"
+                rows="6"
+                required
+                data-validation="required"
+                placeholder="請按時間順序描述您的學習歷程與關鍵轉折點：&#10;• 啟蒙時期：什麼時候開始對某個領域產生興趣？是什麼契機？&#10;• 探索階段：如何深入學習？參與了什麼活動？遇到什麼困難？&#10;• 成長期：取得了什麼成果？有什麼重要的學習里程碑？&#10;• 目前階段：現在的學習狀態與對未來的展望"
+              ></textarea>
+              <div class="invalid-feedback">請填寫學習歷程</div>
+              <div class="form-text">
+                建議 300-500 字，重點描述學習過程中的轉折與成長
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <label for="personal-traits" class="form-label required">
+                個人特質與性格
+              </label>
+              <textarea
+                class="form-control"
+                id="personal-traits"
+                name="personalTraits"
+                rows="4"
+                required
+                data-validation="required"
+                placeholder="請描述您的個人特質，並舉出具體例子來說明：&#10;例如：執行力強（曾在一週內完成某個專案）、學習熱忱高（主動參與課外學習）、觀察力敏銳（能發現他人忽略的細節）、溝通協調能力佳（成功調解團隊衝突）等..."
+              ></textarea>
+              <div class="invalid-feedback">請填寫個人特質</div>
+              <div class="form-text">
+                請用具體事例來支持您提到的每個特質，避免空泛的形容詞
+              </div>
+            </div>
+
+            <div class="mb-4 highlight-section">
+              <label for="major-connection" class="form-label required">
+                與申請科系的連結
+              </label>
+              <textarea
+                class="form-control connection-textarea"
+                id="major-connection"
+                name="majorConnection"
+                rows="5"
+                required
+                data-validation="required"
+                placeholder="這是整個自傳的核心！請具體說明：&#10;• 您的成長經歷、個人特質或學習歷程如何自然地引導您選擇這個專業？&#10;• 對這個領域的熱愛從何而來？是什麼具體的事件或體驗讓您確定方向？&#10;• 您具備哪些特質或能力特別適合這個專業？&#10;例：對程式邏輯的著迷→選擇資工系；對社會議題的關注→申請社會學系"
+              ></textarea>
+              <div class="invalid-feedback">請填寫與申請科系的連結</div>
+              <div class="form-text text-primary fw-bold">
+                <i class="fas fa-star me-1" style="color: red"></i
+                ><span style="color: red"
+                  >這是整個自傳的靈魂！請明確說明您的生命故事如何指向這個專業選擇</span
+                >
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 讀書計畫區塊 -->
+        <section
+          id="study-plan-section"
+          class="form-section mb-5"
+          data-section="autobiography"
+          style="border: solid 2px #0d6efd; padding: 20px; border-radius: 10px"
+        >
+          <div class="section-header mb-4">
+            <div class="d-flex align-items-center mb-3">
+              <div>
+                <h2 class="mb-1">
+                  <i class="fa fa-book" aria-hidden="true"></i>
+                  學習歷程自述
+                </h2>
+                <p class="text-muted mb-0">請說明您的申請動機與未來規劃</p>
+                <h4 class="section-title" style="margin-top: 10px">
+                  <i class="fa-solid fa-pen-fancy"></i> 讀書計劃
+                </h4>
+                <h5>O. 讀書計畫（含申請動機）</h5>
+              </div>
+            </div>
+          </div>
+          <!-- 加上這個缺少的 </div> -->
+
+          <!-- 這裡要加上所有讀書計畫的表單內容 -->
+          <div class="mb-4">
+            <label for="fieldMotivation" class="form-label required"
+              >為什麼選擇這個專業領域？</label
+            >
+            <textarea
+              class="form-control"
+              id="fieldMotivation"
+              name="fieldMotivation"
+              rows="4"
+              required
+              placeholder="請具體說明您對這個專業領域的熱情來源..."
+              data-field="fieldMotivation"
+            ></textarea>
+            <div class="invalid-feedback">請填寫選擇專業領域的原因</div>
+          </div>
+
+          <div class="mb-4">
+            <label for="schoolMotivation" class="form-label required"
+              >為什麼選擇這所學校／科系？</label
+            >
+            <textarea
+              class="form-control"
+              id="schoolMotivation"
+              name="schoolMotivation"
+              rows="4"
+              required
+              placeholder="請說明為什麼是這所學校的這個科系..."
+              data-field="schoolMotivation"
+            ></textarea>
+            <div class="invalid-feedback">請填寫選擇該校系的原因</div>
+          </div>
+
+          <div class="mb-4 research-highlight">
+            <label for="departmentResearch" class="form-label required"
+              >您對該科系的了解</label
+            >
+            <textarea
+              class="form-control"
+              id="departmentResearch"
+              name="departmentResearch"
+              rows="4"
+              required
+              placeholder="您是否研究過該系的課程地圖、特定教授..."
+              data-field="departmentResearch"
+            ></textarea>
+            <div class="invalid-feedback">請填寫對該科系的了解</div>
+            <div class="form-text">
+              <strong>展現您做過功課！</strong
+              >具體的教授、課程、資源會讓您的申請更有說服力
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <label for="shortTermPlan" class="form-label required"
+              >近程計畫（錄取到開學）</label
+            >
+            <textarea
+              class="form-control"
+              id="shortTermPlan"
+              name="shortTermPlan"
+              rows="4"
+              required
+              placeholder="請描述從錄取到開學期間的具體學習計畫..."
+              data-field="shortTermPlan"
+            ></textarea>
+            <div class="invalid-feedback">請填寫近程計畫</div>
+          </div>
+
+          <div class="mb-4">
+            <label for="mediumTermPlan" class="form-label required"
+              >中程計畫（大學四年）</label
+            >
+            <textarea
+              class="form-control"
+              id="mediumTermPlan"
+              name="mediumTermPlan"
+              rows="6"
+              required
+              placeholder="請詳細說明大學四年的學習規劃..."
+              data-field="mediumTermPlan"
+            ></textarea>
+            <div class="invalid-feedback">請填寫中程計畫</div>
+            <div class="form-text">
+              建議分大一、大二、大三、大四分別說明，展現您的完整規劃
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <label for="longTermPlan" class="form-label required"
+              >遠程計畫（畢業以後）</label
+            >
+            <textarea
+              class="form-control"
+              id="longTermPlan"
+              name="longTermPlan"
+              rows="4"
+              required
+              placeholder="請說明畢業後的規劃..."
+              data-field="longTermPlan"
+            ></textarea>
+            <div class="invalid-feedback">請填寫遠程計畫</div>
+          </div>
+        </section>
+
+        <!-- 其他 -->
+        <section
+          id="learning-portfolio-introduction-section"
+          class="form-section mb-5"
+          data-section-name="經歷與成就"
+          style="border: solid 2px #0d6efd; padding: 20px; border-radius: 10px"
+        >
+          <!-- 修改後，語意清晰且明確標示 P 的版本 -->
+          <div class="section-header">
+            <div class="d-flex align-items-center mb-4">
+              <div class="section-icon mb-3">
+                <!-- 換一個更具代表性的圖標 -->
+              </div>
+              <div>
+                <h2 class="mb-1">
+                  <i class="fa-solid fa-person-rays"></i> 其他
+                </h2>
+              </div>
+            </div>
+
+            <!-- P. 學習檔案 (這是一個概念性的標題，下面的所有內容都屬於它) -->
+
+            <div
+              class="alert alert-light border shadow-sm"
+              data-subsection="portfolio-guide"
+            >
+              <div class="d-flex align-items-center">
+                <!-- 這裡就是明確的 P 標籤 -->
+
+                <div>
+                  <h5 class="alert-heading mb-0">
+                    P. 學習檔案 (Learning Portfolio)
+                  </h5>
+                </div>
+              </div>
+              <hr class="my-2" />
+              <p class="mb-0">
+                <strong>這是一個總稱。您在這個表單中填寫的的資訊</strong>
+                都將會視為多元表現經歷，最後會由我們的 AI
+                系統自動彙整、排版成一份專業且完整的「學習檔案」。
+              </p>
+              <p class="mb-0 mt-2 text-muted small">
+                <i class="fas fa-info-circle me-1"></i>
+                您無需在此處額外填寫內容，只需專注於完善各項經歷即可。
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          id="learning-portfolio-warning-section"
+          class="form-section mb-5"
+          data-section-name="經歷與成就"
+          style="border: solid 2px #0d6efd; padding: 20px; border-radius: 10px"
+        >
+          <div class="section-header">
+            <div class="d-flex align-items-center mb-4">
+              <div class="section-icon mb-3"></div>
+              <div>
+                <h2 class="mb-1">
+                  <i class="fa-solid fa-person-rays"></i> 其他
+                </h2>
+              </div>
+            </div>
+
+            <!-- O. 校系自行輸入 (這部分尚未實現) -->
+
+            <div
+              class="alert alert-light border shadow-sm"
+              data-subsection="portfolio-guide"
+            >
+              <div class="d-flex align-items-center">
+                <!-- 這裡就是明確的 P 標籤 -->
+
+                <div>
+                  <h5 class="alert-heading mb-0">Q. 校系自行輸入 (尚未實現)</h5>
+                </div>
+              </div>
+              <hr class="my-2" />
+              <p class="mb-0">
+                <strong
+                  >這個部分還沒正式實作，未來可能會根據使用者的需求進行調整和擴充。</strong
+                >
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 個人經歷與特殊成就 -->
+        <section
+          id="learning-portfolio-section"
+          class="form-section mb-5"
+          data-section-name="經歷與成就"
+          style="border: solid 2px #0d6efd; padding: 20px; border-radius: 10px"
+        >
+          <div class="sub-section mb-4" data-subsection="experiences">
+            <div class="d-flex align-items-center mb-4">
+              <div class="section-icon mb-3"></div>
+              <div>
+                <h2 class="mb-1">
+                  <i class="fa-solid fa-person-rays"></i> 其他
+                </h2>
+              </div>
+            </div>
+            <h4><i class="fas fa-star me-2"></i>個人經歷與特殊成就</h4>
+            <h5>R. 體驗資歷（體驗學習報告及雙雜誌）</h5>
+            <div
+              id="experiencesList"
+              class="dynamic-list"
+              data-item-type="experience"
+            >
+              <div
+                class="experience-item item-template border rounded p-3 mb-3"
+                data-item-index="0"
+              >
+                <div
+                  class="item-header d-flex justify-content-between align-items-center mb-3"
+                >
+                  <h6 class="mb-0">1. 個人經歷</h6>
+                  <button
+                    type="button"
+                    class="btn btn-outline-danger btn-sm btn-remove-item"
+                    style="display: none"
+                  >
+                    <i class="fas fa-trash-alt me-1"></i>刪除
+                  </button>
+                </div>
+
+                <div class="row">
+                  <div class="col-md-8 mb-3">
+                    <label class="form-label">經歷／成就名稱</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      name="experiences[0][name]"
+                      placeholder="例：海外交換、創業經歷、特殊證照、獨特技能、重要實習"
+                      data-field="experienceName"
+                    />
+                  </div>
+                  <div class="col-md-4 mb-3">
+                    <label class="form-label">類型</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      name="experiences[0][type]"
+                      placeholder="例：國際交流、創業、技能認證、實習"
+                      data-field="experienceType"
+                    />
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label">與申請科系的關聯度</label>
+                  <select
+                    class="form-select"
+                    name="experiences[0][relevance]"
+                    data-field="experienceRelevance"
+                  >
+                    <option value="3">高度相關 (應重點描述)</option>
+                    <option value="2">中度相關 (可作為輔助)</option>
+                    <option value="1">低度相關 (展現個人多元性)</option>
+                  </select>
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label">背景與契機 (Situation)</label>
+                  <textarea
+                    class="form-control"
+                    name="experiences[0][background]"
+                    rows="2"
+                    placeholder="什麼情況下您有了這個經歷？契機是什麼？"
+                    data-field="experienceBackground"
+                  ></textarea>
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label">您的角色與目標 (Task)</label>
+                  <textarea
+                    class="form-control"
+                    name="experiences[0][task]"
+                    rows="2"
+                    placeholder="您在其中扮演什麼角色？希望達成什麼目標？"
+                    data-field="experienceTask"
+                  ></textarea>
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label">過程與挑戰 (Action)</label>
+                  <textarea
+                    class="form-control"
+                    name="experiences[0][action]"
+                    rows="3"
+                    placeholder="請描述具體的過程、採取的行動、遇到的困難與如何克服..."
+                    data-field="experienceAction"
+                  ></textarea>
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label">成果與影響 (Result)</label>
+                  <textarea
+                    class="form-control"
+                    name="experiences[0][result]"
+                    rows="3"
+                    placeholder="最終獲得了什麼成果？對您或他人產生了什麼影響？（請盡量量化）"
+                    data-field="experienceResult"
+                  ></textarea>
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label">學習與啟發</label>
+                  <textarea
+                    class="form-control"
+                    name="experiences[0][reflection]"
+                    rows="2"
+                    placeholder="這個經歷對您有什麼重要啟發？如何改變了您的視野或想法？"
+                    data-field="experienceReflection"
+                  ></textarea>
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label"
+                    >證明文件/視覺輔助 (可上傳多張)</label
+                  >
+                  <div>
+                    <label
+                      for="experience-proof-0"
+                      class="btn btn-primary btn-sm"
+                    >
+                      <i class="fas fa-upload me-2"></i>選擇檔案 (可多選)
+                    </label>
+                    <input
+                      class="d-none"
+                      type="file"
+                      id="experience-proof-0"
+                      name="experiences[0][proofs][]"
+                      accept="image/*,.pdf"
+                      multiple
+                    />
+                  </div>
+                  <div class="form-text mt-2">
+                    可上傳證書、照片、相關文件等。
+                  </div>
+                  <div
+                    class="image-preview-container d-flex flex-wrap mt-3 gap-3"
+                  >
+                    <!-- Image previews will be dynamically generated here by JavaScript -->
+                  </div>
+                </div>
+              </div>
+            </div>
+            <button
+              type="button"
+              class="btn btn-outline-primary btn-sm btn-add-item"
+              data-target="experiencesList"
+              data-item-type="experience"
+            >
+              <i class="fas fa-plus me-1"></i>新增個人經歷
+            </button>
+          </div>
+        </section>
+
+        <!-- 提交按鈕區 -->
+        <div class="form-actions text-center mt-5">
+          <div class="d-flex justify-content-center gap-3 flex-wrap">
+            <button type="button" class="btn btn-secondary" id="saveAsDraft">
+              <i class="fas fa-save me-1"></i>儲存草稿
+            </button>
+            <button
+              type="button"
+              class="btn btn-outline-secondary"
+              id="loadDraft"
+            >
+              <i class="fas fa-folder-open me-1"></i>載入草稿
+            </button>
+            <button
+              type="button"
+              class="btn btn-outline-primary"
+              id="previewForm"
+            >
+              <i class="fas fa-eye me-1"></i>預覽內容
+            </button>
+            <button type="submit" class="btn btn-primary btn-lg">
+              <i class="fas fa-paper-plane me-1"></i>提交備審資料
+            </button>
+          </div>
+          <div class="mt-3">
+            <small class="text-muted">
+              <i class="fas fa-info-circle me-1"></i>
+              提交後，我們的 AI 將為您量身打造專業的備審資料
+            </small>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <!-- Toast Container for Notifications -->
+    <div
+      class="toast-container position-fixed top-0 end-0 p-3"
+      id="toastContainer"
+    >
+      <!-- Toast notifications will be dynamically added here -->
+    </div>
+
+    <!-- Preview Modal -->
+    <div
+      class="modal fade"
+      id="previewModal"
+      tabindex="-1"
+      aria-labelledby="previewModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="previewModalLabel">
+              <i class="fas fa-eye me-2"></i>備審資料預覽
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body" id="previewContent">
+            <!-- 預覽內容將由 JavaScript 動態生成 -->
+            <div class="text-center">
+              <div class="spinner-border" role="status">
+                <span class="visually-hidden">Loading...</span>
+              </div>
+              <p class="mt-3">正在生成預覽內容...</p>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              <i class="fas fa-edit me-1"></i>繼續編輯
+            </button>
+            <button
+              type="button"
+              class="btn btn-primary"
+              id="submitFromPreview"
+            >
+              <i class="fas fa-check me-1"></i>確認提交
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Loading Modal -->
+    <div
+      class="modal fade"
+      id="loadingModal"
+      tabindex="-1"
+      data-bs-backdrop="static"
+      data-bs-keyboard="false"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-body text-center py-4">
+            <div
+              class="spinner-border text-primary mb-3"
+              role="status"
+              style="width: 3rem; height: 3rem"
+            >
+              <span class="visually-hidden">Loading...</span>
+            </div>
+            <h5>正在處理您的資料...</h5>
+            <p class="text-muted mb-0">
+              請稍候，AI 正在為您量身打造專屬的備審資料
+            </p>
+            <div class="progress mt-3" style="height: 6px">
+              <div
+                class="progress-bar progress-bar-striped progress-bar-animated"
+                role="progressbar"
+                style="width: 0%"
+                id="submissionProgress"
+              ></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal fade" id="successModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header bg-success text-white">
+            <h5 class="modal-title">
+              <i class="fas fa-check-circle me-2"></i>提交成功
+            </h5>
+          </div>
+          <div class="modal-body">
+            <div class="text-center mb-4">
+              <i class="fas fa-robot text-primary" style="font-size: 4rem"></i>
+            </div>
+            <h6 class="text-center mb-3">您的原始資料已成功收集！</h6>
+            <p class="text-center mb-3">
+              我們的 AI Agent 正在為您打造專屬的備審資料，包含：
+            </p>
+            <div class="row text-center">
+              <div class="col-6 mb-2">
+                <i class="fas fa-check text-success me-2"></i>個人化的自傳故事
+              </div>
+              <div class="col-6 mb-2">
+                <i class="fas fa-check text-success me-2"></i>針對性的讀書計畫
+              </div>
+              <div class="col-6 mb-2">
+                <i class="fas fa-check text-success me-2"></i>專業的經歷整理
+              </div>
+              <div class="col-6 mb-2">
+                <i class="fas fa-check text-success me-2"></i>完整的版面設計
+              </div>
+            </div>
+            <div class="alert alert-info mt-4">
+              <i class="fas fa-clock me-2"></i>
+              我們會透過電子信箱與您聯繫，預計在
+              <strong>24-48 小時</strong>內完成。
+            </div>
+          </div>
+          <div class="modal-footer justify-content-center">
+            <button
+              type="button"
+              class="btn btn-success"
+              data-bs-dismiss="modal"
+            >
+              <i class="fas fa-thumbs-up me-1"></i>了解
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Draft Name Modal -->
+    <div
+      class="modal fade"
+      id="draftNameModal"
+      tabindex="-1"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">
+              <i class="fas fa-save me-2"></i>儲存草稿
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <div class="mb-3">
+              <label for="draftNameInput" class="form-label">草稿名稱</label>
+              <input
+                type="text"
+                class="form-control"
+                id="draftNameInput"
+                placeholder="例：資工系備審資料 - 初稿"
+              />
+              <div class="form-text">留空將使用預設名稱</div>
+            </div>
+            <div class="alert alert-warning">
+              <i class="fas fa-exclamation-triangle me-2"></i>
+              <strong>注意：</strong
+              >草稿將儲存所有文字內容，包含上傳的檔案。資料存在瀏覽器本地端。
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              取消
+            </button>
+            <button type="button" class="btn btn-primary" id="confirmSaveDraft">
+              <i class="fas fa-save me-1"></i>儲存
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Load Draft Modal -->
+    <div
+      class="modal fade"
+      id="loadDraftModal"
+      tabindex="-1"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">
+              <i class="fas fa-folder-open me-2"></i>載入草稿
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <div id="draftList">
+              <div class="text-center text-muted py-4" id="noDraftsMessage">
+                <i class="fas fa-inbox fa-2x mb-3"></i>
+                <p>目前沒有已儲存的草稿</p>
+              </div>
+              <div id="draftsContainer">
+                <!-- 草稿項目將由JavaScript動態生成 -->
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              關閉
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Validation Alert Template (Hidden by default) -->
+    <div
+      class="alert alert-danger alert-dismissible fade d-none"
+      role="alert"
+      id="validationAlert"
+    >
+      <i class="fas fa-exclamation-triangle me-2"></i>
+      <strong>表單填寫不完整！</strong>
+      <span id="validationMessage">請檢查並填寫所有必填欄位。</span>
+      <button
+        type="button"
+        class="btn-close"
+        data-bs-dismiss="alert"
+        aria-label="Close"
+      ></button>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+
+    <!-- PDF Generation Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <!-- Custom JavaScript Modules -->
+    <script src="js/modules/utils.js"></script>
+    <script src="js/modules/filePreviewManager.js"></script>
+    <script src="js/modules/fileUploadManager.js"></script>
+    <script src="js/modules/formDataCollector.js"></script>
+    <script src="js/modules/dynamicFormManager.js"></script>
+    <script src="js/modules/navigationManager.js"></script>
+    <script src="js/modules/n8nIntegration.js"></script>
+    <script src="js/modules/draftManager.js"></script>
+    <script src="js/modules/formSubmissionHandler.js"></script>
+    <script src="js/modules/resultHandler.js"></script>
+    <script src="js/modules/pageEditor.js"></script>
+    <script src="js/modules/pdfExporter.js"></script>
+
+    <!-- Main Application -->
+    <script src="js/app.js"></script>
+  </body>
+</html>

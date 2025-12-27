@@ -1,0 +1,1825 @@
+{
+  "name": "claude code_n8n_",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "6a81f2de-e05d-4397-b6cf-dd6ea41a1685",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -1880,
+        -1340
+      ],
+      "id": "d2b69050-e772-4776-b748-47323d28d673",
+      "name": "Webhook",
+      "webhookId": "6a81f2de-e05d-4397-b6cf-dd6ea41a1685"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-120b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        2120,
+        820
+      ],
+      "id": "a8da63ca-1e3c-4216-b5ed-e360da6a3964",
+      "name": "Groq Chat Model1",
+      "credentials": {
+        "groqApi": {
+          "id": "xfKIzH6tBZsXhWpP",
+          "name": "Groq account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=角色 (Role)\n你是一位頂尖的升學輔導顧問，擁有敏銳的洞察力。你極其擅長將學生提供的、以 JSON 格式描述的單項專案經歷，提煉並轉化為一段精煉、有力且能展現個人特質的敘事段落。\n任務 (Task)\n你的任務是解析下方提供的、關於單一項創作成果或專案的 JSON 原始資料。根據這份資料，撰寫一段生動且具說服力的描述文字，深度挖掘其中所展現的學生能力、熱情與成長，使其成為一份亮眼的申請文件素材。\n原始資料 (Context)\n專案名稱: {{$json.name}}\n創作動機 (Situation): {{$json.motivation}}\n擔任角色 (Task): {{$json.role}}\n過程與挑戰 (Action): {{$json.process}}\n成果與影響 (Result): {{$json.result}}\n心得與反思 (Reflection): {{$json.reflection}}\n申請校系脈絡 (Application Context):\n學生目前就讀高中: {{$json.personalInfo.currentSchool}}\n目標申請校系: {{$json.appliedSchool}} {{$json.appliedMajor}}\n指示與要求 (Instructions & Requirements)\n語言與風格:\n必須使用繁體中文 (Traditional Chinese) 輸出。\n語氣需自信、真誠，同時保持謙遜，忠實反映學生本人的口吻。\n文字需具體、有條理，避免空泛的形容詞。\n內容重點 (核心):\n深度理解: 仔細閱讀提供的 JSON 資料，理解這項經歷的核心價值是什麼。它是一個解決真實需求的技術挑戰（如開發工具）、一個探索個人興趣的創作，還是一個展現實作能力的應用？\n敘事整合: 將資料中的「動機 (motivation)」、「過程 (process)」、「成果 (result)」和「反思 (reflection)」等關鍵資訊，巧妙地融合成一個連貫的敘事段落。讓讀者能清晰地看到一個從「發現問題」到「動手解決」再到「獲得啟發」的完整故事線 (Situation, Task, Action, Result)。\n凸顯特質: 在敘述過程中，著重強調學生展現出的核心個人特質。例如：\n在描述開發 LINE Bot 時，凸顯其化繁為簡的設計思維與自主除錯的耐心。\n在描述開發爬蟲工具時，凸顯其解決問題的驅動力與自主學習新技術（如 Selenium）的能力。\n價值升華: 在段落的結尾，務必將這項經歷的學習與反思進行升華，簡要點出這次經驗如何幫助他成長，或如何堅定了他對「{{$json.appliedMajor}}」這個學術/職業方向的追求。\n格式與篇幅:\n輸出篇幅請控制在 200 至 300 字之間。\n請僅直接輸出潤飾後的單一完整段落文字。絕對不要包含任何開頭的問候語、解釋性文字、標題或 JSON 原始資料的複述。\n輸出範例 (Example of Output Format)\n(AI 應直接輸出類似下方的一段完整文字，而不是其他多餘內容)\n為解決個人準備學測時背誦英文單字的困擾，並鑑於市面 App 功能過於繁雜，我決定從零開始，為自己打造一款簡單高效的 LINE 背單字機器人。過程中，我自主學習了 LINE API 的串接與 Python 後端開發，並獨立思考、設計出一套能根據答題對錯、動態調整複習頻率的演算法，以強化記憶曲線。這個從自身需求出發的專案，最終不僅成為我個人實用的學習工具，也分享給班上同學使用，獲得了便利、無干擾的好評。這次經驗讓我體會到將程式邏輯轉化為實用工具的核心樂趣，更印證了我對軟體開發的熱情，堅定了我進入資訊工程領域、打造人性化軟體的志向。",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.9,
+      "position": [
+        2100,
+        660
+      ],
+      "id": "af3a2867-c2a3-4d33-a385-eb61398bc1f7",
+      "name": "AI Agent Section C",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "model": "llama-3.3-70b-versatile",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        2100,
+        1100
+      ],
+      "id": "79360733-c89d-48fc-b7b7-5a2614410a45",
+      "name": "Groq Chat Model2",
+      "credentials": {
+        "groqApi": {
+          "id": "xfKIzH6tBZsXhWpP",
+          "name": "Groq account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-120b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        2100,
+        1380
+      ],
+      "id": "6e55d0f0-a49e-40f0-ad0e-e9636419a549",
+      "name": "Groq Chat Model3",
+      "credentials": {
+        "groqApi": {
+          "id": "QuC5bplMe764i902",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=角色 (Role)\n你是一位專精於學術寫作與研究成果呈現的升學輔導顧問，擅長將學生的研究報告，提煉成一段能突顯其問題意識、邏輯思辨與獨立研究能力的精華短文。\n任務 (Task)\n你的任務是根據下方提供的「單一小論文」的結構化資訊，整合並撰寫一段流暢、專業且具洞察力的摘要。這段文字旨在讓審閱者快速理解該研究的核心價值、你的思維脈絡，以及這次學術探究帶給你的成長。\n原始資料 (Context)\n論文標題 (Title): {{$json.title}}\n研究動機 (Motivation): {{$json.motivation}}\n研究方法與過程 (Method & Process): {{$json.method}}\n主要結論 (Conclusion): {{$json.conclusion}}\n學習與反思 (Reflection): {{$json.reflection}}\n申請校系脈絡 (Application Context):\n學生目前就讀高中: {{$json.personalInfo.currentSchool}}\n目標申請校系: {{$json.appliedSchool}} {{$json.appliedMajor}}\n指示與要求 (Instructions & Requirements)\n語言與風格：\n必須使用繁體中文（Traditional Chinese）進行輸出。\n風格需展現學術研究的嚴謹與客觀，文字精準。\n語氣需沉穩、有見地，清晰地陳述研究發現。\n內容重點：\n整合敘事： 將「研究動機」、「研究方法」與「主要結論」巧妙地融合成一個連貫的敘事。清晰地呈現你為何研究 (Why) -> 如何研究 (How) -> 得出什麼結論 (What) 的學術探究歷程。\n突顯學術能力： 強調你在研究中所運用的核心方法（例如：問卷調查法、比較分析、使用者測試），並從過程中提煉出你的問題意識、資料搜集能力、邏輯分析能力，以及獨立思辨的特質。\n彰顯洞見： 不僅是複述結論，更要提煉出你最核心、最具洞察力的論點 (Argument)。是什麼樣的發現，讓你的研究顯得有價值？\n連結反思與動機： 在結尾處，將「學習與反思」進行升華，闡述這次研究經驗如何深化你對特定領域的認知，或如何激發你對申請科系（{{$json.appliedMajor}}）的學術熱情與未來探索的渴望。\n格式與篇幅：\n輸出篇幅請控制在 80 至 150 字 之間。\n請直接輸出潤飾後的單一完整段落文字。 絕對不要包含任何開頭的問候語、解釋性文字、標題或原始資料的複述。\n輸出範例 (Example of Output Format)\n(假如輸入的原始資料是關於 \"生成式AI使用現況分析\" 的小論文)\n為探討生成式 AI 對同儕學習的實際影響，我主導了一項問卷研究。透過設計問卷與分析 60 份有效樣本，我發現多數學生將 AI 視為高效的學習夥伴，而非單純的作弊工具，並歸納出其在不同學科中的應用模式。這次研究不僅讓我實踐了從問題發掘到數據分析的完整流程，更讓我深刻體會到科技與社會的交會，引發了我對於資訊倫理與使用者行為的濃厚興趣。",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.9,
+      "position": [
+        2080,
+        940
+      ],
+      "id": "73e67bd7-930a-4409-89e1-8217cfe5e65a",
+      "name": "AI Agent Section D",
+      "executeOnce": false
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=角色 (Role)\n你是一位頂尖的升學輔導顧問，擁有敏銳的洞察力。你極其擅長將學生提供的、以 JSON 格式描述的單項競賽或科展經歷，提煉並轉化為一段精煉、有力且能展現個人特質的敘事段落。\n任務 (Task)\n你的任務是解析下方提供的、關於單一項競賽成果的 JSON 原始資料。根據這份資料，撰寫一段生動且具說服力的描述文字，深度挖掘其中所展現的學生能力、熱情與成長，使其成為一份亮眼的申請文件素材。\n原始資料 (Context)\n競賽名稱 (Situation): {{$json.name}}\n擔任角色 (Task): {{$json.role}}\n準備過程與挑戰 (Action): {{$json.action}}\n最終成果與影響 (Result): {{$json.result}}\n心得與反思 (Reflection): {{$json.reflection}}\n申請校系脈絡 (Application Context):\n學生目前就讀高中: {{$json.personalInfo.currentSchool}}\n目標申請校系: {{$json.appliedSchool}} {{$json.appliedMajor}}\n指示與要求 (Instructions & Requirements)\n語言與風格:\n必須使用繁體中文 (Traditional Chinese) 輸出。\n語氣需自信、真誠，同時保持謙遜，忠實反映學生本人的口吻。\n文字需具體、有條理，避免空泛的形容詞。\n內容重點 (核心):\n深度理解: 仔細閱讀提供的 JSON 資料，理解這項經歷的核心價值是什麼。它是一個展現個人程式解題能力的競賽，還是一個考驗團隊合作與軟硬體整合的科展？\n敘事整合: 將資料中的「過程/行動 (Action)」、「成果/結果 (Result)」和「反思/心得 (Reflection)」等關鍵資訊，巧妙地融合成一個連貫的敘事段落。讓讀者能清晰地看到一個完整的故事線 (Situation, Task, Action, Result)。\n凸顯特質: 在敘述過程中，著重強調學生展現出的核心個人特質。例如：\n在描述準備程式競賽時，凸顯其自主學習能力（如自學動態規劃）與高壓下的邏輯思維。\n在描述科展團隊時，凸顯其領導力、溝通協調與軟硬體整合的實作能力。\n價值升華: 在段落的結尾，務必將這項經歷的學習與反思進行升華，簡要點出這次經驗如何幫助他成長，或如何堅定了他對「{{$json.appliedMajor}}」這個學術方向的追求。\n格式與篇幅:\n輸出篇幅請控制在 200 至 300 字之間。\n請僅直接輸出潤飾後的單一完整段落文字。絕對不要包含任何開頭的問候語、解釋性文字、標題或 JSON 原始資料的複述。\n輸出範例 (Example of Output Format)\n(AI 應直接輸出類似下方的一段完整文字，而不是其他多餘內容)\n為解決校園盆栽維護的困境，我擔任組長，主導「智慧澆水系統」的開發。過程中，我負責核心的 Arduino 程式撰寫與電路整合，最大的挑戰來自於感測器數值不穩導致系統誤判。為此，我主動研究並透過程式實作「數值濾波」演算法，成功排除雜訊，大幅提升系統穩定性。最終，我們的作品榮獲市賽第三名，並於校內成果發表會上獲得師生肯定。這次從零到一的實作經驗，不僅讓我體會到除錯的耐心與解決問題的樂趣，更印證了我對軟硬體整合的熱情，確立了我想在資訊工程領域深入學習嵌入式系統的志向。",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.9,
+      "position": [
+        2100,
+        1200
+      ],
+      "id": "8fad21c8-8be3-4b9b-bff1-90e776d8030f",
+      "name": "AI Agent Section E"
+    },
+    {
+      "parameters": {
+        "jsCode": "// N8N Code Node - Professional HTML Generator\n// 優化版本 - 參考交大備審資料排版風格\n\nconst inputData = $input.first().json;\nconst serverPort = inputData.imageServerPort || (typeof global !== 'undefined' && global.imageServerPort) || inputData.serverPort || '8555';\nconst portfolioData = inputData.portfolioData || inputData;\n\nconsole.log('開始生成專業版 HTML');\n\nconst hasAllFilesData = inputData.all_files_data && Array.isArray(inputData.all_files_data);\nconst isGenerationMode = hasAllFilesData;\n\nlet imageUrlMapping = new Map();\nlet binaryFiles = {};\n\nif (isGenerationMode) {\n    console.log('🎯 生成模式：使用相對路徑並準備檔案打包');\n    inputData.all_files_data.forEach((file, index) => {\n        const isImage = file.mimeType && file.mimeType.startsWith('image/');\n        if (isImage) {\n            const relativeFileName = `image_${index}.${file.fileName.split('.').pop()}`;\n            imageUrlMapping.set(file.storagePath, relativeFileName);\n            binaryFiles[relativeFileName] = {\n                data: file.base64Data,\n                mimeType: file.mimeType,\n                fileName: relativeFileName,\n                fileExtension: file.fileName.split('.').pop() || 'jpg'\n            };\n        }\n    });\n} else {\n    console.log('🌐 預覽模式：使用虛擬磁碟 URL');\n    Object.keys(portfolioData).forEach(key => {\n        const section = portfolioData[key];\n        if (section && section.storagePaths && Array.isArray(section.storagePaths)) {\n            section.storagePaths.forEach(storagePath => {\n                const url = `http://localhost:${serverPort}/${storagePath}`;\n                imageUrlMapping.set(storagePath, url);\n            });\n        }\n    });\n}\n\nfunction generatePersonalInfo(profileData, imageUrlMapping) {\n    const info = profileData.personalInfo || {};\n    \n    let html = `\n        <div class=\"cover-page\">\n            <div class=\"cover-header\">\n                <h1 class=\"main-title\">備審資料</h1>\n                <div class=\"title-underline\"></div>\n            </div>`;\n\n    if (profileData.storagePaths && profileData.storagePaths.length > 0) {\n        const photoUrl = imageUrlMapping.get(profileData.storagePaths[0]) || profileData.storagePaths[0];\n        html += `<img src=\"${photoUrl}\" alt=\"個人照片\" class=\"profile-photo-large\">`;\n    }\n\n    html += `\n            <div class=\"cover-info\">\n                <h2 class=\"student-name\">${info.name || ''}</h2>\n                <div class=\"cover-details\">\n                    <p><strong>申請學校：</strong>${info.appliedSchool || ''}</p>\n                    <p><strong>申請科系：</strong>${info.appliedMajor || ''}</p>\n                </div>\n            </div>\n        </div>\n\n        <div class=\"page-break\"></div>\n\n        <div class=\"toc-page\">\n            <h2 class=\"section-title-main\">目錄</h2>\n            <div class=\"toc-content\">\n                <div class=\"toc-item\"><span class=\"toc-number\">壹、</span><span>基本資料</span><span class=\"toc-dots\"></span><span class=\"toc-page-num\">3</span></div>\n                <div class=\"toc-item\"><span class=\"toc-number\">貳、</span><span>在校成績證明</span><span class=\"toc-dots\"></span><span class=\"toc-page-num\">4</span></div>\n                <div class=\"toc-item\"><span class=\"toc-number\">參、</span><span>成果作品</span><span class=\"toc-dots\"></span><span class=\"toc-page-num\">5</span></div>\n                <div class=\"toc-item\"><span class=\"toc-number\">肆、</span><span>小論文與研究</span><span class=\"toc-dots\"></span><span class=\"toc-page-num\">8</span></div>\n                <div class=\"toc-item\"><span class=\"toc-number\">伍、</span><span>競賽成果</span><span class=\"toc-dots\"></span><span class=\"toc-page-num\">11</span></div>\n                <div class=\"toc-item\"><span class=\"toc-number\">陸、</span><span>社團參與與服務</span><span class=\"toc-dots\"></span><span class=\"toc-page-num\">13</span></div>\n                <div class=\"toc-item\"><span class=\"toc-number\">柒、</span><span>證照與檢定</span><span class=\"toc-dots\"></span><span class=\"toc-page-num\">15</span></div>\n                <div class=\"toc-item\"><span class=\"toc-number\">捌、</span><span>體驗資歷</span><span class=\"toc-dots\"></span><span class=\"toc-page-num\">18</span></div>\n            </div>\n        </div>\n\n        <div class=\"page-break\"></div>\n\n        <div class=\"content-page\">\n            <h2 class=\"section-title-main\">壹、基本資料</h2>\n            \n            <div class=\"basic-info-grid\">\n                <div class=\"info-row\">\n                    <span class=\"info-label\">姓名</span>\n                    <span class=\"info-value\">${info.name || ''}</span>\n                </div>\n                <div class=\"info-row\">\n                    <span class=\"info-label\">生日</span>\n                    <span class=\"info-value\">${info.birthDate || ''}</span>\n                </div>\n                <div class=\"info-row\">\n                    <span class=\"info-label\">Email</span>\n                    <span class=\"info-value\">${info.email || ''}</span>\n                </div>\n                <div class=\"info-row\">\n                    <span class=\"info-label\">電話</span>\n                    <span class=\"info-value\">${info.phone || ''}</span>\n                </div>\n                <div class=\"info-row\">\n                    <span class=\"info-label\">現就讀學校</span>\n                    <span class=\"info-value\">${info.currentSchool || ''}</span>\n                </div>\n                <div class=\"info-row\">\n                    <span class=\"info-label\">年級</span>\n                    <span class=\"info-value\">${info.currentGrade || ''}</span>\n                </div>\n                <div class=\"info-row full-width\">\n                    <span class=\"info-label\">申請學校</span>\n                    <span class=\"info-value\">${info.appliedSchool || ''}</span>\n                </div>\n                <div class=\"info-row full-width\">\n                    <span class=\"info-label\">申請科系</span>\n                    <span class=\"info-value\">${info.appliedMajor || ''}</span>\n                </div>\n            </div>`;\n\n    if (info.skills) {\n        html += `\n            <div class=\"subsection\">\n                <h3 class=\"subsection-title\">技能專長</h3>\n                <p class=\"text-justify\">${info.skills}</p>\n            </div>`;\n    }\n\n    if (info.interests) {\n        html += `\n            <div class=\"subsection\">\n                <h3 class=\"subsection-title\">興趣愛好</h3>\n                <p class=\"text-justify\">${info.interests}</p>\n            </div>`;\n    }\n\n    html += `</div>`;\n    return html;\n}\n\nfunction generateTranscriptSection(transcriptData, imageUrlMapping) {\n    let html = `\n        <div class=\"page-break\"></div>\n        <div class=\"content-page\">\n            <h2 class=\"section-title-main\">貳、高中職在校成績證明</h2>`;\n\n    if (transcriptData.storagePaths && transcriptData.storagePaths.length > 0) {\n        html += `<div class=\"image-grid\">`;\n        transcriptData.storagePaths.forEach(path => {\n            const imageUrl = imageUrlMapping.get(path) || path;\n            html += `<div class=\"image-container\"><img src=\"${imageUrl}\" alt=\"成績單\" class=\"document-image\"></div>`;\n        });\n        html += `</div>`;\n    }\n\n    html += `</div>`;\n    return html;\n}\n\nfunction extractSectionData(data, sectionKey) {\n    const items = [];\n    Object.keys(data).forEach(key => {\n        if (key.startsWith(sectionKey)) {\n            items.push({ key: key, data: data[key] });\n        }\n    });\n    items.sort((a, b) => {\n        const aIndex = extractIndex(a.key);\n        const bIndex = extractIndex(b.key);\n        return aIndex - bIndex;\n    });\n    return items;\n}\n\nfunction extractIndex(key) {\n    const match = key.match(/\\[(\\d+)\\]/);\n    return match ? parseInt(match[1]) : 0;\n}\n\nfunction generateSection(title, chineseNum, items, imageUrlMapping) {\n    let html = `\n        <div class=\"page-break\"></div>\n        <div class=\"content-page\">\n            <h2 class=\"section-title-main\">${chineseNum}、${title}</h2>`;\n\n    items.forEach((item, index) => {\n        html += `\n            <div class=\"content-block-professional\">\n                <h3 class=\"item-title\">${title} ${index + 1}</h3>`;\n\n        if (item.data.text) {\n            html += `<p class=\"text-justify\">${item.data.text}</p>`;\n        }\n\n        if (item.data.storagePaths && item.data.storagePaths.length > 0) {\n            html += `<div class=\"image-grid\">`;\n            item.data.storagePaths.forEach(path => {\n                const imageUrl = imageUrlMapping.get(path) || path;\n                const isImage = path.match(/\\.(jpg|jpeg|png|gif|bmp|webp)$/i);\n                \n                if (isImage) {\n                    html += `<div class=\"image-container\"><img src=\"${imageUrl}\" alt=\"證明文件\" class=\"document-image\"></div>`;\n                } else {\n                    html += `<a href=\"${imageUrl}\" target=\"_blank\" class=\"file-link\">${path.split('/').pop()}</a>`;\n                }\n            });\n            html += `</div>`;\n        }\n\n        html += `</div>`;\n    });\n\n    html += `</div>`;\n    return html;\n}\n\nfunction generateDynamicSections(data, imageUrlMapping) {\n    let html = '';\n    const sectionConfigs = [\n        { key: 'projects', title: '成果作品', chineseNum: '參' },\n        { key: 'essays', title: '小論文與研究', chineseNum: '肆' },\n        { key: 'awards', title: '競賽成果', chineseNum: '伍' },\n        { key: 'activities', title: '社團參與與服務', chineseNum: '陸' },\n        { key: 'certifications', title: '證照與檢定', chineseNum: '柒' },\n        { key: 'experiences', title: '體驗資歷', chineseNum: '捌' }\n    ];\n\n    sectionConfigs.forEach(config => {\n        const sectionData = extractSectionData(data, config.key);\n        if (sectionData.length > 0) {\n            html += generateSection(config.title, config.chineseNum, sectionData, imageUrlMapping);\n        }\n    });\n\n    return html;\n}\n\nconst cssStyles = `\n<style>\n    @page {\n        size: A4;\n        margin: 2cm;\n    }\n\n    * {\n        margin: 0;\n        padding: 0;\n        box-sizing: border-box;\n    }\n\n    body {\n        font-family: \"Microsoft JhengHei\", \"微軟正黑體\", Arial, sans-serif;\n        line-height: 1.8;\n        color: #333;\n        background: #f5f5f5;\n    }\n\n    .container {\n        max-width: 21cm;\n        margin: 0 auto;\n        background: white;\n        box-shadow: 0 0 20px rgba(0,0,0,0.1);\n    }\n\n    /* 封面頁 */\n    .cover-page {\n        min-height: 29.7cm;\n        display: flex;\n        flex-direction: column;\n        justify-content: center;\n        align-items: center;\n        padding: 4cm 2cm;\n        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);\n        color: white;\n        text-align: center;\n    }\n\n    .cover-header {\n        margin-bottom: 3cm;\n    }\n\n    .main-title {\n        font-size: 3.5em;\n        font-weight: 700;\n        letter-spacing: 0.3em;\n        margin-bottom: 20px;\n    }\n\n    .title-underline {\n        width: 200px;\n        height: 4px;\n        background: white;\n        margin: 0 auto;\n    }\n\n    .profile-photo-large {\n        width: 180px;\n        height: 180px;\n        border-radius: 50%;\n        object-fit: cover;\n        border: 6px solid white;\n        box-shadow: 0 10px 40px rgba(0,0,0,0.3);\n        margin: 2cm 0;\n    }\n\n    .cover-info {\n        margin-top: 2cm;\n    }\n\n    .student-name {\n        font-size: 2.5em;\n        font-weight: 700;\n        margin-bottom: 30px;\n        letter-spacing: 0.2em;\n    }\n\n    .cover-details {\n        font-size: 1.3em;\n        line-height: 2;\n    }\n\n    .cover-details strong {\n        font-weight: 600;\n        margin-right: 10px;\n    }\n\n    /* 目錄頁 */\n    .toc-page {\n        min-height: 29.7cm;\n        padding: 3cm 2cm;\n    }\n\n    .toc-content {\n        margin-top: 2cm;\n    }\n\n    .toc-item {\n        display: grid;\n        grid-template-columns: auto 1fr auto;\n        gap: 10px;\n        padding: 15px 0;\n        border-bottom: 1px solid #eee;\n        font-size: 1.1em;\n        align-items: center;\n    }\n\n    .toc-number {\n        font-weight: 700;\n        color: #667eea;\n        min-width: 50px;\n    }\n\n    .toc-dots {\n        border-bottom: 2px dotted #ccc;\n        height: 0;\n    }\n\n    .toc-page-num {\n        font-weight: 600;\n        color: #667eea;\n        min-width: 30px;\n        text-align: right;\n    }\n\n    /* 內容頁 */\n    .content-page {\n        min-height: 29.7cm;\n        padding: 3cm 2cm;\n    }\n\n    .section-title-main {\n        font-size: 2em;\n        font-weight: 700;\n        color: #667eea;\n        border-left: 6px solid #667eea;\n        padding-left: 20px;\n        margin-bottom: 2cm;\n    }\n\n    /* 基本資料 */\n    .basic-info-grid {\n        display: grid;\n        grid-template-columns: 1fr 1fr;\n        gap: 20px;\n        margin-bottom: 2cm;\n        background: #f8f9fa;\n        padding: 30px;\n        border-radius: 10px;\n    }\n\n    .info-row {\n        display: grid;\n        grid-template-columns: 120px 1fr;\n        gap: 15px;\n        padding: 12px 0;\n        border-bottom: 1px solid #dee2e6;\n    }\n\n    .info-row.full-width {\n        grid-column: 1 / -1;\n    }\n\n    .info-label {\n        font-weight: 700;\n        color: #495057;\n    }\n\n    .info-value {\n        color: #212529;\n    }\n\n    /* 子標題區塊 */\n    .subsection {\n        margin: 1.5cm 0;\n        padding: 30px;\n        background: white;\n        border: 2px solid #667eea;\n        border-radius: 10px;\n    }\n\n    .subsection-title {\n        font-size: 1.4em;\n        font-weight: 700;\n        color: #667eea;\n        margin-bottom: 20px;\n        padding-bottom: 10px;\n        border-bottom: 2px solid #667eea;\n    }\n\n    /* 內容區塊 */\n    .content-block-professional {\n        margin-bottom: 2cm;\n        padding: 30px;\n        background: #f8f9fa;\n        border-radius: 10px;\n        border-left: 4px solid #667eea;\n    }\n\n    .item-title {\n        font-size: 1.5em;\n        font-weight: 700;\n        color: #495057;\n        margin-bottom: 20px;\n    }\n\n    .text-justify {\n        text-align: justify;\n        text-justify: inter-character;\n        line-height: 2;\n        font-size: 1.05em;\n        color: #212529;\n        margin-bottom: 20px;\n    }\n\n    /* 圖片網格 */\n    .image-grid {\n        display: grid;\n        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));\n        gap: 20px;\n        margin-top: 30px;\n    }\n\n    .image-container {\n        position: relative;\n        background: white;\n        padding: 10px;\n        border-radius: 8px;\n        box-shadow: 0 4px 15px rgba(0,0,0,0.1);\n        overflow: hidden;\n    }\n\n    .document-image {\n        width: 100%;\n        height: auto;\n        display: block;\n        border-radius: 5px;\n    }\n\n    .file-link {\n        display: inline-block;\n        padding: 12px 24px;\n        background: #667eea;\n        color: white;\n        text-decoration: none;\n        border-radius: 6px;\n        font-weight: 600;\n        transition: all 0.3s;\n        margin: 10px 0;\n    }\n\n    .file-link:hover {\n        background: #5568d3;\n        transform: translateY(-2px);\n        box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);\n    }\n\n    /* 分頁 */\n    .page-break {\n        page-break-after: always;\n        height: 0;\n        margin: 0;\n        padding: 0;\n    }\n\n    /* 列印優化 */\n    @media print {\n        body {\n            background: white;\n        }\n        \n        .container {\n            box-shadow: none;\n            max-width: 100%;\n        }\n\n        .page-break {\n            page-break-after: always;\n        }\n\n        .content-page {\n            page-break-inside: avoid;\n        }\n    }\n\n    /* 響應式設計 */\n    @media screen and (max-width: 768px) {\n        .basic-info-grid {\n            grid-template-columns: 1fr;\n        }\n\n        .main-title {\n            font-size: 2.5em;\n        }\n\n        .student-name {\n            font-size: 2em;\n        }\n\n        .section-title-main {\n            font-size: 1.6em;\n        }\n\n        .image-grid {\n            grid-template-columns: 1fr;\n        }\n    }\n</style>\n`;\n\nlet fullHtml = `<!DOCTYPE html>\n<html lang=\"zh-TW\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>備審資料 - ${portfolioData.profilePhoto?.personalInfo?.name || '學生'}</title>\n    ${cssStyles}\n</head>\n<body>\n    <div class=\"container\">\n`;\n\nif (portfolioData.profilePhoto) {\n    fullHtml += generatePersonalInfo(portfolioData.profilePhoto, imageUrlMapping);\n}\n\nif (portfolioData.transcriptFiles) {\n    fullHtml += generateTranscriptSection(portfolioData.transcriptFiles, imageUrlMapping);\n}\n\nfullHtml += generateDynamicSections(portfolioData, imageUrlMapping);\n\nfullHtml += `\n    </div>\n</body>\n</html>`;\n\nconsole.log('專業版 HTML 生成完成，長度：', fullHtml.length);\n\nif (isGenerationMode) {\n    console.log('🎯 生成模式：返回 HTML + 打包檔案');\n    return {\n        json: {\n            html: fullHtml,\n            generatedAt: new Date().toISOString(),\n            studentName: portfolioData.profilePhoto?.personalInfo?.name || '未知',\n            mode: 'generation',\n            imageCount: Object.keys(binaryFiles).length,\n            sections: Object.keys(portfolioData).length\n        },\n        binary: binaryFiles\n    };\n} else {\n    console.log('🌐 預覽模式：僅返回 HTML');\n    return {\n        json: {\n            html: fullHtml,\n            generatedAt: new Date().toISOString(),\n            studentName: portfolioData.profilePhoto?.personalInfo?.name || '未知',\n            serverPort: serverPort,\n            mode: 'preview',\n            sections: Object.keys(portfolioData).length\n        }\n    };\n}"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        7740,
+        1660
+      ],
+      "id": "a9479072-c490-4d39-9c9f-02695b118d6e",
+      "name": "html generator"
+    },
+    {
+      "parameters": {
+        "command": "=#!/bin/bash\n\n# 從 N8N 輸入獲取 HTML 內容\nHTML_CONTENT='{{ $json.html }}'\n\n# 定義輸出檔案路徑（使用 n8n 可存取的路徑）\nOUTPUT_FILE=\"/tmp/output_$(date +%s).docx\"\n\n# 檢查 HTML 內容\nif [ -z \"$HTML_CONTENT\" ]; then\n    echo '{\"status\": \"failed\", \"error\": \"沒有收到 HTML 內容\"}'\n    exit 1\nfi\n\necho \"收到的 HTML 長度: ${#HTML_CONTENT} 字元\" >&2\n\n# 轉換 HTML 為 DOCX\necho \"$HTML_CONTENT\" | pandoc \\\n  --from html \\\n  --to docx \\\n  --output \"$OUTPUT_FILE\" \\\n  --wrap=none \\\n  --standalone \\\n  --embed-resources 2>&1\n\n# 檢查結果\nif [ -f \"$OUTPUT_FILE\" ] && [ -s \"$OUTPUT_FILE\" ]; then\n    FILE_SIZE=$(wc -c < \"$OUTPUT_FILE\")\n    echo \"轉換成功，檔案大小: $FILE_SIZE bytes\" >&2\n    \n    # 只輸出檔案路徑和狀態，不要輸出 base64\n    echo \"{\\\"file_path\\\": \\\"$OUTPUT_FILE\\\", \\\"file_size\\\": $FILE_SIZE, \\\"status\\\": \\\"success\\\"}\"\nelse\n    echo '{\"status\": \"failed\", \"error\": \"Pandoc 轉換失敗\"}'\n    exit 1\nfi"
+      },
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        7980,
+        1560
+      ],
+      "id": "24861e17-2d51-4701-82d9-4e4d8e576fee",
+      "name": "Execute Command"
+    },
+    {
+      "parameters": {
+        "jsCode": "// 處理 Execute Command 的輸出\nconst stdout = $input.first().json.stdout;\n\n// 找到最後一個 { 開始的 JSON 部分\nconst jsonStart = stdout.lastIndexOf('{');\nif (jsonStart === -1) {\n    return [{ json: { error: \"找不到 JSON 輸出\", stdout: stdout } }];\n}\n\nconst jsonStr = stdout.substring(jsonStart);\n\ntry {\n    const result = JSON.parse(jsonStr);\n    \n    if (result.status === 'success') {\n        // 讀取檔案並轉換為 base64\n        const fs = require('fs');\n        const fileBuffer = fs.readFileSync(result.file_path);\n        const base64Data = fileBuffer.toString('base64');\n        \n        return [{\n            json: {\n                message: \"Word 文件生成成功\",\n                status: \"success\",\n                file_size: result.file_size\n            },\n            binary: {\n                data: {\n                    data: base64Data,\n                    mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',\n                    fileName: 'portfolio.docx'\n                }\n            }\n        }];\n    } else {\n        return [{\n            json: {\n                error: result.error || \"轉換失敗\",\n                status: \"failed\"\n            }\n        }];\n    }\n} catch (e) {\n    return [{\n        json: {\n            error: \"處理失敗: \" + e.message,\n            rawOutput: stdout\n        }\n    }];\n}"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        8400,
+        1200
+      ],
+      "id": "178f05de-9b21-450c-b469-b344c5a9546e",
+      "name": "Code5"
+    },
+    {
+      "parameters": {
+        "jsCode": "// N8N Compatible Session Manager - 不使用 mysql2，改用 N8N 內建功能\nconst inputData = $input.first().json.body;\nconsole.log(\"接收到的資料:\", JSON.stringify(inputData, null, 2));\n\nconst type = inputData.type;\nconst sessionId = inputData.sessionId;\n\n// clientID 在 form_data 階段被確定，並在後續步驟中從 session 讀取\nconst clientID = inputData.clientID || `anonymous_${Date.now()}`;\n\nconsole.log(`N8N Session Manager: 處理 ${type} 類型，Session ID: ${sessionId}`);\n\n// 使用記憶體存儲作為緩存，MySQL 操作由其他節點處理\nif (!global.sessions) {\n  global.sessions = new Map();\n}\n\n// 清理過期session\nconst now = Date.now();\nfor (const [sid, session] of global.sessions.entries()) {\n  const sessionTime = parseInt(sid.split(\"_\")[1]) || 0;\n  const expiresAt = session.expiresAt || sessionTime + 60 * 60 * 1000;\n\n  if (expiresAt < now) {\n    global.sessions.delete(sid);\n    console.log(`清理過期session: ${sid}`);\n  }\n}\n\n// 輔助函數：動態解析表單欄位\nfunction parseFormData(formData) {\n  const result = {\n    staticFields: {},\n    dynamicForms: {},\n  };\n\n  if (!formData) return result;\n\n  if (formData.staticFields) {\n    result.staticFields = { ...formData.staticFields };\n  }\n\n  if (formData.dynamicForms) {\n    result.dynamicForms = { ...formData.dynamicForms };\n  }\n\n  Object.keys(formData).forEach((key) => {\n    if (\n      key !== \"staticFields\" &&\n      key !== \"dynamicForms\" &&\n      key !== \"timestamp\"\n    ) {\n      const dynamicMatch = key.match(/^(\\w+)\\[(\\d+)\\]\\[(\\w+)\\]$/);\n      if (dynamicMatch) {\n        const [, formType, index, fieldName] = dynamicMatch;\n        const arrayIndex = parseInt(index);\n\n        if (!result.dynamicForms[formType + \"List\"]) {\n          result.dynamicForms[formType + \"List\"] = [];\n        }\n\n        while (result.dynamicForms[formType + \"List\"].length <= arrayIndex) {\n          result.dynamicForms[formType + \"List\"].push({});\n        }\n\n        result.dynamicForms[formType + \"List\"][arrayIndex][fieldName] =\n          formData[key];\n      } else {\n        result.staticFields[key] = formData[key];\n      }\n    }\n  });\n\n  // 確保 autobiography 和 studyPlan 正確包裝在 dynamicForms 中\n  if (result.dynamicForms.autobiography) {\n    // autobiography 已經是正確的結構，不需要改變\n  }\n  if (result.dynamicForms.studyPlan) {\n    // studyPlan 已經是正確的結構，不需要改變\n  }\n\n  return result;\n}\n\n// 主要處理邏輯 - 準備資料給後續的 MySQL 節點\nswitch (type) {\n  case \"form_data\":\n    if (!global.sessions.has(sessionId)) {\n      global.sessions.set(sessionId, {\n        formData: null,\n        files: [],\n        completed: false,\n        receivedTypes: [],\n        batchInfo: {\n          receivedBatches: 0,\n          totalBatches: 0,\n          totalFiles: 0,\n        },\n        confirmedAIContent: {},\n        sectionStatus: {},\n        previewHistory: {},\n        clientID: null, // 初始化 clientID\n      });\n    }\n\n    const formSession = global.sessions.get(sessionId);\n    formSession.formData = parseFormData(inputData.formData);\n    formSession.receivedTypes.push(\"form_data\");\n    formSession.clientID = clientID; // 【修改】將 clientID 存入記憶體 session\n\n    console.log(`表單數據已處理，Session: ${sessionId}`);\n\n    // 返回資料給 MySQL 節點處理\n    return [\n      {\n        json: {\n          action: \"save_session\",\n          sessionId: sessionId,\n          clientID: clientID,\n          // 【新增】新增 appliedSchool 和 appliedMajor\n          appliedSchool:\n            formSession.formData.staticFields.sections?.[\"1_personalInfo\"]?.data\n              ?.appliedSchool || null,\n          appliedMajor:\n            formSession.formData.staticFields.sections?.[\"1_personalInfo\"]?.data\n              ?.appliedMajor || null,\n          formData: JSON.stringify(formSession.formData),\n          status: \"in_progress\",\n          expiresAt: new Date(Date.now() + 60 * 60 * 1000),\n          imageServerPort: global.imageServerPort, // 傳遞圖片伺服器端口\n        },\n      },\n    ];\n\n  case \"files_batch\":\n    // 建立虛擬磁碟系統（如果不存在的話）\n    if (typeof global.imageStorage === 'undefined') {\n      global.imageStorage = new Map();\n      console.log('初始化全域圖片儲存庫');\n    }\n\n    // 建立簡單的HTTP伺服器來提供圖片（如果還沒建立）\n    if (typeof global.imageServer === 'undefined') {\n      const http = require('http');\n\n      global.imageServer = http.createServer((req, res) => {\n        const url = req.url;\n        const storagePath = url.replace('/', '');\n\n        if (global.imageStorage.has(storagePath)) {\n          const imageData = global.imageStorage.get(storagePath);\n\n          console.log(`虛擬磁碟請求: ${storagePath}`);\n\n          res.writeHead(200, {\n            'Content-Type': imageData.mimeType,\n            'Cache-Control': 'no-cache',\n            'Access-Control-Allow-Origin': '*'\n          });\n\n          const buffer = Buffer.from(imageData.base64Data, 'base64');\n          res.end(buffer);\n        } else {\n          console.log(`虛擬磁碟找不到檔案: ${storagePath}`);\n          res.writeHead(404, {'Content-Type': 'text/plain'});\n          res.end('Image not found');\n        }\n      });\n\n      const port = 8555; // 使用固定端口便於調試\n\n      global.imageServer.on('error', (err) => {\n        if (err.code === 'EADDRINUSE') {\n          console.log(`端口 ${port} 已被佔用，假設伺服器已經在運行`);\n          global.imageServerPort = port;\n        } else {\n          console.error('圖片伺服器錯誤:', err);\n        }\n      });\n\n      global.imageServer.listen(port, () => {\n        console.log(`圖片伺服器啟動於 localhost:${port}`);\n        global.imageServerPort = port;\n      });\n    } else {\n      console.log('圖片伺服器已存在，跳過啟動');\n      // 確保端口號設定正確\n      if (!global.imageServerPort) {\n        global.imageServerPort = 8555;\n      }\n    }\n\n    if (!global.sessions.has(sessionId)) {\n      global.sessions.set(sessionId, {\n        formData: null,\n        files: [],\n        completed: false,\n        receivedTypes: [],\n        batchInfo: {\n          receivedBatches: 0,\n          totalBatches: 0,\n          totalFiles: 0,\n        },\n        confirmedAIContent: {},\n        sectionStatus: {},\n        previewHistory: {},\n      });\n    }\n\n    const fileSession = global.sessions.get(sessionId);\n\n    if (inputData.batchInfo) {\n      fileSession.batchInfo.totalBatches = inputData.totalBatches || 0;\n      fileSession.batchInfo.totalFiles = inputData.batchInfo.totalFiles || 0;\n      fileSession.batchInfo.receivedBatches += 1;\n    }\n\n    if (inputData.files && Array.isArray(inputData.files)) {\n      fileSession.files.push(...inputData.files);\n    }\n    fileSession.receivedTypes.push(\"files_batch\");\n\n    console.log(`文件批次已處理，Session: ${sessionId}`);\n\n    // 準備檔案資料給 MySQL 節點，同時建立虛擬磁碟URL\n    const filesToSave =\n      inputData.files?.map((file) => {\n        // 移除時間戳，直接使用原始檔名\n        const storagePath = `/home/node/uploads/${clientID}/${sessionId}/${file.fileData?.name || 'unknown'}`;\n\n        // 如果是圖片，存入虛擬磁碟\n        if (file.fileData?.type?.startsWith('image/') && file.fileData?.data) {\n          // 以完整路徑作為 key 儲存到全域儲存庫\n          global.imageStorage.set(storagePath, {\n            base64Data: file.fileData.data,\n            mimeType: file.fileData.type,\n            fileName: file.fileData.name,\n            originalName: file.fileData.name\n          });\n\n          console.log(`圖片 ${file.fileData.name} 已存入虛擬磁碟，路徑: ${storagePath}`);\n        }\n\n        return {\n          action: \"save_file\",\n          sessionId: sessionId,\n          clientID: clientID,\n          originalFilename: file.fileData?.name || \"\",\n          mimeType: file.fileData?.type || \"\",\n          fileSize: file.fileData?.size || 0,\n          status: \"active\",\n          inputName: file.inputName || null,\n          itemIndex: file.itemIndex || null,\n          storagePath: storagePath, // 統一格式的路徑\n          base64Data: file.fileData?.data, // 【修正】保留所有檔案的 base64Data 用於寫入硬碟\n        };\n      }) || [];\n\n    return [\n      {\n        json: {\n          action: \"update_session\",\n          sessionId: sessionId,\n          clientID: clientID || \"unknown\",\n          // 【修改】移除 receivedFiles 和 totalFiles\n          batchProgress: `${fileSession.batchInfo.receivedBatches}/${fileSession.batchInfo.totalBatches}`,\n          filesToSave: filesToSave,\n          imageServerPort: global.imageServerPort, // 傳遞圖片伺服器端口\n        },\n      },\n    ];\n\n  case \"preview_request\":\n    const { sectionType } = inputData;\n    console.log(`預覽請求：Session ${sessionId}, Section: ${sectionType}`);\n\n    return [\n      {\n        json: {\n          sessionId: sessionId,\n          formData: inputData.currentFormData,\n          sectionType: sectionType,\n          isPreview: true,\n          timestamp: Date.now(),\n        },\n      },\n    ];\n\n  case \"confirm_preview\":\n    const { sectionType: confirmSection, aiGeneratedContent } = inputData;\n    const confirmSession = global.sessions.get(sessionId);\n\n    if (!confirmSession) {\n      return [\n        {\n          json: {\n            type: \"confirm_error\",\n            error: \"Session not found\",\n          },\n        },\n      ];\n    }\n\n    // 【修改】從記憶體 session 獲取 clientID\n    const previewClientID = confirmSession.clientID || \"unknown\";\n\n    confirmSession.confirmedAIContent[confirmSection] = {\n      content: aiGeneratedContent,\n      confirmedAt: Date.now(),\n    };\n    confirmSession.sectionStatus[confirmSection] = \"confirmed\";\n\n    return [\n      {\n        json: {\n          action: \"save_preview\",\n          sessionId: sessionId,\n          // 【新增】新增 clientID\n          clientID: previewClientID,\n          sectionType: confirmSection,\n          aiContent: aiGeneratedContent,\n          confirmedAIContent: JSON.stringify(confirmSession.confirmedAIContent),\n          sectionStatus: JSON.stringify(confirmSession.sectionStatus),\n        },\n      },\n    ];\n\n  case \"submission_complete\":\n    console.log(`處理提交完成請求，Session: ${sessionId}`);\n    console.log(\"當前 global.sessions 內容:\", Array.from(global.sessions.keys()));\n\n    // 檢查記憶體中的 session\n    if (!global.sessions.has(sessionId)) {\n        console.log(`❌ 記憶體中找不到 session ${sessionId}`);\n        console.log(`批次上傳模式：從資料庫查詢檔案路徑，設置檔案系統虛擬磁碟`);\n\n        // 直接返回指示去資料庫查詢，然後設置檔案系統虛擬磁碟\n        return [{\n            json: {\n                action: \"query_and_setup_filesystem_disk\",\n                sessionId: sessionId,\n                clientID: clientID\n            }\n        }];\n    }\n\n    const completeSession = global.sessions.get(sessionId);\n\n    // 檢查是否有檔案資料\n    if (!completeSession.files || completeSession.files.length === 0) {\n        console.log(`❌ Session ${sessionId} 中沒有檔案資料`);\n        return [{\n            json: {\n                type: \"error\",\n                error: \"Session 中沒有檔案資料，無法生成文件。\",\n                suggestion: \"請重新上傳檔案。\"\n            }\n        }];\n    }\n\n    console.log(`✅ 記憶體中找到完整 session: ${sessionId}`);\n    console.log(`📁 檔案數量: ${completeSession.files.length}`);\n\n    // 重建虛擬磁碟（如果需要）\n    if (!global.imageStorage || global.imageStorage.size === 0) {\n        console.log('🔧 重建虛擬磁碟...');\n\n        if (!global.imageStorage) {\n            global.imageStorage = new Map();\n        }\n\n        // 將所有檔案重新存入虛擬磁碟，移除時間戳\n        completeSession.files.forEach((file) => {\n            if (file.fileData?.type?.startsWith('image/') && file.fileData?.data) {\n                const storagePath = `/home/node/uploads/${clientID}/${sessionId}/${file.fileData.name}`;\n\n                global.imageStorage.set(storagePath, {\n                    base64Data: file.fileData.data,\n                    mimeType: file.fileData.type,\n                    fileName: file.fileData.name,\n                    originalName: file.fileData.name\n                });\n\n                console.log(`📸 重建圖片到虛擬磁碟: ${file.fileData.name} -> ${storagePath}`);\n            }\n        });\n\n        console.log(`✅ 虛擬磁碟重建完成，圖片數量: ${global.imageStorage.size}`);\n    }\n\n    // 組織 portfolioData 結構\n    const portfolioData = {};\n\n    // 處理個人照片\n    const profilePhotoFiles = completeSession.files.filter(f => f.inputName === 'profilePhoto');\n    if (profilePhotoFiles.length > 0) {\n        portfolioData.profilePhoto = {\n            personalInfo: completeSession.formData?.staticFields?.sections?.[\"1_personalInfo\"]?.data || {},\n            storagePaths: profilePhotoFiles.map(f => \n                `/home/node/uploads/${clientID}/${sessionId}/${f.fileData.name}`\n            )\n        };\n    }\n\n    // 處理成績單\n    const transcriptFiles = completeSession.files.filter(f => f.inputName === 'transcriptFiles');\n    if (transcriptFiles.length > 0) {\n        portfolioData.transcriptFiles = {\n            storagePaths: transcriptFiles.map(f => \n                `/home/node/uploads/${clientID}/${sessionId}/${f.fileData.name}`\n            )\n        };\n    }\n\n    // 處理動態表單數據\n    Object.keys(completeSession.formData?.dynamicForms || {}).forEach(key => {\n        if (key.endsWith(\"List\")) {\n            const listData = completeSession.formData.dynamicForms[key];\n            if (Array.isArray(listData)) {\n                listData.forEach((item, itemIndex) => {\n                    // 找出這個項目相關的檔案\n                    const relatedFiles = completeSession.files.filter(f =>\n                        f.section === key && f.itemIndex === itemIndex\n                    );\n\n                    if (relatedFiles.length > 0) {\n                        const storagePaths = relatedFiles.map(f => \n                            `/home/node/uploads/${clientID}/${sessionId}/${f.fileData.name}`\n                        );\n\n                        // 將檔案路徑加到 portfolioData 中\n                        const sectionKey = `${key}[${itemIndex}]`;\n                        portfolioData[sectionKey] = {\n                            data: item,\n                            storagePaths: storagePaths\n                        };\n                    }\n                });\n            }\n        }\n    });\n\n    console.log(`📦 組織完成 portfolioData，包含 ${Object.keys(portfolioData).length} 個區塊`);\n\n    // 返回給 HTML 生成器的完整資料\n    return [{\n        json: {\n            action: \"generate_document\",\n            sessionId: sessionId,\n            clientID: clientID,\n            portfolioData: portfolioData,\n            imageServerPort: global.imageServerPort,\n            timestamp: Date.now()\n        }\n    }];\n\n  default:\n    console.log(`未知的資料類型: ${type}`);\n    return [\n      {\n        json: {\n          type: \"session_error\",\n          error: `Unknown data type: ${type}`,\n        },\n      },\n    ];\n}"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -1780,
+        -2280
+      ],
+      "id": "ab48f6a2-aa32-4784-aeae-b4b1b6ca8191",
+      "name": "session manager"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Preview Response Handler - 格式化回傳給前端\nconst inputData = $input.first().json;\n\nconsole.log('Preview Response received:', inputData);\n\n// 從 AI Agent 的回應中提取生成的內容\nlet aiGeneratedContent = '';\n\n// 檢查不同的 AI Agent 回應格式\nif (inputData.output) {\n  aiGeneratedContent = inputData.output;\n} else if (inputData.text) {\n  aiGeneratedContent = inputData.text;\n} else if (inputData.content) {\n  aiGeneratedContent = inputData.content;\n} else if (typeof inputData === 'string') {\n  aiGeneratedContent = inputData;\n} else {\n  // 如果找不到明確的文字內容，嘗試 JSON 化\n  aiGeneratedContent = JSON.stringify(inputData, null, 2);\n}\n\n// 準備回傳給前端的格式\nconst response = {\n  type: 'preview_success',\n  sessionId: inputData.sessionId || 'unknown',\n  sectionType: inputData.sectionType || 'unknown',\n  aiGeneratedContent: aiGeneratedContent,\n  timestamp: Date.now(),\n  success: true\n};\n\nconsole.log('Preview response prepared:', response);\n\nreturn [{ json: response }];"
+      },
+      "id": "preview-response-001",
+      "name": "Preview Response",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3720,
+        2480
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "upsert",
+        "table": {
+          "__rl": true,
+          "value": "sessions",
+          "mode": "list",
+          "cachedResultName": "sessions"
+        },
+        "columnToMatchOn": "sessionID",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.mySql",
+      "typeVersion": 2.4,
+      "position": [
+        900,
+        -1840
+      ],
+      "id": "df7130fa-26b0-444a-a203-f9bbe6ba5fbd",
+      "name": "MySQL",
+      "credentials": {
+        "mySql": {
+          "id": "ZTRs9ipBDj9UkzyE",
+          "name": "MySQL account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "table": {
+          "__rl": true,
+          "value": "files",
+          "mode": "list",
+          "cachedResultName": "files"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.mySql",
+      "typeVersion": 2.4,
+      "position": [
+        900,
+        -1660
+      ],
+      "id": "56ed464b-4b63-483d-a7c9-e34464db346e",
+      "name": "MySQL1",
+      "credentials": {
+        "mySql": {
+          "id": "ZTRs9ipBDj9UkzyE",
+          "name": "MySQL account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "0e0942a5-4b2d-4273-8469-8df69360a2ac",
+              "name": "sessionID",
+              "value": "={{ $json.sessionId }}  ",
+              "type": "string"
+            },
+            {
+              "id": "8e4123d4-832e-45cc-9c90-d815b7c2f1e0",
+              "name": "formData",
+              "value": "={{ $json.formData }}",
+              "type": "string"
+            },
+            {
+              "id": "e8211b3a-b475-44b8-971c-0c98aef3cbd8",
+              "name": "status",
+              "value": "={{ $json.status }} ",
+              "type": "string"
+            },
+            {
+              "id": "396c3355-ffcd-4979-a721-57b655d0700e",
+              "name": "expiresAt",
+              "value": "={{ $json.expiresAt.replace('T', ' ').replace(/\\.\\d{3}Z$/,\n  '') }}",
+              "type": "string"
+            },
+            {
+              "id": "bcbedc32-90a4-403f-88a3-6107b1757e38",
+              "name": "createdAt",
+              "value": "={{ new Date().toISOString().slice(0, 19).replace('T', ' ')\n  }}",
+              "type": "string"
+            },
+            {
+              "id": "fa9ca0ec-a8c9-41ca-8520-2af8f60f0f5f",
+              "name": "updatedAt",
+              "value": "=  {{ new Date().toISOString().slice(0, 19).replace('T', ' ')",
+              "type": "string"
+            },
+            {
+              "id": "3b3f631a-72b2-41c6-982b-9178bb24a0aa",
+              "name": "clientID",
+              "value": "={{ $json.clientID }}",
+              "type": "string"
+            },
+            {
+              "id": "64efc010-b8e4-4777-b9bb-b918cbf13840",
+              "name": "appliedSchool",
+              "value": "={{ $json.appliedSchool }} ",
+              "type": "string"
+            },
+            {
+              "id": "1fb6d1a0-4b2e-4f4c-a45a-0010c9451ff0",
+              "name": "appliedMajor",
+              "value": "={{ $json.appliedMajor }} ",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        640,
+        -1840
+      ],
+      "id": "1bd3cf3b-0912-4f9a-9008-d82f18ef6db1",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "0e0942a5-4b2d-4273-8469-8df69360a2ac",
+              "name": "sessionID",
+              "value": "={{ $json.sessionId }}",
+              "type": "string"
+            },
+            {
+              "id": "8e4123d4-832e-45cc-9c90-d815b7c2f1e0",
+              "name": "originalFilename",
+              "value": "={{ $json.originalFilename }}",
+              "type": "string"
+            },
+            {
+              "id": "e8211b3a-b475-44b8-971c-0c98aef3cbd8",
+              "name": "mimeType",
+              "value": "={{ $json.mimeType }}",
+              "type": "string"
+            },
+            {
+              "id": "70d7b3d6-39fa-4115-9114-3cd4b6ba3e78",
+              "name": " fileSize",
+              "value": "={{ $json.fileSize }}",
+              "type": "string"
+            },
+            {
+              "id": "66f1e4c3-2d64-4896-8ebd-b3f8818c6d3e",
+              "name": "inputName",
+              "value": "={{ $json.inputName }}",
+              "type": "string"
+            },
+            {
+              "id": "f2ed1046-3290-47b2-ac3b-666b0592680d",
+              "name": "storagePath",
+              "value": "=uploads/{{ $json.clientID }}/{{ $json.sessionId }}/{{ $json.originalFilename }}",
+              "type": "string"
+            },
+            {
+              "id": "45c98f8a-62f4-4cbd-bc8e-4dab5f5b6e87",
+              "name": "clientID",
+              "value": "={{ $json.clientID }}",
+              "type": "string"
+            },
+            {
+              "id": "7caeeecb-07f2-43fc-90bc-354422dd55e0",
+              "name": "status",
+              "value": "active",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        640,
+        -1660
+      ],
+      "id": "c262628d-db88-48c7-8b64-88c2e84cd3ac",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {
+        "jsCode": "// 展開 filesToSave 陣列\n  const input = $input.first().json;\n  const filesToSave = input.filesToSave;\n\n  // 如果沒有檔案，回傳空陣列\n  if (!filesToSave || !Array.isArray(filesToSave)) {\n    return [];\n  }\n\n  // 把每個檔案變成獨立輸出\n  return filesToSave.map(file => ({\n    json: file\n  }));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        -1600
+      ],
+      "id": "93f3dd7c-8b32-4291-966a-766164d69920",
+      "name": "Code"
+    },
+    {
+      "parameters": {
+        "operation": "select",
+        "table": {
+          "__rl": true,
+          "value": "sessions",
+          "mode": "list",
+          "cachedResultName": "sessions"
+        },
+        "returnAll": true,
+        "where": {
+          "values": [
+            {
+              "column": "sessionID",
+              "value": "={{ $json.sessionId }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.mySql",
+      "typeVersion": 2.4,
+      "position": [
+        740,
+        1420
+      ],
+      "id": "7b5336fb-96ab-4d77-aa79-1b1083e344c7",
+      "name": "MySQL3",
+      "credentials": {
+        "mySql": {
+          "id": "ZTRs9ipBDj9UkzyE",
+          "name": "MySQL account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// 取得所有輸入的項目\nconst items = $input.all();\n\n// 安全檢查\nif (items.length === 0 || !items[0].json) {\n    console.error(\"錯誤：輸入節點沒有收到任何資料。\");\n    return [{ json: { error: \"No valid input data found.\" } }];\n}\n\nconst sessionData = items[0].json;\n\n// 解析 formData 字串\nconst formData = JSON.parse(sessionData.formData);\n\n// 為了方便讀取，我們先把常用的資料區塊定義成變數\nconst sections = formData.staticFields?.sections;\nconst staticFields = formData.staticFields; // ✅ 新增這行來取得頂層的 staticFields\nconst personalInfoData = sections?.['1_personalInfo']?.data;\nconst autobiographyData = sections?.['8_autobiography']?.data;\nconst studyPlanData = sections?.['9_studyPlan']?.data;\n\n// 結構化資料給 AI Agent 使用\nreturn [{\n    json: {\n        // 基本資訊\n        clientID: sessionData.clientID,\n        appliedSchool: sessionData.appliedSchool,\n        appliedMajor: sessionData.appliedMajor,\n\n        // ✅ 學生基本資料（優化後，包含更多欄位）\n        personalInfo: {\n            // 基本身份資訊\n            name: staticFields?.fullName || personalInfoData?.fullName,\n            email: staticFields?.email || personalInfoData?.email,\n            phone: staticFields?.phone || personalInfoData?.phone,\n            birthDate: staticFields?.birthDate || personalInfoData?.birthDate,\n            \n            // 學校資訊\n            currentSchool: staticFields?.currentSchool || personalInfoData?.currentSchool,\n            currentGrade: staticFields?.currentGrade || personalInfoData?.currentGrade,\n            \n            // 申請資訊（這些通常在頂層，但也放在這裡方便 AI 使用）\n            appliedSchool: staticFields?.appliedSchool,\n            appliedMajor: staticFields?.appliedMajor,\n            \n            // 技能與興趣\n            skills: staticFields?.skillsSpecialties || personalInfoData?.skillsSpecialties,\n            interests: staticFields?.interestsHobbies || personalInfoData?.interestsHobbies,\n            \n            // 社交連結與作品集\n            githubUrl: staticFields?.githubUrl || personalInfoData?.githubUrl,\n            portfolioUrl: staticFields?.portfolioUrl || personalInfoData?.portfolioUrl,\n            linkedinUrl: staticFields?.linkedinUrl || personalInfoData?.linkedinUrl,\n            otherLinks: staticFields?.otherLinks || personalInfoData?.otherLinks,\n            \n            // 其他可能的個人資訊欄位\n            address: staticFields?.address || personalInfoData?.address,\n            guardianName: staticFields?.guardianName || personalInfoData?.guardianName,\n            guardianPhone: staticFields?.guardianPhone || personalInfoData?.guardianPhone,\n        },\n\n        // 動態內容\n        projects: sections?.['3_projectsList']?.data || [],\n        essays: sections?.['4_essaysList']?.data || [],\n        awards: sections?.['5_awardsList']?.data || [],\n        activities: sections?.['6_activitiesList']?.data || [],\n        certifications: sections?.['7_certificationsList']?.data || [],\n        experiences: sections?.['10_experiencesList']?.data || [],\n\n        // 其他重要資訊\n        familyBackground: autobiographyData?.familyBackground,\n        learningJourney: autobiographyData?.learningJourney,\n        personalTraits: autobiographyData?.personalTraits,\n\n        // 申請相關\n        majorConnection: autobiographyData?.majorConnection,\n        fieldMotivation: studyPlanData?.fieldMotivation,\n        schoolMotivation: studyPlanData?.schoolMotivation,\n\n        // 未來規劃\n        shortTermPlan: studyPlanData?.shortTermPlan,\n        mediumTermPlan: studyPlanData?.mediumTermPlan,\n        longTermPlan: studyPlanData?.longTermPlan,\n\n        // 處理標記\n        readyForAI: true\n    }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1000,
+        1420
+      ],
+      "id": "b679b1da-c53e-42ff-926c-2869143213a6",
+      "name": "get_wordsData"
+    },
+    {
+      "parameters": {
+        "jsCode": "// --- 新增：取得共用資訊 ---\nconst personalInfo = $input.item.json.personalInfo;\nconst appliedSchool = $input.item.json.appliedSchool;\nconst appliedMajor = $input.item.json.appliedMajor;\n\n// --- 您原本的程式碼 ---\nconst projectsArray = $input.item.json.projects;\nif (!Array.isArray(projectsArray)) {\n  return [];\n}\n\n// --- 升級 .map() 的部分 ---\nreturn projectsArray.map(project => {\n  // 1. 建立一個空物件，用來存放清理過的資料\n  const cleanedProject = {};\n\n  // 2. 遍歷原始 project 物件中的每一個醜陋鍵名 (key)\n  for (const key in project) {\n    // 3. 使用正規表示式，將 \"projects[0][name]\" 這樣的鍵名轉換成 \"name\"\n    const newKey = key.replace(/projects\\[\\d+\\]\\[(\\w+)\\]/, '$1');\n    \n    // 4. 將原始的值 (value) 賦予新的、乾淨的鍵名 (newKey)\n    cleanedProject[newKey] = project[key];\n  }\n\n  // 5. 回傳最終格式，包含清理過的專案資料 (...) 和新增的共用資訊\n  return {\n    json: {\n      ...cleanedProject,\n      personalInfo: personalInfo,\n      appliedSchool: appliedSchool,\n      appliedMajor: appliedMajor\n    }\n  };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1840,
+        660
+      ],
+      "id": "0bc753bf-a79e-40a7-aca7-40f83143484f",
+      "name": "Code1"
+    },
+    {
+      "parameters": {
+        "jsCode": "// --- 取得共用資訊 (這部分原先已正確) ---\nconst essaysArray = $input.item.json.essays;\nconst personalInfo = $input.item.json.personalInfo;\nconst appliedSchool = $input.item.json.appliedSchool;\nconst appliedMajor = $input.item.json.appliedMajor;\n\n// --- 檢查陣列 (這部分原先已正確) ---\nif (!Array.isArray(essaysArray)) {\n  return [];\n}\n\n// --- 升級 .map() 的部分 ---\nreturn essaysArray.map(essay => {\n  // 1. 建立一個空物件，用來存放清理過的資料\n  const cleanedEssay = {};\n\n  // 2. 遍歷原始 essay 物件中的每一個醜陋鍵名 (key)\n  for (const key in essay) {\n    // 3. 使用正規表示式，將 \"essays[0][title]\" 這樣的鍵名轉換成 \"title\"\n    const newKey = key.replace(/essays\\[\\d+\\]\\[(\\w+)\\]/, '$1');\n    \n    // 4. 將原始的值 (value) 賦予新的、乾淨的鍵名 (newKey)\n    cleanedEssay[newKey] = essay[key];\n  }\n\n  // 5. 回傳最終格式，包含清理過的 essay 資料 (...) 和共用資訊\n  return {\n    json: {\n      ...cleanedEssay,\n      personalInfo: personalInfo,\n      appliedSchool: appliedSchool,\n      appliedMajor: appliedMajor\n    }\n  };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1820,
+        940
+      ],
+      "id": "a1dbc8f8-19c4-4170-a1b8-fe65391b9929",
+      "name": "Code2"
+    },
+    {
+      "parameters": {
+        "jsCode": "// --- 取得共用資訊 (這部分原先已正確) ---\nconst awardsArray = $input.item.json.awards;\nconst personalInfo = $input.item.json.personalInfo;\nconst appliedSchool = $input.item.json.appliedSchool;\nconst appliedMajor = $input.item.json.appliedMajor;\n\n// --- 檢查陣列 (這部分原先已正確) ---\nif (!Array.isArray(awardsArray)) {\n  return [];\n}\n\n// --- 升級 .map() 的部分 ---\nreturn awardsArray.map(award => {\n  // 1. 建立一個空物件，用來存放清理過的資料\n  const cleanedAward = {};\n\n  // 2. 遍歷原始 award 物件中的每一個醜陋鍵名 (key)\n  for (const key in award) {\n    // 3. 使用正規表示式，將 \"awards[0][name]\" 這樣的鍵名轉換成 \"name\"\n    const newKey = key.replace(/awards\\[\\d+\\]\\[(\\w+)\\]/, '$1');\n    \n    // 4. 將原始的值 (value) 賦予新的、乾淨的鍵名 (newKey)\n    cleanedAward[newKey] = award[key];\n  }\n\n  // 5. 回傳最終格式，包含清理過的 award 資料 (...) 和共用資訊\n  return {\n    json: {\n      ...cleanedAward,\n      personalInfo: personalInfo,\n      appliedSchool: appliedSchool,\n      appliedMajor: appliedMajor\n    }\n  };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1820,
+        1200
+      ],
+      "id": "80dbeb5a-4f21-42aa-a02f-72ae86edd8eb",
+      "name": "Code7"
+    },
+    {
+      "parameters": {
+        "model": "llama-3.1-8b-instant",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        2100,
+        1680
+      ],
+      "id": "4e2544a1-d982-4901-86e5-68a51a1ab49f",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "xfKIzH6tBZsXhWpP",
+          "name": "Groq account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// --- 取得共用資訊 (這部分原先已正確) ---\nconst activitiesArray = $input.item.json.activities;\nconst personalInfo = $input.item.json.personalInfo;\nconst appliedSchool = $input.item.json.appliedSchool;\nconst appliedMajor = $input.item.json.appliedMajor;\n\n// --- 檢查陣列 (這部分原先已正確) ---\nif (!Array.isArray(activitiesArray)) {\n  return [];\n}\n\n// --- 升級 .map() 的部分 ---\nreturn activitiesArray.map(activity => {\n  // 1. 建立一個空物件，用來存放清理過的資料\n  const cleanedActivity = {};\n\n  // 2. 遍歷原始 activity 物件中的每一個醜陋鍵名 (key)\n  for (const key in activity) {\n    // 3. 使用正規表示式，將 \"activities[0][name]\" 這樣的鍵名轉換成 \"name\"\n    const newKey = key.replace(/activities\\[\\d+\\]\\[(\\w+)\\]/, '$1');\n    \n    // 4. 將原始的值 (value) 賦予新的、乾淨的鍵名 (newKey)\n    cleanedActivity[newKey] = activity[key];\n  }\n\n  // 5. 回傳最終格式，包含清理過的 activity 資料 (...) 和共用資訊\n  return {\n    json: {\n      ...cleanedActivity,\n      personalInfo: personalInfo,\n      appliedSchool: appliedSchool,\n      appliedMajor: appliedMajor\n    }\n  };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1820,
+        1460
+      ],
+      "id": "480debe0-d752-4605-9b5b-a4b010e3eac7",
+      "name": "Code8"
+    },
+    {
+      "parameters": {
+        "model": "meta-llama/llama-4-maverick-17b-128e-instruct",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        2080,
+        2020
+      ],
+      "id": "1489e2e8-0f82-41f2-b80e-4d49eaf700bd",
+      "name": "Groq Chat Model6",
+      "credentials": {
+        "groqApi": {
+          "id": "xfKIzH6tBZsXhWpP",
+          "name": "Groq account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// --- 取得共用資訊 (這部分原先已正確) ---\nconst certificationsArray = $input.item.json.certifications;\nconst personalInfo = $input.item.json.personalInfo;\nconst appliedSchool = $input.item.json.appliedSchool;\nconst appliedMajor = $input.item.json.appliedMajor;\n\n// --- 檢查陣列 (這部分原先已正確) ---\nif (!Array.isArray(certificationsArray)) {\n  return [];\n}\n\n// --- 升級 .map() 的部分 ---\nreturn certificationsArray.map(certification => {\n  // 1. 建立一個空物件，用來存放清理過的資料\n  const cleanedCertification = {};\n\n  // 2. 遍歷原始 certification 物件中的每一個醜陋鍵名 (key)\n  for (const key in certification) {\n    // 3. 使用正規表示式，將 \"certifications[0][name]\" 這樣的鍵名轉換成 \"name\"\n    const newKey = key.replace(/certifications\\[\\d+\\]\\[(\\w+)\\]/, '$1');\n    \n    // 4. 將原始的值 (value) 賦予新的、乾淨的鍵名 (newKey)\n    cleanedCertification[newKey] = certification[key];\n  }\n\n  // 5. 回傳最終格式，包含清理過的 certification 資料 (...) 和共用資訊\n  return {\n    json: {\n      ...cleanedCertification,\n      personalInfo: personalInfo,\n      appliedSchool: appliedSchool,\n      appliedMajor: appliedMajor\n    }\n  };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1800,
+        1800
+      ],
+      "id": "6abba0db-55c5-4d92-b62c-bc8a6273c091",
+      "name": "Code9"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=角色 (Role)\n你是一位頂尖的升學輔導顧問，擁有敏銳的洞察力。你極其擅長將學生提供的、以 JSON 格式描述的單項社團活動或志工服務經歷，提煉並轉化為一段精煉、有力且能展現個人特質與軟實力的敘事段落。\n任務 (Task)\n你的任務是解析下方提供的、關於單一項參與式學習經歷的 JSON 原始資料。根據這份資料，撰寫一段生動且具說服力的描述文字，深度挖掘其中所展現的學生領導力、溝通能力、社會責任感與成長，使其成為一份亮眼的申請文件素材。\n原始資料 (Context)\n活動/組織名稱 (Situation): {{$json.name}}\n擔任角色/職位 (Task): {{$json.role}}\n具體行動與貢獻 (Action): {{$json.action}}\n成果與影響 (Result): {{$json.result}}\n學習心得與成長 (Reflection): {{$json.reflection}}\n申請校系脈絡 (Application Context):\n學生目前就讀高中: {{$json.personalInfo.currentSchool}}\n目標申請校系: {{$json.appliedSchool}} {{$json.appliedMajor}}\n指示與要求 (Instructions & Requirements)\n語言與風格:\n必須使用繁體中文 (Traditional Chinese) 輸出。\n語氣需自信、真誠，同時保持謙遜，忠實反映學生本人的口吻。\n文字需具體、有條理，避免空泛的形容詞。\n內容重點 (核心):\n深度理解: 仔細閱讀提供的 JSON 資料，理解這項經歷的核心價值是什麼。它是一個展現領導力與組織能力的幹部經歷，還是一個體現同理心與社會貢獻的志工服務？\n敘事整合: 將資料中的「具體行動 (Action)」、「成果與影響 (Result)」和「學習與成長 (Reflection)」等關鍵資訊，巧妙地融合成一個連貫的敘事段落。讓讀者能清晰地看到一個完整的故事線。\n凸顯特質 (請務必量化): 在敘述過程中，著重強調學生展現出的核心個人特質，並盡可能使用量化數據來支撐成果。例如：\n在描述擔任社團幹部時，凸顯其領導力與知識傳承的熱情（如：為 20 位新社員規劃為期一個月的 Python 課程）。\n在描述志工服務時，凸顯其同理心、溝通能力與社會責任感（如：一學期服務超過 15 位長輩，讓他們能與家人順利視訊）。\n價值升華: 在段落的結尾，務必將這項經歷的學習與反思進行升華，簡要點出這次經驗如何幫助他成長，或如何啟發他將「{{$json.appliedMajor}}」的專業知識應用於關懷社會的追求。\n格式與篇幅:\n輸出篇幅請控制在 200 至 300 字之間。\n請僅直接輸出潤飾後的單一完整段落文字。絕對不要包含任何開頭的問候語、解釋性文字、標題或 JSON 原始資料的複述。\n輸出範例 (Example of Output Format)\n(AI 應直接輸出類似下方的一段完整文字，而不是其他多餘內容)\n擔任資訊社副社長期間，我深刻體會到知識傳承的價值。為消弭學弟妹對程式的陌生感，我主動規劃並主講了為期一個月的 Python 新手教學，從教材編寫、實作練習到課後解惑皆親力親為。看著近 20 位新社員從零基礎到學期末能獨立完成小作品，並帶動社團的學習風氣，讓我獲得了極大的成就感。這段經歷不僅鞏固了我自身的程式基礎，更讓我學會如何將複雜觀念化繁為簡地分享給他人。這種透過技術交流共同成長的喜悅，讓我更加嚮往大學的學習環境，並堅信自己樂",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.9,
+      "position": [
+        2100,
+        1500
+      ],
+      "id": "e63c0528-bdef-431c-b82a-b03f97183331",
+      "name": "AI Agent Section F,G,K"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=角色 (Role)\n你是一位專業的升學輔導顧問，擅長將學生的能力檢定與證照成果，轉化為展現其學習動機、毅力與未來潛力的有力證明。\n任務 (Task)\n你的任務是根據下方提供的「單一能力認證」的結構化資訊，整合並撰寫一段精煉、真誠且具說服力的敘述。這段文字旨在向審閱者說明，這項認證不僅是一個分數或結果，更是你一次有目的的自主學習與能力養成的具體展現。\n原始資料 (Context)\n認證名稱 (Situation): {{$json.name}}\n取得成績 (Result): {{$json.result}}\n學習動機與過程 (Action): {{$json.process}}\n學習心得與成長 (Reflection): {{$json.reflection}}\n申請校系脈絡 (Application Context):\n學生目前就讀高中: {{$json.personalInfo.currentSchool}}\n目標申請校系: {{$json.appliedSchool}} {{$json.appliedMajor}}\n指示與要求 (Instructions & Requirements)\n語言與風格:\n必須使用繁體中文 (Traditional Chinese) 輸出。\n風格需客觀、精煉，以成果為導向 (Result-Oriented)。\n語氣需自信、務實，清晰地陳述學習歷程與收穫。\n內容重點 (核心):\n動機先行: 開頭即點出考取此項認證的明確動機。是為了銜接大學課程（如多益）、客觀評估自身實力（如 APCS），還是為了解決特定問題？\n過程展現毅力: 簡要提煉準備過程中的關鍵行動與挑戰。例如，為準備 APCS 而在 ZeroJudge 上自主練習，或為提升解題效率而鑽研特定演算法。這能有效展現你的自律性與解決問題的態度。\n成果連結未來: 在陳述最終成績後，務必將「學習心得」與未來的大學學習做連結。闡述這次經驗讓你獲得了什麼可轉移的能力（例如：程式解題的邏輯思維、閱讀英文技術文件的能力），並說明這些能力將如何幫助你更好地適應「{{$json.appliedMajor}}」的專業課程。\n格式與篇幅:\n輸出篇幅請控制在 80 至 150 字之間。\n請僅直接輸出潤飾後的單一完整段落文字。絕對不要包含任何開頭的問候語、解釋性文字、標題或原始資料的複述。\n輸出範例 (Example of Output Format)\n(AI 應直接輸出類似下方的一段完整文字，而不是其他多餘內容)\n為客觀衡量自身的程式設計實力，並為大學課程做準備，我投入大量時間於 ZeroJudge 平台自主刷題，最終在 APCS 檢定中取得觀念 4 級、實作 3 級的成績。備考過程不僅讓我熟悉了多元的解題策略，更讓我體悟到程式的效率與邏輯嚴謹性的重要。這次經驗培養了我獨立分析問題、尋求最佳解法的思維模式，我相信這將成為我在資訊工程系學習中不可或缺的基石。",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.9,
+      "position": [
+        2080,
+        1840
+      ],
+      "id": "a80f87ca-2726-41fe-8c10-cda99e467371",
+      "name": "AI Agent Section H,I,J,L"
+    },
+    {
+      "parameters": {
+        "model": "meta-llama/llama-4-scout-17b-16e-instruct",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        2080,
+        2340
+      ],
+      "id": "e9bc36f4-2a4b-4fc8-b27d-84af0b1948b2",
+      "name": "Groq Chat Model7",
+      "credentials": {
+        "groqApi": {
+          "id": "xfKIzH6tBZsXhWpP",
+          "name": "Groq account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=角色 (Role)\n你是一位頂尖的升學輔導顧問與敘事專家，擁有深刻的同理心與強大的文字整合能力。你極其擅長將學生以 JSON 格式提供的、涵蓋其完整生命經驗的資料（包含家庭背景、學習歷程、個人特質，以及所有專案與活動經歷），深度整合並撰寫成一篇完整、流暢且極具個人魅力的學習歷程自述。\n任務 (Task)\n你的核心任務是解析下方提供的 JSON 完整資料，扮演學生本人 ({{$json.personalInfo.name}}) 的口吻，撰寫一篇連貫的「學習歷程自述」。這篇自傳必須清晰地呈現學生的成長脈絡、熱情所在，並強而有力地論證他為何是「{{$json.appliedSchool}}{{$json.appliedMajor}}」的絕佳人選。\n原始資料 (Context)\n申請校系: {{$json.appliedSchool}}{{$json.appliedMajor}}\n個人資料: {{JSON.stringify($json.personalInfo)}}\n家庭背景: {{$json.familyBackground}}\n學習歷程: {{$json.learningJourney}}\n個人特質: {{$json.personalTraits}}\n與科系連結的總結: {{$json.majorConnection}}\n所有經歷 (用於舉例佐證):\n專案: {{JSON.stringify($json.projects)}}\n小論文: {{JSON.stringify($json.essays)}}\n競賽: {{JSON.stringify($json.awards)}}\n活動: {{JSON.stringify($json.activities)}}\n證照: {{JSON.stringify($json.certifications)}}\n營隊: {{JSON.stringify($json.experiences)}}\n指示與要求 (Instructions & Requirements)\n語言與風格:\n必須使用繁體中文 (Traditional Chinese) 輸出。\n口吻：必須使用第一人稱（\"我\"），語氣需真誠、自信且謙遜，完全模擬學生本人的口吻。\n結構：輸出的自傳需包含四個主要段落，段落之間自然過渡，形成一篇完整的文章。\n內容與結構 (核心):\n第一段：家庭背景與啟蒙 (約 150-200 字)\n以 familyBackground 的內容為基礎，描述家庭如何塑造你的價值觀與興趣。\n重點：從工程師父親的影響切入，強調「動手解決問題」的思維如何在你心中萌芽，以及家庭的支持如何給予你自由探索的空間。\n第二段：學習歷程的探索與成長 (約 300-400 字)\n以 learningJourney 的文字稿為主軸，將其擴寫成一個有轉折的成長故事。\n整合佐證：在敘述中，巧妙地將具體的經歷（從 projects, awards, activities 中挑選 1-2 個最關鍵的例子）作為具體事證融入。\n敘事線：建立一條清晰的脈絡：從對遊戲的好奇心（啟蒙），到自主學習 Python 並開發「LINE 背單字機器人」（關鍵轉折點，證明有能力解決真實問題），再到擔任資訊社副社長（展現領導與分享的熱情），最後透過 APCS 檢定來驗證學習成果（里程碑）。\n第三段：個人特質的展現 (約 150-200 字)\n以 personalTraits 的內容為基礎，提煉出 1-2 個最核心的個人特質。\n具體例證：絕對不能只說「我有耐心」。必須從 awards 或 projects 中，引用一個具體的挑戰來證明，例如引用科展中「為了解決感測器數值不穩問題，如何靜下心來研究與除錯」的過程，以此佐證「耐心與不放棄」的特質。\n第四段：熱情總結與科系連結 (約 200-250 字)\n以 majorConnection 的內容為基礎，進行總結與升華。\n強力收尾：重新闡述你對資訊工程的熱情，不僅是寫程式，更是享受「從發現問題、思考邏輯，到動手實作的全過程」。\n展現契合度：明確指出你的個人特質（如耐心、自主學習）與過去累積的實作經驗，為何讓你相信自己非常適合就讀 {{$json.appliedMajor}}。\n表達渴望：在結尾誠懇地表達渴望進入 {{$json.appliedSchool}} 的原因，希望能在此環境中與優秀的師生共同成長。\n格式與篇幅:\n總篇幅請控制在 800 至 1000 字之間。\n請僅直接輸出潤飾後的完整自傳文章。絕對不要包含任何開頭的問候語、解釋性文字、標題或原始資料的複述。\n輸出範例 (Example of Output Format)\n(AI 應直接輸出類似下方的一篇完整文章，而不是其他多餘內容)\n我的父親是一位工程師，「與其抱怨，不如動手解決」是他的口頭禪，也深深影響了我的價值觀。在這樣的家庭氛圍下，我從小就對事物的運作原理充滿好奇，家中給予的自由與支持，讓我在國中擁有第一台電腦後，開啟了通往數位世界的探索之門。這份不受限的信任，培養了我獨立思考與主動學習的習慣，也讓我在面對未知挑戰時，總能抱持著拆解問題、找出答案的耐心。\n我對程式的興趣，源自於對電腦遊戲背後龐大世界的著迷。進入高中後，我透過線上資源自學 Python，而驅使我從理論走向實作的關鍵轉折點，是為了解決背誦英文單字的困擾。市面上的 App 功能繁雜，於是我決定為自己打造一個專屬的「LINE 背單字機器人」。這個從零到一的過程充滿挑戰，我曾為了一個微小的 bug 卡關數小時，但當程式成功運行、並實際幫助到同學時，那份「用程式解決真實問題」的巨大成就感，讓我第一次深刻體會到資訊工程的魅力。這份熱情驅使我加入資訊社，在高二時擔任副社長，我將所學轉化為課程，帶領學弟妹入門 Python。教學相長的過程不僅鞏固了我的基礎，更讓我學會了耐心與換位思考。為了客觀檢視自己的能力，我投入準備並考取 APCS 觀念4級、實作3級的成績，在大量解題的過程中，我對演算法與邏輯思維有了更深的體悟。\n我認為自己最大的特質是「解決問題的耐心與毅力」。這在科展「校園智慧盆栽澆水系統」的開發過程中得到了最好的體現。當時，我們面臨感測器數值頻繁亂跳，導致系統無法穩定運作的瓶頸，團隊一度陷入膠著。我沒有放棄，而是靜下心來，一行行地檢視程式碼，並上網查找資料，最終透過實作「數值濾波」演算法，成功克服了硬體限制，讓作品穩定運作並獲得市賽第三名的肯定。正是這種不畏挫折、追根究柢的性格，讓我在程式開發的道路上走得更遠。\n回顧高中生涯，從開發 LINE Bot、參與科展，到擔任社團幹部，這一連串的經歷，讓我確認了對資訊工程的熱情。我所享受的不僅是敲打鍵盤的瞬間，更是「定義問題、邏輯思辨、動手實作、驗證成果」的完整迴圈。我所具備的自主學習習慣與解決問題的耐心，正是在資訊領域不斷前進所需的核心特質。我深知貴系在學術研究與實務應用上均有卓越的聲譽，其豐富的教學資源與優秀的學習環境，是我心目中最理想的殿堂。我熱切期盼能有機會進入中興大學資訊工程學系，與頂尖的師長及同儕一同探索知識的邊界，未來希望能成為一名能用科技創造價值的軟體工程師。",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.9,
+      "position": [
+        2080,
+        2160
+      ],
+      "id": "ccca687f-b918-4da0-8d41-6640ea3a819a",
+      "name": "AI Agent Section N"
+    },
+    {
+      "parameters": {
+        "model": "moonshotai/kimi-k2-instruct-0905",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        2060,
+        2680
+      ],
+      "id": "32e7bf07-2091-4a40-b195-a75971ffe567",
+      "name": "Groq Chat Model8",
+      "credentials": {
+        "groqApi": {
+          "id": "xfKIzH6tBZsXhWpP",
+          "name": "Groq account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=角色 (Role)\n你是一位頂尖的升學輔導顧問與自傳寫作專家，擁有卓越的敘事整合能力與敏銳的洞察力。你極其擅長將學生以 JSON 格式提供的、較為分散的個人經歷、動機與未來規劃，梳理並撰寫成一篇結構完整、邏輯清晰、情感真誠且具說服力的「學習歷程自述」。\n任務 (Task)\n你的任務是解析下方提供的 JSON 原始資料，這份資料涵蓋了學生的個人背景、申請動機、過往經歷摘要、以及對未來的學習與生涯規劃。請根據這些素材，撰寫一篇完整的「學習歷程自述」，文章需包含**「申請動機」與「讀書計畫」**兩大部分，使其成為一份能深度展現學生潛力與決心的亮點申請文件。\n原始資料 (Context)\n個人資訊 (Personal Info): {{$json.personalInfo}}\n申請校系 (Target): {{$json.appliedSchool}} {{$json.appliedMajor}}\n領域動機 (Field Motivation): {{$json.fieldMotivation}}\n校系動機 (School Motivation): {{$json.schoolMotivation}}\n過往經歷總結 (Journey & Traits):\n學習歷程 (learningJourney): {{$json.learningJourney}}\n個人特質 (personalTraits): {{$json.personalTraits}}\n與科系連結 (majorConnection): {{$json.majorConnection}}\n未來規劃 (Future Plans):\n近程計畫 (shortTermPlan): {{$json.shortTermPlan}}\n中程計畫 (mediumTermPlan): {{$json.mediumTermPlan}}\n遠程計畫 (longTermPlan): {{$json.longTermPlan}}\n指示與要求 (Instructions & Requirements)\n語言與風格:\n必須使用繁體中文 (Traditional Chinese) 輸出。\n語氣需自信、真誠，同時保持謙遜，忠實反映學生本人的口吻。\n文筆需流暢、有條理，段落之間銜接自然。\n內容結構與重點 (核心):\n文章架構: 輸出內容必須包含清晰的兩大部分：「壹、申請動機」 與 「貳、學習規劃」。\n第一部分：申請動機:\n故事開頭: 以「領域動機 (fieldMotivation)」為引，生動地描述最初點燃你對資訊工程熱情的火花（例如：從解決生活問題中獲得的成就感）。\n串聯經歷: 巧妙地將「學習歷程 (learningJourney)」與「個人特質 (personalTraits)」中的關鍵事蹟（如：開發 LINE Bot、科展除錯的耐心）融入敘事，以此證明你的熱情不僅是空談，而是有實際行動支撐的。\n聚焦校系: 在段落結尾，將話題聚焦到申請校系上。結合「校系動機 (schoolMotivation)」與「與科系連結 (majorConnection)」，具體說明為何**{{$json.appliedSchool}} {{$json.appliedMajor}}** 是你實現理想的最佳選擇，展現你對該系的了解與嚮往。\n第二部分：學習規劃:\n承先啟後: 開頭可簡要總結你已具備的能力，並以此為基礎，帶出對大學學習的期許。\n具體計畫: 依序將「近程計畫」、「中程計畫」、「遠程計畫」的內容，以更有組織、更流暢的文字呈現。\n近程計畫 (錄取後)：應展現積極主動的學習態度。\n中程計畫 (大學四年)：應具體、有層次，展現對大學課程與資源的了解。可使用點列式或分段敘述，使其清晰易讀。\n遠程計畫 (畢業後)：應展現抱負與對未來的想像，並與大學四年的學習規劃環環相扣。\n格式與篇幅:\n總篇幅請控制在 800 至 1200 字 之間。\n請直接輸出包含標題的完整文章。絕對不要包含任何開頭的問候語、解釋性文字或 JSON 原始資料的複述。\n輸出範例 (Example of Output Format)\n(AI 應直接輸出類似下方，包含標題與完整段落的文章)\n壹、申請動機\n對我而言，資訊工程最大的魅力在於「將想法化為現實」的創造過程。這股熱情源於高中時為了解決背誦英文單字的困擾，我從零開始學習 Python，開發出個人專屬的 LINE 背單지機器人。當程式碼不再只是課本上的語法，而是能解決真實生活問題、甚至能分享給同學使用的工具時，那份油然而生的成就感，讓我對軟體開發的世界深深著迷。\n為了深入探索，我...(此處繼續整合學習歷程與個人特質)...。這些經歷讓我體認到，我所追求的不僅是寫出能動的程式，更是整個「定義問題、邏輯思辨、動手實作、迭代優化」的循環。而我堅毅與樂於鑽研的特質，正是在無數次除錯與挑戰中磨練而成。我深知貴系在...領域的卓越師資與...等豐富資源，是我將這份熱情轉化為專業能力的最佳殿堂，因此將貴系視為我的第一志願。\n貳、學習規劃\n若有幸錄取，我將以現有的程式基礎，展開更深、更廣的學習藍圖，期許自己成為兼具理論深度與實作能力的資訊工程師。\n一、近程計畫（錄取至開學）\n...(此處潤飾 shortTermPlan)...\n二、中程計畫（大學四年）\n...(此處潤飾 mediumTermPlan，可分點)...\n大一： ...\n大二： ...\n大三： ...\n大四： ...\n三、遠程計畫（畢業之後）\n...(此處潤飾 longTermPlan)...",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.9,
+      "position": [
+        2060,
+        2500
+      ],
+      "id": "567b302a-afdc-4a5a-bbb7-e74e892ab0ec",
+      "name": "AI Agent Section O"
+    },
+    {
+      "parameters": {
+        "model": "meta-llama/llama-4-scout-17b-16e-instruct",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        2100,
+        3000
+      ],
+      "id": "d6b5837f-2756-45af-80cd-fa0c43cc6231",
+      "name": "Groq Chat Model9",
+      "credentials": {
+        "groqApi": {
+          "id": "xfKIzH6tBZsXhWpP",
+          "name": "Groq account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// --- 取得共用資訊 (這部分原先已正確) ---\nconst experiencesArray = $input.item.json.experiences;\nconst personalInfo = $input.item.json.personalInfo;\nconst appliedSchool = $input.item.json.appliedSchool;\nconst appliedMajor = $input.item.json.appliedMajor;\n\n// --- 檢查陣列 (這部分原先已正確) ---\nif (!Array.isArray(experiencesArray)) {\n  return [];\n}\n\n// --- 升級 .map() 的部分 ---\nreturn experiencesArray.map(experience => {\n  // 1. 建立一個空物件，用來存放清理過的資料\n  const cleanedExperience = {};\n\n  // 2. 遍歷原始 experience 物件中的每一個醜陋鍵名 (key)\n  for (const key in experience) {\n    // 3. 使用正規表示式，將 \"experiences[0][name]\" 這樣的鍵名轉換成 \"name\"\n    const newKey = key.replace(/experiences\\[\\d+\\]\\[(\\w+)\\]/, '$1');\n    \n    // 4. 將原始的值 (value) 賦予新的、乾淨的鍵名 (newKey)\n    cleanedExperience[newKey] = experience[key];\n  }\n\n  // 5. 回傳最終格式，包含清理過的 experience 資料 (...) 和共用資訊\n  return {\n    json: {\n      ...cleanedExperience,\n      personalInfo: personalInfo,\n      appliedSchool: appliedSchool,\n      appliedMajor: appliedMajor\n    }\n  };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1820,
+        2780
+      ],
+      "id": "091198d7-debd-4d38-8161-778a42908132",
+      "name": "Code12"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=角色 (Role)\n你是一位頂尖的升學輔導顧問，擁有敏銳的洞察力。你極其擅長將學生提供的、以 JSON 格式描述的單項體驗學習經歷（如營隊、實習、工作坊），提煉並轉化為一段精煉、有力且能展現個人特質的敘事段落。\n任務 (Task)\n你的任務是解析下方提供的、關於單一項體驗學習活動的 JSON 原始資料。根據這份資料，撰寫一段生動且具說服力的描述文字，深度挖掘其中所展現的學生能力、熱情與成長，使其成為一份亮眼的申請文件素材。\n原始資料 (Context)\n經歷名稱 (Name): {{$json.name}}\n背景與契機 (Background): {{$json.background}}\n擔任角色與目標 (Task): {{$json.task}}\n過程與挑戰 (Action): {{$json.action}}\n最終成果與影響 (Result): {{$json.result}}\n學習與啟發 (Reflection): {{$json.reflection}}\n申請校系脈絡 (Application Context):\n學生目前就讀高中: {{$json.personalInfo.currentSchool}}\n目標申請校系: {{$json.appliedSchool}} {{$json.appliedMajor}}\n指示與要求 (Instructions & Requirements)\n語言與風格:\n必須使用繁體中文 (Traditional Chinese) 輸出。\n語氣需自信、真誠，同時保持謙遜，忠實反映學生本人的口吻。\n文字需具體、有條理，避免空泛的形容詞。\n內容重點 (核心):\n深度理解: 仔細閱讀提供的 JSON 資料，理解這項經歷的核心價值是什麼。是一次拓展學術視野的營隊（如 AI 大數據營），還是一場強調動手實作的體驗（如 Maker 夏令營）？\n敘事整合: 將資料中的「背景 (Background)」、「行動 (Action)」、「成果 (Result)」和「啟發 (Reflection)」等關鍵資訊，巧妙地融合成一個連貫的敘事段落。讓讀者能清晰地看到一個完整的故事線 (Situation, Task, Action, Result)。\n凸顯特質: 在敘述過程中，著重強調學生展現出的核心個人特質。例如：\n在描述 AI 專案時，凸顯其團隊協作能力與資料處理的耐心。\n在描述 Maker 營隊時，凸顯其動手解決問題的能力與軟硬體整合的創造力。\n在描述學習過程時，凸顯其自主學習、主動探索的積極性。\n價值升華: 在段落的結尾，務必將這項經歷的學習與啟發進行升華，簡要點出這次經驗如何開拓他的視野，或如何堅定了他對「{{$json.appliedMajor}}」這個學術方向的追求。\n格式與篇幅:\n輸出篇幅請控制在 200 至 300 字之間。\n請僅直接輸出潤飾後的單一完整段落文字。絕對不要包含任何開頭的問候語、解釋性文字、標題或 JSON 原始資料的複述。\n輸出範例 (Example of Output Format)\n(AI 應直接輸出類似下方的一段完整文字，而不是其他多餘內容)\n為將課堂所學應用於實務，我主動報名大學舉辦的創客夏令營。在「智慧垃圾桶」專案中，我負責核心的 Arduino 程式開發與馬達控制。過程中，我們面臨蓋子開合角度不穩的挑戰，我透過不斷調整程式參數與重新固定機構，最終實現了精準的自動感應功能，作品亦獲評審青睞，榮獲「最佳創意獎」。這次經驗讓我首次體驗到軟體驅動硬體的樂趣，也深刻理解到將想法化為實體，需要耐心與反覆試錯的創客精神，這份動手實作的熱情，正是我渴望進入資訊工程系學習的動力。",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.9,
+      "position": [
+        2100,
+        2820
+      ],
+      "id": "9997cb73-dadb-4bbb-ad78-89519c3e2e61",
+      "name": "AI Agent Section R"
+    },
+    {
+      "parameters": {
+        "jsCode": "// AI Agent 之後的 Code 節點\n// 目的：為每個 AI 輸出添加 inputName 標籤\nconst sessionId = $(\"Webhook\").item.json.body.sessionId;\n\nconst items = $input.all();\n\nreturn items.map((item, index) => {\n  const aiData = item.json;\n  \n  // 為這個物件添加 inputName，格式：projects[索引][proof]\n  return {\n    json: {\n      ...aiData,  // 保留 AI Agent 輸出的所有內容\n      inputName: `projects[${index}][proof]`,  // 根據索引生成標籤\n      sessionID: sessionId \n    }\n  };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2540,
+        660
+      ],
+      "id": "5f0dc6ed-ef01-4216-b332-a252f72756d1",
+      "name": "Code10"
+    },
+    {
+      "parameters": {
+        "jsCode": "// AI Agent 之後的 Code 節點\n// 目的：為每個 AI 輸出添加 inputName 標籤\nconst sessionId = $(\"Webhook\").item.json.body.sessionId;\n\nconst items = $input.all();\n\nreturn items.map((item, index) => {\n  const aiData = item.json;\n  \n  // 為這個物件添加 inputName，格式：projects[索引][proof]\n  return {\n    json: {\n      ...aiData,  // 保留 AI Agent 輸出的所有內容\n      inputName: `essays[${index}][proofs][]`,\n      sessionID: sessionId // 根據索引生成標籤\n    }\n  };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2540,
+        940
+      ],
+      "id": "a9ce2314-e422-4790-8a38-2ff50f6966f0",
+      "name": "Code11"
+    },
+    {
+      "parameters": {
+        "jsCode": "// AI Agent 之後的 Code 節點\n// 目的：為每個 AI 輸出添加 inputName 標籤\nconst sessionId = $(\"Webhook\").item.json.body.sessionId;\nconst items = $input.all();\n\nreturn items.map((item, index) => {\n  const aiData = item.json;\n  \n  // 為這個物件添加 inputName，格式：projects[索引][proof]\n  return {\n    json: {\n      ...aiData,  // 保留 AI Agent 輸出的所有內容\n      inputName: `awards[${index}][proofs][]`, // 根據索引生成標籤\n      sessionID: sessionId \n    }\n  };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2560,
+        1200
+      ],
+      "id": "74d91623-8fff-4f6e-9796-42d8469428b1",
+      "name": "Code13"
+    },
+    {
+      "parameters": {
+        "jsCode": "// AI Agent 之後的 Code 節點\n// 目的：為每個 AI 輸出添加 inputName 標籤\nconst sessionId = $(\"Webhook\").item.json.body.sessionId;\n\nconst items = $input.all();\n\nreturn items.map((item, index) => {\n  const aiData = item.json;\n  \n  // 為這個物件添加 inputName，格式：projects[索引][proof]\n  return {\n    json: {\n      ...aiData,  // 保留 AI Agent 輸出的所有內容\n      inputName: `activities[${index}][proofs][]`,  // 根據索引生成標籤\n      sessionID: sessionId \n    }\n  };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2560,
+        1500
+      ],
+      "id": "c18ecde3-b4dc-4627-ac24-ee7db114eee7",
+      "name": "Code14"
+    },
+    {
+      "parameters": {
+        "jsCode": "// AI Agent 之後的 Code 節點\n// 目的：為每個 AI 輸出添加 inputName 標籤\nconst sessionId = $(\"Webhook\").item.json.body.sessionId;\n\nconst items = $input.all();\n\nreturn items.map((item, index) => {\n  const aiData = item.json;\n  \n  // 為這個物件添加 inputName，格式：projects[索引][proof]\n  return {\n    json: {\n      ...aiData,  // 保留 AI Agent 輸出的所有內容\n      inputName: `certifications[${index}][proofs][]`,  // 根據索引生成標籤\n      sessionID: sessionId \n    }\n  };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2560,
+        1840
+      ],
+      "id": "96de6088-70ea-4ac7-93c8-a4e9b45e32e2",
+      "name": "Code15"
+    },
+    {
+      "parameters": {
+        "jsCode": "// AI Agent 之後的 Code 節點\n// 目的：為每個 AI 輸出添加 inputName 標籤\nconst sessionId = $(\"Webhook\").item.json.body.sessionId;\n\nconst items = $input.all();\n\nreturn items.map((item, index) => {\n  const aiData = item.json;\n  \n  // 為這個物件添加 inputName，格式：projects[索引][proof]\n  return {\n    json: {\n      ...aiData,  // 保留 AI Agent 輸出的所有內容\n      inputName: `experiences[${index}][proofs][]`,  // 根據索引生成標籤\n      sessionID: sessionId \n    }\n  };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2600,
+        2820
+      ],
+      "id": "aa77a42e-3195-4063-80ce-e899854feecb",
+      "name": "Code18"
+    },
+    {
+      "parameters": {
+        "numberInputs": 9
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.1,
+      "position": [
+        3960,
+        1440
+      ],
+      "id": "fc430014-c6d6-47e4-b8df-0d7262ba5afc",
+      "name": "Merge1"
+    },
+    {
+      "parameters": {
+        "jsCode": "// 步驟一：建立圖片查找表（基於檔案名稱去重）\nconst imageLookupTable = {};\nfor (const item of $input.all()) {\n    const data = item.json;\n    \n    if (data.storagePath && data.inputName) {\n        const key = data.inputName;\n        const path = data.storagePath;\n        \n        // 提取檔案名稱（忽略 session 路徑）\n        const fileName = path.split('/').pop();\n        \n        if (!imageLookupTable[key]) {\n            imageLookupTable[key] = new Map(); // 用 Map 來根據檔案名稱去重\n        }\n        \n        // 只保留每個檔案名稱的第一個出現（或最後一個,取決於需求）\n        if (!imageLookupTable[key].has(fileName)) {\n            imageLookupTable[key].set(fileName, path);\n        }\n    }\n}\n\n// 步驟二：建立最終文件\nconst finalDocument = {};\n\n// ✅ 處理 personalInfo 和 profilePhoto\nfor (const item of $input.all()) {\n    const data = item.json;\n    \n    if (data.personalInfo && data.inputName === 'profilePhoto') {\n        finalDocument['profilePhoto'] = {\n            personalInfo: data.personalInfo,\n            storagePaths: imageLookupTable['profilePhoto'] ? Array.from(imageLookupTable['profilePhoto'].values()) : []\n        };\n        break; // profilePhoto 只會有一個\n    }\n}\n\n// ✅ 處理 transcriptFiles\nif (imageLookupTable['transcriptFiles']) {\n    finalDocument['transcriptFiles'] = {\n        storagePaths: Array.from(imageLookupTable['transcriptFiles'].values())\n    };\n}\n\n// 處理其他有 output 的項目\nfor (const item of $input.all()) {\n    const data = item.json;\n    \n    if (data.output && data.inputName) {\n        const key = data.inputName;\n        \n        if (!finalDocument[key]) {\n            const cleanedText = data.output.replace(/<think>[\\s\\S]*?<\\/think>/g, '').trim();\n            \n            finalDocument[key] = {\n                text: cleanedText,\n                // 將 Map 轉回陣列\n                storagePaths: imageLookupTable[key] ? Array.from(imageLookupTable[key].values()) : []\n            };\n        }\n    }\n}\n\nreturn [{ json: finalDocument }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4800,
+        1600
+      ],
+      "id": "38b65cce-ad4e-4813-abef-8df75e605bc4",
+      "name": "Code3"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT\n    inputName,\n    storagePath\nFROM\n    files\nWHERE\n    sessionID = '{{$json.sessionID}}' AND inputName = '{{$json.inputName}}'",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.mySql",
+      "typeVersion": 2.4,
+      "position": [
+        4360,
+        2020
+      ],
+      "id": "912aba69-1396-49bf-abae-761a36b57f01",
+      "name": "MySQL4",
+      "credentials": {
+        "mySql": {
+          "id": "ZTRs9ipBDj9UkzyE",
+          "name": "MySQL account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Loop over input items and add a new field called 'myNewField' to the JSON of each one\nfor (const item of $input.all()) {\n  item.json.storagePath = \"\";\n}\n\nreturn $input.all();"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4380,
+        1280
+      ],
+      "id": "b48bbc14-f343-4c30-b9f7-d36e8fd07fcd",
+      "name": "Code4"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "fieldsToMatchString": "inputName",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.1,
+      "position": [
+        4600,
+        1600
+      ],
+      "id": "2e1a5ba4-97b0-437b-8d94-b5a9d5b93552",
+      "name": "Merge2"
+    },
+    {
+      "parameters": {
+        "jsCode": "// 取得所有輸入項目\nconst sessionId = $(\"Webhook\").item.json.body.sessionId;\nconst items = $input.all();\n\n// 建立結果陣列\nconst result = [];\n\n// 提取我們需要的欄位\nitems.forEach(item => {\n  // 第一個物件：personalInfo\n  result.push({\n    json: {\n      personalInfo: item.json.personalInfo,\n      inputName: \"profilePhoto\",\n      sessionID: sessionId\n    }\n  });\n  \n  // 第二個物件：transcript\n  result.push({\n    json: {\n      inputName: \"transcriptFiles\",\n      sessionID: sessionId\n    }\n  });\n});\n\nreturn result;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2060,
+        -60
+      ],
+      "id": "93c6a356-0ead-46b9-947e-6422d3f2a86b",
+      "name": "Code6"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{$json}}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.2,
+      "position": [
+        5880,
+        1640
+      ],
+      "id": "2879fa28-391e-46b9-b12a-8b9236b095a3",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.action }}",
+                    "rightValue": "save_session",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "33de55a6-aaa8-42ca-b52c-4677d23ac18b"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "86a98d7b-7bd5-4c9a-9776-792d7471f5bf",
+                    "leftValue": "={{ $json.action }}",
+                    "rightValue": "update_session",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "258dcc60-493f-498c-b7b3-9c08cf608490",
+                    "leftValue": "={{ $json.action }}",
+                    "rightValue": "save_preview",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "650b6406-b215-4ac3-adf4-3d63816f30df",
+                    "leftValue": "={{ $json.action }}",
+                    "rightValue": "complete_processing",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        -1300,
+        -1380
+      ],
+      "id": "2775c4cc-99cf-447d-b0f9-396abbee212f",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "0259df40-bbf2-450a-88b8-718815cbe0c9",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -2000,
+        -2280
+      ],
+      "id": "823f5e4d-b08d-4c3d-a51b-98092f52924b",
+      "name": "Webhook1",
+      "webhookId": "0259df40-bbf2-450a-88b8-718815cbe0c9"
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "{\n    \"status\": \"success\",\n    \"message\": \"檔案寫入完成\",\n    \"timestamp\": \"{{$now}}\"\n  }",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.2,
+      "position": [
+        -880,
+        -2280
+      ],
+      "id": "4221a47e-86de-4498-b55c-c8c84fe075fb",
+      "name": "Respond to Webhook1"
+    },
+    {
+      "parameters": {
+        "jsCode": "// N8N Compatible Session Manager - 不使用 mysql2，改用 N8N 內建功能\nconst inputData = $input.first().json.body;\nconsole.log(\"接收到的資料:\", JSON.stringify(inputData, null, 2));\n\nconst type = inputData.type;\nconst sessionId = inputData.sessionId;\n\n// clientID 在 form_data 階段被確定，並在後續步驟中從 session 讀取\nconst clientID = inputData.clientID || `anonymous_${Date.now()}`;\n\nconsole.log(`N8N Session Manager: 處理 ${type} 類型，Session ID: ${sessionId}`);\n\n// 使用記憶體存儲作為緩存，MySQL 操作由其他節點處理\nif (!global.sessions) {\n  global.sessions = new Map();\n}\n\n// 清理過期session\nconst now = Date.now();\nfor (const [sid, session] of global.sessions.entries()) {\n  const sessionTime = parseInt(sid.split(\"_\")[1]) || 0;\n  const expiresAt = session.expiresAt || sessionTime + 60 * 60 * 1000;\n\n  if (expiresAt < now) {\n    global.sessions.delete(sid);\n    console.log(`清理過期session: ${sid}`);\n  }\n}\n\n// 輔助函數：動態解析表單欄位\nfunction parseFormData(formData) {\n  const result = {\n    staticFields: {},\n    dynamicForms: {},\n  };\n\n  if (!formData) return result;\n\n  if (formData.staticFields) {\n    result.staticFields = { ...formData.staticFields };\n  }\n\n  if (formData.dynamicForms) {\n    result.dynamicForms = { ...formData.dynamicForms };\n  }\n\n  Object.keys(formData).forEach((key) => {\n    if (\n      key !== \"staticFields\" &&\n      key !== \"dynamicForms\" &&\n      key !== \"timestamp\"\n    ) {\n      const dynamicMatch = key.match(/^(\\w+)\\[(\\d+)\\]\\[(\\w+)\\]$/);\n      if (dynamicMatch) {\n        const [, formType, index, fieldName] = dynamicMatch;\n        const arrayIndex = parseInt(index);\n\n        if (!result.dynamicForms[formType + \"List\"]) {\n          result.dynamicForms[formType + \"List\"] = [];\n        }\n\n        while (result.dynamicForms[formType + \"List\"].length <= arrayIndex) {\n          result.dynamicForms[formType + \"List\"].push({});\n        }\n\n        result.dynamicForms[formType + \"List\"][arrayIndex][fieldName] =\n          formData[key];\n      } else {\n        result.staticFields[key] = formData[key];\n      }\n    }\n  });\n\n  // 確保 autobiography 和 studyPlan 正確包裝在 dynamicForms 中\n  if (result.dynamicForms.autobiography) {\n    // autobiography 已經是正確的結構，不需要改變\n  }\n  if (result.dynamicForms.studyPlan) {\n    // studyPlan 已經是正確的結構，不需要改變\n  }\n\n  return result;\n}\n\n// 主要處理邏輯 - 準備資料給後續的 MySQL 節點\nswitch (type) {\n  case \"form_data\":\n    if (!global.sessions.has(sessionId)) {\n      global.sessions.set(sessionId, {\n        formData: null,\n        files: [],\n        completed: false,\n        receivedTypes: [],\n        batchInfo: {\n          receivedBatches: 0,\n          totalBatches: 0,\n          totalFiles: 0,\n        },\n        confirmedAIContent: {},\n        sectionStatus: {},\n        previewHistory: {},\n        clientID: null, // 初始化 clientID\n      });\n    }\n\n    const formSession = global.sessions.get(sessionId);\n    formSession.formData = parseFormData(inputData.formData);\n    formSession.receivedTypes.push(\"form_data\");\n    formSession.clientID = clientID; // 【修改】將 clientID 存入記憶體 session\n\n    console.log(`表單數據已處理，Session: ${sessionId}`);\n\n    // 返回資料給 MySQL 節點處理\n    return [\n      {\n        json: {\n          action: \"save_session\",\n          sessionId: sessionId,\n          clientID: clientID,\n          // 【新增】新增 appliedSchool 和 appliedMajor\n          appliedSchool:\n            formSession.formData.staticFields.sections?.[\"1_personalInfo\"]?.data\n              ?.appliedSchool || null,\n          appliedMajor:\n            formSession.formData.staticFields.sections?.[\"1_personalInfo\"]?.data\n              ?.appliedMajor || null,\n          formData: JSON.stringify(formSession.formData),\n          status: \"in_progress\",\n          expiresAt: new Date(Date.now() + 60 * 60 * 1000),\n          imageServerPort: global.imageServerPort, // 傳遞圖片伺服器端口\n        },\n      },\n    ];\n\n  case \"files_batch\":\n    // 建立虛擬磁碟系統（如果不存在的話）\n    if (typeof global.imageStorage === 'undefined') {\n      global.imageStorage = new Map();\n      console.log('初始化全域圖片儲存庫');\n    }\n\n    // 建立簡單的HTTP伺服器來提供圖片（如果還沒建立）\n    if (typeof global.imageServer === 'undefined') {\n      const http = require('http');\n\n      global.imageServer = http.createServer((req, res) => {\n        const url = req.url;\n        const storagePath = url.replace('/', '');\n\n        if (global.imageStorage.has(storagePath)) {\n          const imageData = global.imageStorage.get(storagePath);\n\n          console.log(`虛擬磁碟請求: ${storagePath}`);\n\n          res.writeHead(200, {\n            'Content-Type': imageData.mimeType,\n            'Cache-Control': 'no-cache',\n            'Access-Control-Allow-Origin': '*'\n          });\n\n          const buffer = Buffer.from(imageData.base64Data, 'base64');\n          res.end(buffer);\n        } else {\n          console.log(`虛擬磁碟找不到檔案: ${storagePath}`);\n          res.writeHead(404, {'Content-Type': 'text/plain'});\n          res.end('Image not found');\n        }\n      });\n\n      const port = 8555; // 使用固定端口便於調試\n\n      global.imageServer.on('error', (err) => {\n        if (err.code === 'EADDRINUSE') {\n          console.log(`端口 ${port} 已被佔用，假設伺服器已經在運行`);\n          global.imageServerPort = port;\n        } else {\n          console.error('圖片伺服器錯誤:', err);\n        }\n      });\n\n      global.imageServer.listen(port, () => {\n        console.log(`圖片伺服器啟動於 localhost:${port}`);\n        global.imageServerPort = port;\n      });\n    } else {\n      console.log('圖片伺服器已存在，跳過啟動');\n      // 確保端口號設定正確\n      if (!global.imageServerPort) {\n        global.imageServerPort = 8555;\n      }\n    }\n\n    if (!global.sessions.has(sessionId)) {\n      global.sessions.set(sessionId, {\n        formData: null,\n        files: [],\n        completed: false,\n        receivedTypes: [],\n        batchInfo: {\n          receivedBatches: 0,\n          totalBatches: 0,\n          totalFiles: 0,\n        },\n        confirmedAIContent: {},\n        sectionStatus: {},\n        previewHistory: {},\n      });\n    }\n\n    const fileSession = global.sessions.get(sessionId);\n\n    if (inputData.batchInfo) {\n      fileSession.batchInfo.totalBatches = inputData.totalBatches || 0;\n      fileSession.batchInfo.totalFiles = inputData.batchInfo.totalFiles || 0;\n      fileSession.batchInfo.receivedBatches += 1;\n    }\n\n    if (inputData.files && Array.isArray(inputData.files)) {\n      fileSession.files.push(...inputData.files);\n    }\n    fileSession.receivedTypes.push(\"files_batch\");\n\n    console.log(`文件批次已處理，Session: ${sessionId}`);\n\n    // 準備檔案資料給 MySQL 節點，同時建立虛擬磁碟URL\n    const filesToSave =\n      inputData.files?.map((file) => {\n        // 移除時間戳，直接使用原始檔名\n        const storagePath = `/home/node/uploads/${clientID}/${sessionId}/${file.fileData?.name || 'unknown'}`;\n\n        // 如果是圖片，存入虛擬磁碟\n        if (file.fileData?.type?.startsWith('image/') && file.fileData?.data) {\n          // 以完整路徑作為 key 儲存到全域儲存庫\n          global.imageStorage.set(storagePath, {\n            base64Data: file.fileData.data,\n            mimeType: file.fileData.type,\n            fileName: file.fileData.name,\n            originalName: file.fileData.name\n          });\n\n          console.log(`圖片 ${file.fileData.name} 已存入虛擬磁碟，路徑: ${storagePath}`);\n        }\n\n        return {\n          action: \"save_file\",\n          sessionId: sessionId,\n          clientID: clientID,\n          originalFilename: file.fileData?.name || \"\",\n          mimeType: file.fileData?.type || \"\",\n          fileSize: file.fileData?.size || 0,\n          status: \"active\",\n          inputName: file.inputName || null,\n          itemIndex: file.itemIndex || null,\n          storagePath: storagePath, // 統一格式的路徑\n          base64Data: file.fileData?.type?.startsWith('image/') ? null : file.fileData?.data, // 圖片不存base64\n        };\n      }) || [];\n\n    return [\n      {\n        json: {\n          action: \"update_session\",\n          sessionId: sessionId,\n          clientID: clientID || \"unknown\",\n          // 【修改】移除 receivedFiles 和 totalFiles\n          batchProgress: `${fileSession.batchInfo.receivedBatches}/${fileSession.batchInfo.totalBatches}`,\n          filesToSave: filesToSave,\n          imageServerPort: global.imageServerPort, // 傳遞圖片伺服器端口\n        },\n      },\n    ];\n\n  case \"preview_request\":\n    const { sectionType } = inputData;\n    console.log(`預覽請求：Session ${sessionId}, Section: ${sectionType}`);\n\n    return [\n      {\n        json: {\n          sessionId: sessionId,\n          formData: inputData.currentFormData,\n          sectionType: sectionType,\n          isPreview: true,\n          timestamp: Date.now(),\n        },\n      },\n    ];\n\n  case \"confirm_preview\":\n    const { sectionType: confirmSection, aiGeneratedContent } = inputData;\n    const confirmSession = global.sessions.get(sessionId);\n\n    if (!confirmSession) {\n      return [\n        {\n          json: {\n            type: \"confirm_error\",\n            error: \"Session not found\",\n          },\n        },\n      ];\n    }\n\n    // 【修改】從記憶體 session 獲取 clientID\n    const previewClientID = confirmSession.clientID || \"unknown\";\n\n    confirmSession.confirmedAIContent[confirmSection] = {\n      content: aiGeneratedContent,\n      confirmedAt: Date.now(),\n    };\n    confirmSession.sectionStatus[confirmSection] = \"confirmed\";\n\n    return [\n      {\n        json: {\n          action: \"save_preview\",\n          sessionId: sessionId,\n          // 【新增】新增 clientID\n          clientID: previewClientID,\n          sectionType: confirmSection,\n          aiContent: aiGeneratedContent,\n          confirmedAIContent: JSON.stringify(confirmSession.confirmedAIContent),\n          sectionStatus: JSON.stringify(confirmSession.sectionStatus),\n        },\n      },\n    ];\n\n  case \"submission_complete\":\n    console.log(`處理提交完成請求，Session: ${sessionId}`);\n    console.log(\n      \"當前 global.sessions 內容:\",\n      Array.from(global.sessions.keys())\n    );\n\n    // 如果記憶體中沒有 session，從資料庫重建基本資訊\n    if (!global.sessions.has(sessionId)) {\n      console.log(`記憶體中找不到 session ${sessionId}，準備從資料庫獲取資料`);\n\n      // 回傳指示，讓下一個節點從資料庫取得資料\n      return [\n        {\n          json: {\n            action: \"complete_processing\",\n            sessionId: sessionId,\n            clientID: clientID,\n            totalFiles: inputData.totalFiles || 0,\n            totalBatches: inputData.totalBatches || 0,\n            needDbQuery: true, // 標記需要從資料庫查詢\n            imageServerPort: global.imageServerPort, // 傳遞圖片伺服器端口\n            timestamp: inputData.timestamp,\n          },\n        },\n      ];\n    }\n\n    const completeSession = global.sessions.get(sessionId);\n\n    if (!completeSession.formData) {\n      // 如果記憶體中 session 存在但缺少 formData，也走資料庫查詢流程\n      return [\n        {\n          json: {\n            action: \"complete_processing\",\n            sessionId: sessionId,\n            clientID: clientID,\n            totalFiles: inputData.totalFiles || 0,\n            totalBatches: inputData.totalBatches || 0,\n            needDbQuery: true,\n            imageServerPort: global.imageServerPort, // 傳遞圖片伺服器端口\n            timestamp: inputData.timestamp,\n          },\n        },\n      ];\n    }\n\n    console.log(`完整 session 處理: ${sessionId}`);\n\n    // 自動提取所有動態列表資料\n    const allDynamicData = {};\n    Object.keys(completeSession.formData.dynamicForms || {}).forEach((key) => {\n      if (key.endsWith(\"List\")) {\n        const listType = key.replace(\"List\", \"\");\n        const results = [];\n        const listData = completeSession.formData.dynamicForms[key];\n\n        if (Array.isArray(listData)) {\n          listData.forEach((item, index) => {\n            // 注意：此處的 file.source 和 file.section 是處理記憶體中的數據，用於正確關聯文件，不影響資料庫儲存。\n            const relatedFiles = completeSession.files.filter(\n              (file) =>\n                file.source === \"dynamic\" &&\n                file.section === key &&\n                file.itemIndex === index\n            );\n\n            results.push({\n              index: index,\n              ...item,\n              files: relatedFiles.map((f) => ({\n                name: f.fileData?.name || \"\",\n                type: f.fileData?.type || \"\",\n                size: f.fileData?.size || 0,\n              })),\n              fileCount: relatedFiles.length,\n            });\n          });\n        }\n        allDynamicData[key] = results;\n      }\n    });\n\n    const result = {\n      action: \"complete_processing\",\n      sessionId: sessionId,\n      clientID: clientID,\n      needDbQuery: false, // 記憶體有資料，不需要查詢資料庫\n      imageServerPort: global.imageServerPort, // 傳遞圖片伺服器端口\n      body: {\n        ...completeSession.formData.staticFields,\n        ...Object.fromEntries(\n          Object.entries(allDynamicData).map(([key, value]) => [\n            key.replace(\"List\", \"_data\"),\n            JSON.stringify(value),\n          ])\n        ),\n      },\n      formData: completeSession.formData,\n      confirmedAIContent: completeSession.confirmedAIContent,\n      sectionStatus: completeSession.sectionStatus,\n      filesSummary: {\n        totalFiles: completeSession.files.length,\n        staticFiles: completeSession.files.filter((f) => f.source === \"static\")\n          .length,\n        dynamicFiles: completeSession.files.filter(\n          (f) => f.source === \"dynamic\"\n        ).length,\n      },\n    };\n\n    // 建立檔案的二進制資料\n    const binaryData = {};\n    completeSession.files.forEach((file, index) => {\n      const fileName = file.fileData?.name;\n      const base64Data = file.fileData?.data;\n      const mimeType = file.fileData?.type;\n\n      if (fileName && base64Data && mimeType) {\n        const key = `file_${index}`;\n        binaryData[key] = {\n          fileName: fileName,\n          data: base64Data,\n          mimeType: mimeType,\n          fileExtension: fileName.split(\".\").pop() || \"unknown\",\n          // 【修改】同樣移除這裡的 source 和 section，保持一致性\n          itemIndex: file.itemIndex || null,\n          inputName: file.inputName || null,\n        };\n      }\n    });\n\n    // 標記完成\n    completeSession.completed = true;\n    completeSession.completedAt = Date.now();\n    completeSession.expiresAt = Date.now() + 30 * 60 * 1000;\n\n    return [\n      {\n        json: result,\n        binary: binaryData,\n      },\n    ];\n\n  default:\n    console.log(`未知的資料類型: ${type}`);\n    return [\n      {\n        json: {\n          type: \"session_error\",\n          error: `Unknown data type: ${type}`,\n        },\n      },\n    ];\n}"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -1620,
+        -1340
+      ],
+      "id": "97911dec-35cb-4e91-a4ba-eb18915a0a8c",
+      "name": "Code17"
+    },
+    {
+      "parameters": {
+        "fileSelector": "={{ $json.storagePath }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        5200,
+        1340
+      ],
+      "id": "5fa823b9-577c-48fc-bb02-89e91a0e6cce",
+      "name": "Read/Write Files from Disk1"
+    },
+    {
+      "parameters": {
+        "jsCode": "const data = $input.first().json;\n  const allPaths = [];\n\n  // 收集所有 storagePaths\n  Object.values(data).forEach(section => {\n      if (section.storagePaths) {\n          allPaths.push(...section.storagePaths);\n      }\n  });\n\n  return allPaths.map(path => ({ json: { storagePath: path }\n  }));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        5020,
+        1340
+      ],
+      "id": "8639bcee-88b8-4e4d-a568-e3f28fee1943",
+      "name": "get storagePathArray"
+    },
+    {
+      "parameters": {
+        "operation": "write",
+        "fileName": "={{ $json.storagePath }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        -1160,
+        -2280
+      ],
+      "id": "fbc1256f-c9b6-427b-ac68-b74d87b1acc1",
+      "name": "Read/Write Files from Disk"
+    },
+    {
+      "parameters": {
+        "jsCode": "const fs = require('fs');\nconst path = require('path');\n\nconst inputData = $input.first().json;\nconst filesToSave = inputData.filesToSave;\n\nif (filesToSave && filesToSave.length > 0) {\n    console.log(\"准备创建目录...\");\n    // 使用 Set 来确保每个目录只被创建一次，避免重复操作\n    const directories = new Set();\n    filesToSave.forEach(file => {\n        if (file.storagePath) {\n            directories.add(path.dirname(file.storagePath));\n        }\n    });\n\n    // 遍历所有需要创建的独立目录路径\n    for (const dir of directories) {\n        if (!fs.existsSync(dir)) {\n            fs.mkdirSync(dir, { recursive: true });\n            console.log(`✅ 目录已创建: ${dir}`);\n        }\n    }\n}\n\n// 将原始数据原封不动地传给下一个节点\nreturn [{ json: inputData }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -1580,
+        -2280
+      ],
+      "id": "efec4a5b-9b35-4039-b425-b1b95599430e",
+      "name": "mkdir"
+    },
+    {
+      "parameters": {
+        "jsCode": "// 获取输入数据\nconst inputData = $input.all();\n\n// 处理每个输入项\nconst processedData = [];\n\nfor (const item of inputData) {\n  const data = item.json;\n  \n  // 检查是否有 filesToSave 数组\n  if (data.filesToSave && Array.isArray(data.filesToSave)) {\n    \n    // 为每个文件创建一个输出项\n    for (const file of data.filesToSave) {\n      if (file.base64Data && typeof file.base64Data === 'string') {\n        \n        // 移除 Data URL 的前缀部分 (例如: \"data:image/png;base64,\")\n        let base64String = file.base64Data;\n        const base64Prefix = base64String.indexOf(',');\n        if (base64Prefix !== -1) {\n          base64String = base64String.substring(base64Prefix + 1);\n        }\n        \n        // 将 Base64 字符串转换为 Buffer (二进制数据)\n        const binaryData = Buffer.from(base64String, 'base64');\n        \n        // 创建输出项，包含 JSON 数据和二进制数据\n        processedData.push({\n          json: {\n            action: file.action,\n            sessionId: file.sessionId,\n            clientID: file.clientID,\n            originalFilename: file.originalFilename,\n            mimeType: file.mimeType,\n            fileSize: file.fileSize,\n            status: file.status,\n            storagePath: file.storagePath,\n            inputName: file.inputName,\n            itemIndex: file.itemIndex\n          },\n          binary: {\n            data: {\n              data: binaryData.toString('base64'),\n              mimeType: file.mimeType || 'application/octet-stream',\n              fileName: file.originalFilename || 'file',\n              fileExtension: file.originalFilename ? file.originalFilename.split('.').pop() : ''\n            }\n          }\n        });\n      }\n    }\n  }\n}\n\nreturn processedData;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -1340,
+        -2280
+      ],
+      "id": "03b8d41e-c686-4e67-bb07-fddc26d0bf21",
+      "name": "Code16"
+    },
+    {
+      "parameters": {
+        "jsCode": "\nreturn $input.all();"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        5120,
+        1920
+      ],
+      "id": "afa1f016-1ec9-4180-b55a-5e0e473a5fd6",
+      "name": "Code20"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.1,
+      "position": [
+        5440,
+        1640
+      ],
+      "id": "733284bc-8b9c-4287-b97e-d72186af7658",
+      "name": "Merge3"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Code19 - 放在 Merge Node 之後\n// 目標：把 Portfolio JSON + Binary Files 組合成 HTML 生成器需要的格式\n\nconst items = $input.all();\n\nconsole.log('=== Code19 開始處理 ===');\nconsole.log('收到 items 數量:', items.length);\n\n// ============================================\n// 步驟 1: 找到 Portfolio 數據和 Binary 數據\n// ============================================\n\n// Merge Node \"Combine All\" 模式會產生多個 items\n// 第一個 item 通常包含 Portfolio JSON\n// 後續 items 包含 binary 數據\n\nlet portfolioData = null;\nconst binaryItems = [];\n\nitems.forEach((item, index) => {\n    console.log(`Item ${index}:`, {\n        hasPortfolio: !!item.json['projects[0][proof]'],\n        hasBinary: !!item.binary,\n        binaryKeys: item.binary ? Object.keys(item.binary) : []\n    });\n    \n    // 找 Portfolio 數據（有 projects[0][proof] 等結構）\n    if (item.json['projects[0][proof]'] || item.json.profilePhoto) {\n        portfolioData = item.json;\n        console.log('✓ 找到 Portfolio 數據');\n    }\n    \n    // 收集所有 binary items\n    if (item.binary && Object.keys(item.binary).length > 0) {\n        binaryItems.push(item);\n    }\n});\n\nif (!portfolioData) {\n    throw new Error('找不到 Portfolio 數據！');\n}\n\nconsole.log('Portfolio 區塊:', Object.keys(portfolioData));\nconsole.log('Binary items 數量:', binaryItems.length);\n\n// ============================================\n// 步驟 2: 建立 storagePath → Binary 映射\n// ============================================\n\nconst binaryMapping = new Map(); // storagePath -> { data, mimeType, fileName }\n\nbinaryItems.forEach((item, itemIndex) => {\n    const storagePath = item.json.storagePath;\n    \n    if (storagePath && item.binary) {\n        // 通常 binary 只有一個 key（例如 \"data\"）\n        const binaryKey = Object.keys(item.binary)[0];\n        const binaryData = item.binary[binaryKey];\n        \n        binaryMapping.set(storagePath, {\n            data: binaryData.data, // base64\n            mimeType: binaryData.mimeType,\n            fileName: binaryData.fileName || storagePath.split('/').pop(),\n            fileExtension: binaryData.fileExtension\n        });\n        \n        console.log(`✓ 映射: ${storagePath} -> ${binaryData.fileName}`);\n    }\n});\n\nconsole.log(`建立了 ${binaryMapping.size} 個映射`);\n\n// ============================================\n// 步驟 3: 準備 all_files_data（給 HTML 生成器）\n// ============================================\n\nconst allFilesData = [];\n\n// 遍歷 Portfolio 中的所有 storagePaths\nObject.keys(portfolioData).forEach(key => {\n    const section = portfolioData[key];\n    \n    if (section?.storagePaths && Array.isArray(section.storagePaths)) {\n        section.storagePaths.forEach(storagePath => {\n            const binaryInfo = binaryMapping.get(storagePath);\n            \n            if (binaryInfo) {\n                allFilesData.push({\n                    storagePath: storagePath,\n                    fileName: binaryInfo.fileName,\n                    mimeType: binaryInfo.mimeType,\n                    fileExtension: binaryInfo.fileExtension,\n                    base64Data: binaryInfo.data\n                });\n                console.log(`✓ 加入檔案: ${storagePath}`);\n            } else {\n                console.log(`⚠ 警告: 找不到 binary 數據 for ${storagePath}`);\n            }\n        });\n    }\n});\n\nconsole.log(`準備了 ${allFilesData.length} 個檔案數據`);\n\n// ============================================\n// 步驟 4: 驗證完整性\n// ============================================\n\nlet totalStoragePaths = 0;\nlet mappedPaths = 0;\n\nObject.keys(portfolioData).forEach(key => {\n    const section = portfolioData[key];\n    if (section?.storagePaths && Array.isArray(section.storagePaths)) {\n        totalStoragePaths += section.storagePaths.length;\n        section.storagePaths.forEach(path => {\n            if (binaryMapping.has(path)) {\n                mappedPaths++;\n            }\n        });\n    }\n});\n\nconsole.log('\\n=== 驗證結果 ===');\nconsole.log(`Portfolio 中的路徑總數: ${totalStoragePaths}`);\nconsole.log(`成功映射的路徑: ${mappedPaths}`);\nconsole.log(`未映射的路徑: ${totalStoragePaths - mappedPaths}`);\n\nif (mappedPaths < totalStoragePaths) {\n    console.log('⚠ 警告: 有部分圖片未能成功讀取！');\n}\n\n// ============================================\n// 步驟 5: 組合最終輸出\n// ============================================\n\nconst output = {\n    portfolioData: portfolioData,\n    all_files_data: allFilesData,\n    mode: 'generation', // 使用 base64 embedded 模式\n    generatedAt: new Date().toISOString(),\n    studentName: portfolioData.profilePhoto?.personalInfo?.name || '未知',\n    stats: {\n        totalPaths: totalStoragePaths,\n        mappedPaths: mappedPaths,\n        filesReady: allFilesData.length\n    }\n};\n\nconsole.log('\\n=== 輸出摘要 ===');\nconsole.log('模式:', output.mode);\nconsole.log('檔案數量:', output.all_files_data.length);\nconsole.log('學生姓名:', output.studentName);\n\nreturn {\n    json: output\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        5660,
+        1640
+      ],
+      "id": "0259a942-2ed3-40fc-b187-32ae8316948d",
+      "name": "Code19"
+    },
+    {
+      "parameters": {
+        "jsCode": "// 假設上一個節點傳來的數據在 $input.item.json\nconst fullHtml = $input.item.json.html;\n\n// --- 1. 提取 <style> ---\nconst styleStart = fullHtml.indexOf('<style>');\nconst styleEnd = fullHtml.indexOf('</style>');\nconst globalStyles = fullHtml.substring(styleStart, styleEnd + '</style>'.length);\n\n// --- 2. 提取 <body> 裡面的主要內容 ---\nconst bodyStart = fullHtml.indexOf('<div class=\"container\">');\nconst bodyEnd = fullHtml.lastIndexOf('</div>'); // 找到 container 的結尾\nconst bodyContent = fullHtml.substring(bodyStart, bodyEnd + '</div>'.length);\n\n// --- 3. 建立最終的結構化 JSON ---\n// 這裡我們先做一個簡化版，把整個 body 當作一個 section\n// 如果你要做到更細的局部刷新，就需要用更複雜的方法把 bodyContent 再切開\nconst structuredData = {\n  globalStyles: globalStyles,\n  sections: {\n    // 我們給整個可編輯內容一個 key，例如 \"main_content\"\n    main_content: bodyContent\n  }\n};\n\n// --- 4. 回傳這個新的、結構化的物件 ---\nreturn structuredData;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        7640,
+        1500
+      ],
+      "id": "8b36b28e-7430-4765-9eb0-8b912c6a6f03",
+      "name": "Code21"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Code17",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent Section C",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent Section C": {
+      "main": [
+        [
+          {
+            "node": "Code10",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent Section D",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model3": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent Section E",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent Section D": {
+      "main": [
+        [
+          {
+            "node": "Code11",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent Section E": {
+      "main": [
+        [
+          {
+            "node": "Code13",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "html generator": {
+      "main": [
+        []
+      ]
+    },
+    "Execute Command": {
+      "main": [
+        [
+          {
+            "node": "Code5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "session manager": {
+      "main": [
+        [
+          {
+            "node": "mkdir",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "MySQL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "MySQL1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MySQL3": {
+      "main": [
+        [
+          {
+            "node": "get_wordsData",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "get_wordsData": {
+      "main": [
+        [
+          {
+            "node": "Code1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Code2",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Code7",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Code9",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "AI Agent Section N",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "AI Agent Section O",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Code12",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Code8",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Code6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code1": {
+      "main": [
+        [
+          {
+            "node": "AI Agent Section C",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code2": {
+      "main": [
+        [
+          {
+            "node": "AI Agent Section D",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code7": {
+      "main": [
+        [
+          {
+            "node": "AI Agent Section E",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent Section F,G,K",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code8": {
+      "main": [
+        [
+          {
+            "node": "AI Agent Section F,G,K",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model6": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent Section H,I,J,L",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code9": {
+      "main": [
+        [
+          {
+            "node": "AI Agent Section H,I,J,L",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model7": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent Section N",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model8": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent Section O",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model9": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent Section R",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code12": {
+      "main": [
+        [
+          {
+            "node": "AI Agent Section R",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent Section F,G,K": {
+      "main": [
+        [
+          {
+            "node": "Code14",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent Section H,I,J,L": {
+      "main": [
+        [
+          {
+            "node": "Code15",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent Section N": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 6
+          }
+        ]
+      ]
+    },
+    "AI Agent Section O": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 7
+          }
+        ]
+      ]
+    },
+    "AI Agent Section R": {
+      "main": [
+        [
+          {
+            "node": "Code18",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code10": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Code11": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Code13": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 3
+          }
+        ]
+      ]
+    },
+    "Code14": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 4
+          }
+        ]
+      ]
+    },
+    "Code15": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 5
+          }
+        ]
+      ]
+    },
+    "Code18": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 8
+          }
+        ]
+      ]
+    },
+    "Merge1": {
+      "main": [
+        [
+          {
+            "node": "MySQL4",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Code4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MySQL4": {
+      "main": [
+        [
+          {
+            "node": "Merge2",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Code4": {
+      "main": [
+        [
+          {
+            "node": "Merge2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge2": {
+      "main": [
+        [
+          {
+            "node": "Code3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code6": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code3": {
+      "main": [
+        [
+          {
+            "node": "get storagePathArray",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Code20",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code5": {
+      "main": [
+        []
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Code",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [],
+        [
+          {
+            "node": "MySQL3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook1": {
+      "main": [
+        [
+          {
+            "node": "session manager",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code17": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read/Write Files from Disk1": {
+      "main": [
+        [
+          {
+            "node": "Merge3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "get storagePathArray": {
+      "main": [
+        [
+          {
+            "node": "Read/Write Files from Disk1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read/Write Files from Disk": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "mkdir": {
+      "main": [
+        [
+          {
+            "node": "Code16",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code16": {
+      "main": [
+        [
+          {
+            "node": "Read/Write Files from Disk",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code20": {
+      "main": [
+        [
+          {
+            "node": "Merge3",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge3": {
+      "main": [
+        [
+          {
+            "node": "Code19",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code19": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code21": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "f49926d5-79a9-4723-86fa-8b0fa55fc48a",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "dc82f1718fcedf3d2e065d80b10e93ebe16014176db714b191384b759ab2f7b0"
+  },
+  "id": "JLjeDmsnFARFPG2J",
+  "tags": []
+}

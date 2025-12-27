@@ -1,0 +1,23 @@
+{
+  "name": "n8n-portfolio-system",
+  "version": "1.0.0",
+  "description": "N8N 自動備審系統 with MySQL 資料庫支援",
+  "main": "session-manager-mysql.js",
+  "scripts": {
+    "test-db": "node MySQL/test-mysql-connection.js",
+    "setup-db": "node MySQL/create-tables.js",
+    "test-simple": "node MySQL/test-mysql-simple.js"
+  },
+  "dependencies": {
+    "mysql2": "^3.15.1"
+  },
+  "keywords": [
+    "n8n",
+    "mysql",
+    "session-manager",
+    "portfolio",
+    "automation"
+  ],
+  "author": "N8N Portfolio System",
+  "license": "MIT"
+}
