@@ -138,3 +138,4 @@ dump.sql
 # 保留 setup-database.sql（這是結構定義，應提交）
 !database/setup-database.sql
 !MySQL/setup-database.sql
+Tutorial/*.mp4
